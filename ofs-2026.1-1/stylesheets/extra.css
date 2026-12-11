@@ -1,0 +1,76 @@
+.md-grid {
+  max-width: 1800px;
+}
+
+/* altera.com redesign, sampled from the Agilex 5 product page.
+   Header and section bar: #041122. Page canvas: #fefef4.
+   Headings and body: #041122. Links and the active-tab mark: #155eeb. */
+:root {
+  --md-primary-fg-color:        #041122;
+  --md-primary-fg-color--light: #0c2244;
+  --md-primary-fg-color--dark:  #020914;
+  --md-default-bg-color:        #fefef4;
+  --md-default-fg-color:        #041122;
+  --md-typeset-color:           #041122;
+  --md-accent-fg-color:         #155eeb;
+  --md-accent-fg-color--transparent: #155eeb1a;
+  --md-typeset-a-color:         #155eeb;
+  --md-code-bg-color:           #ffffff;
+  --md-code-fg-color:           #041122;
+  --md-footer-bg-color:         #041122;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  color: #041122;
+  font-weight: 600;
+}
+
+.md-typeset a {
+  color: #0054AE;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.md-typeset a:hover,
+.md-typeset a:focus {
+  color: #041122;
+}
+
+.md-typeset a.headerlink,
+.md-typeset a:has(img) {
+  text-decoration: none;
+}
+
+.md-typeset :not(pre) > code {
+  color: #041122;
+  background-color: #ffffff;
+  padding: 0.1em 0.3em;
+}
+
+.md-typeset table:not([class]) th {
+  color: #041122;
+  font-weight: 700;
+  background-color: #ffffff;
+  border-bottom: 2px solid #041122;
+}
+
+.md-tabs__item--active {
+  box-shadow: inset 0 -2px 0 #155eeb;
+}
+
+.md-nav__link--active,
+.md-nav__link--active:focus,
+.md-nav__link--active:hover {
+  color: #041122;
+}
+
+.md-nav--secondary .md-nav__link--active {
+  color: #155eeb;
+  box-shadow: inset 2px 0 0 #155eeb;
+}
