@@ -15,5 +15,5 @@ Steps:
   ```bash
   cd $OFS_ROOTDIR
 
-  ./ofs-common/scripts/common/syn/build_top.sh -p --ofss tools/ofss_config/${{ env.MODEL }}.ofss ${{ env.MODEL }}:null_he_lb,null_he_hssi,null_he_mem,null_he_mem_tg work_${{ env.MODEL }}
+  ./ofs-common/scripts/common/syn/build_top.sh -p --ofss tools/ofss_config/${{env.MODEL}}.ofss ${{env.MODEL}}:null_he_lb,null_he_hssi,null_he_mem,null_he_mem_tg work_${{env.MODEL}}
   ```

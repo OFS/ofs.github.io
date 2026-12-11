@@ -609,48 +609,7 @@
 			<v:userDefs>
 				<v:ud v:nameU="visNavOrder" v:val="VT0(28000):26"/>
 			</v:userDefs>
-			<path d="M9 692.01 L9 712.97" class="st8"/>
-		</g>
-		<g id="shape1028-122" v:mID="1028" v:groupContext="shape" v:layerMember="0" transform="translate(20.5714,-141.825)">
-			<title>Start/End.1028</title>
-			<desc>Optional: Build OneAPI BSP</desc>
-			<v:custProps>
-				<v:cp v:nameU="Cost" v:lbl="Cost" v:prompt="" v:type="7" v:format="@" v:sortKey="" v:invis="false" v:ask="false"
-						v:langID="1033" v:cal="0"/>
-				<v:cp v:nameU="ProcessNumber" v:lbl="Process Number" v:prompt="" v:type="2" v:format="" v:sortKey=""
-						v:invis="false" v:ask="false" v:langID="1033" v:cal="0"/>
-				<v:cp v:nameU="Owner" v:lbl="Owner" v:prompt="" v:type="0" v:format="" v:sortKey="" v:invis="false" v:ask="false"
-						v:langID="1033" v:cal="0"/>
-				<v:cp v:nameU="Function" v:lbl="Function" v:prompt="" v:type="0" v:format="" v:sortKey="" v:invis="false"
-						v:ask="false" v:langID="1033" v:cal="0" v:val="VT4()"/>
-				<v:cp v:nameU="StartDate" v:lbl="Start Date" v:prompt="" v:type="5" v:format="" v:sortKey="" v:invis="false"
-						v:ask="false" v:langID="1033" v:cal="0"/>
-				<v:cp v:nameU="EndDate" v:lbl="End Date" v:prompt="" v:type="5" v:format="" v:sortKey="" v:invis="false"
-						v:ask="false" v:langID="1033" v:cal="0"/>
-				<v:cp v:nameU="Status" v:lbl="Status" v:prompt="" v:type="4"
-						v:format=";Not Started;In Progress;Completed;Deferred;Waiting on Input" v:sortKey="" v:invis="false"
-						v:ask="false" v:langID="1033" v:cal="0" v:val="VT4()"/>
-			</v:custProps>
-			<v:userDefs>
-				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
-				<v:ud v:nameU="DefaultWidth" v:prompt="" v:val="VT0(1):0"/>
-				<v:ud v:nameU="DefaultHeight" v:prompt="" v:val="VT0(0.375):0"/>
-				<v:ud v:nameU="ResizeTxtHeight" v:prompt="" v:val="VT0(0.375):0"/>
-				<v:ud v:nameU="ResizeTxtHeight" v:prompt="" v:val="VT0(0.45):1"/>
-				<v:ud v:nameU="visNavOrder" v:val="VT0(29000):26"/>
-			</v:userDefs>
-			<v:textBlock v:margins="rect(2,2,2,2)"/>
-			<v:textRect cx="63.675" cy="674.74" width="127.35" height="34.5375"/>
-			<path d="M17.27 692.01 L110.08 692.01 A17.2688 17.2688 -180 0 0 110.08 657.47 L17.27 657.47 A17.2688 17.2688 -180 1 0
-						 17.27 692.01 Z" class="st6"/>
-			<text x="5.11" y="671.44" class="st7" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Optional: Build OneAPI <tspan
-						x="52.26" dy="1.2em" class="st3">BSP</tspan></text>		</g>
-		<g id="shape1029-126" v:mID="1029" v:groupContext="shape" v:layerMember="1" transform="translate(75.4964,-141.575)">
-			<title>Dynamic connector.1029</title>
-			<v:userDefs>
-				<v:ud v:nameU="visNavOrder" v:val="VT0(30000):26"/>
-			</v:userDefs>
-			<path d="M9 692.01 L9 712.97" class="st8"/>
+			<path d="M9 692.01 L9 775.5" class="st8"/>
 		</g>
 		<g id="shape1030-131" v:mID="1030" v:groupContext="shape" v:layerMember="0" transform="translate(20.8214,-80.0375)">
 			<title>Start/End.1030</title>

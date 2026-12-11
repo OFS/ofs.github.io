@@ -14,7 +14,7 @@ The intended audience for this document is for developers looking to get startin
 |Accelerator Functional Unit	|AFU	|Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region.|
 |Basic Building Block	|BBB|	Features within an AFU or part of an FPGA interface that can be reused across designs. These building blocks do not have stringent interface requirements like the FIM's AFU and host interface requires. All BBBs must have a (globally unique identifier) GUID.|
 |Best Known Configuration	|BKC	|The software and hardware configuration Intel uses to verify the solution.|
-|Board Management Controller|	BMC	|Supports features such as board power managment, flash management, configuration management, and board telemetry monitoring and protection. The majority of the BMC logic is in a separate component, such as an Intel® Max® 10 or Intel Cyclone® 10 device; a small portion of the BMC known as the PMCI resides in the main Agilex FPGA.
+|Board Management Controller|	BMC	|Supports features such as board power managment, flash management, configuration management, and board telemetry monitoring and protection. The majority of the BMC logic is in a separate component, such as a Max® 10 or Cyclone® 10 device; a small portion of the BMC known as the PMCI resides in the main Agilex® FPGA.
 |Configuration and Status Register	|CSR	|The generic name for a register space which is accessed in order to interface with the module it resides in (e.g. AFU, BMC, various sub-systems and modules).|
 |Data Parallel C++	|DPC++|	DPC++ is Intel’s implementation of the SYCL standard. It supports additional attributes and language extensions which ensure DCP++ (SYCL) is efficiently implanted on Intel hardware.
 |Device Feature List	|DFL	| The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration. This concept is the foundation for the OFS software framework. [(link)](https://docs.kernel.org/fpga/dfl.html)|
@@ -25,11 +25,10 @@ The intended audience for this document is for developers looking to get startin
 |Intel Virtualization Technology for Directed I/O	|Intel VT-d	|Extension of the VT-x and VT-I processor virtualization technologies which adds new support for I/O device virtualization.|
 |Joint Test Action Group	|JTAG	| Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.|
 |Memory Mapped Input/Output	|MMIO|	The memory space users may map and access both control registers and system memory buffers with accelerators.|
-|oneAPI Accelerator Support Package	|oneAPI-asp	|A collection of hardware and software components that enable oneAPI kernel to communicate with oneAPI runtime and OFS shell components. oneAPI ASP hardware components and oneAPI kernel form the AFU region of a oneAPI system in OFS.|
 |Open FPGA Stack	|OFS|	OFS is a software and hardware infrastructure providing an efficient approach to develop a custom FPGA-based platform or workload using an Intel, 3rd party, or custom board. |
 |Open Programmable Acceleration Engine Software Development Kit|	OPAE SDK|	The OPAE SDK is a software framework for managing and accessing programmable accelerators (FPGAs). It consists of a collection of libraries and tools to facilitate the development of software applications and accelerators. The OPAE SDK resides exclusively in user-space.|
 |Platform Interface Manager	|PIM|	An interface manager that comprises two components: a configurable platform specific interface for board developers and a collection of shims that AFU developers can use to handle clock crossing, response sorting, buffering and different protocols.|
-|Platform Management Controller Interface|	PMCI|	The portion of the BMC that resides in the Agilex FPGA and allows the FPGA to communicate with the primary BMC component on the board.|
+|Platform Management Controller Interface|	PMCI|	The portion of the BMC that resides in the Agilex® FPGA and allows the FPGA to communicate with the primary BMC component on the board.|
 |Partial Reconfiguration	|PR	|The ability to dynamically reconfigure a portion of an FPGA while the remaining FPGA design continues to function. For OFS designs, the PR region is referred to as the pr_slot.|
 |Port|	N/A	|When used in the context of the fpgainfo port command it represents the interfaces between the static FPGA fabric and the PR region containing the AFU.|
 |Remote System Update|	RSU	|The process by which the host can remotely update images stored in flash through PCIe. This is done with the OPAE software command "fpgasupdate".|
@@ -62,9 +61,9 @@ When writing DFL enabled kernel-space drivers there are several key pieces of in
 
 |Variable|Description|
 |-----|-----|
-|FME_FEATURE_ID|The current value set can be seen in [Device Feature List (DFL) Feature IDs](https://github.com/OFS/dfl-feature-id/blob/main/dfl-feature-ids.rst). Create a pull request to merge your feature IDs with the current ID table. The RTL developer may pick any unused value for testing purposes while building their design as described in the [Shell Technical Reference Manual](https://ofs.github.io/latest/hw/f2000x/reference_manuals/ofs_fim/mnl_fim_ofs/?h=feature+id#611-device-feature-header-dfh-structure).|
-|PCIe VID/DID/sVID/sDID|The PCIe Vendor ID, Device ID, Subsystem Vendor ID, and Subsystem Device ID. A list of all values used by Altera is found in [PCI IDs Containing Device Feature Lists](https://github.com/OFS/dfl-feature-id/blob/main/dfl-pci-ids.rst). Information for modifying these values in your design are found in the [Shell Developer Guide](https://ofs.github.io/latest/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/?h=#441-pfvf-mux-configuration).|
-|[param_id](https://github.com/OFS/linux-dfl/blob/master/drivers/fpga/dfl.c#L989)|ID of the DFL paramater for the feature for features exposed to software in the RTL design, as set in [FeatureID](https://ofs.github.io/ofs-2024.2-1/hw/f2000x/reference_manuals/ofs_fim/mnl_fim_ofs/?h=id#611-device-feature-header-dfh-structure). Ensure the ID is not already reserved.|
+|FME_FEATURE_ID|The current value set can be seen in [Device Feature List (DFL) Feature IDs](https://github.com/OFS/dfl-feature-id/blob/main/dfl-feature-ids.rst). Create a pull request to merge your feature IDs with the current ID table. The RTL developer may pick any unused value for testing purposes while building their design as described in the [Shell Technical Reference Manual](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/#611-device-feature-header-dfh-structure).|
+|PCIe VID/DID/sVID/sDID|The PCIe Vendor ID, Device ID, Subsystem Vendor ID, and Subsystem Device ID. A list of all values used by Altera is found in [PCI IDs Containing Device Feature Lists](https://github.com/OFS/dfl-feature-id/blob/main/dfl-pci-ids.rst). Information for modifying these values in your design are found in the [Shell Developer Guide](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#441-pfvf-mux-configuration).|
+|[param_id](https://github.com/OFS/linux-dfl/blob/master/drivers/fpga/dfl.c#L989)|ID of the DFL paramater for the feature for features exposed to software in the RTL design, as set in [FeatureID](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/#611-device-feature-header-dfh-structure). Ensure the ID is not already reserved.|
 
 In addition to the above, your driver logic will depend on bitmasks, register offsets, register configurations, data widths, and other general values which will be defined at the top of your driver file in the form of C preprocessor macros. These are entirely dependent on the workload being developed and will need to be communicated from the workload to the driver developer.
 
@@ -78,9 +77,9 @@ The following Macros are required when writing your own kernel driver code.
 
 * **GUID_INIT()** - describes the PCIe device IDs used to match this driver against the device(s) it should bind to. This is a [built-in](https://github.com/OFS/linux-dfl/blob/fpga-ofs-dev-6.6-lts/include/linux/uuid.h#L23) kernel Macro.
 
-* **MODULE_DESCRIPTION("DFL Intel UART driver")** - describes what a module does and has no value dependency.
+* **MODULE_DESCRIPTION("DFL UART driver")** - describes what a module does and has no value dependency.
 
-* **MODULE_AUTHOR("Intel Corporation")** - describes the author of the module and has no value dependency.
+* **MODULE_AUTHOR("Altera Corporation")** - describes the author of the module and has no value dependency.
 
 * [**MODULE_LICENSE("GPL")**](https://docs.kernel.org/process/license-rules.html#id1) - determines whether or not the module is free software or proprietary for the kernel module loader and for user space tools and must pull from a list of valid strings.
 

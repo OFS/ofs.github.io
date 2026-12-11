@@ -1,10 +1,10 @@
-# BKMs for AGX5 Modular Devkit Setup with OFS 2025.1.1
+# BKMs for AGX5 Modular Devkit Setup with OFS
 
-The following instructions are intended to enable users in using an Agilex 5 Modular Development Kit with the OFS 2025.1-1 release. 
+The following instructions are intended to enable users in using an Agilex® 5 Modular Development Kit with the OFS ${{env.COMMON_OFS_RELEASE}} release. 
 
 ## 1.0 Host Machine  Settings
 
-The following BIOS settings will need to be changed to support the Agilex 5 Modular Development Kit on an HP server running ILO 5+. The location of specific settings in the BIOS menu may change depending on the server manufacturer and BIOS revision.
+The following BIOS settings will need to be changed to support the Agilex® 5 Modular Development Kit on an HP server running ILO 5+. The location of specific settings in the BIOS menu may change depending on the server manufacturer and BIOS revision.
 
 1. BIOS Setting: System Security.
 
@@ -29,22 +29,19 @@ The following BIOS settings will need to be changed to support the Agilex 5 Modu
 
 #### Table 1: SW for Jtag Programming
 
-    |Switch|Position|Description|
-    |----|----|----|
-    |SW2|POS-3|POS-3 - Enable ATX 12V input for system power \n POS-1 - for PCIe EF 12V input for system power|
-    |SW4|OFF|ON - Enables PCIe JTAG mode \n OFF - Enables onboard UBII mode|
-    |SW4.1|ON|ON - MSEL 1 Low \n OFF - MSEL 1 High \n\n **Note:** If you want to control the configuration over BTS, set this switch to OFF|
-    |SW4.2|ON|ON - MSEL 2 Low \n OFF - MSEL 2 High \n\n **Note:** If you want to control the configuration over BTS, set this switch to OFF|
+    |Switch|Position|
+    |----|----|
+    |S2 Power Connector|Pos - 1 (PCIe)|
+    |SOM S4| ON/ON|
+    |SW7|ON/ON/ON/OFF|
+    |SW13|ON/OFF/OFF/OFF|
 
 2. Connect the devkit to host machine via PCIe Gen3 (or higher) slot.
-
-3. Connect the devkit to ATX power supply between it and the host.
-
-
+   
 ## 3.0 How to Program the FIM USING JTAG
 
 
-1. Download the OFS 2025.1-1 FIM from https://github.com/OFS/ofs-agx5-pcie-attach/releases/download/ofs-2025.1-1/. 
+1. Download the latest OFS ${{env.COMMON_OFS_RELEASE}} FIM from https://github.com/OFS/ofs-agx5-pcie-attach/releases. 
 2. If you haven't already, add the Quartus Programmer binaries to PATH. 
 
     ```bash session
@@ -74,7 +71,7 @@ The following BIOS settings will need to be changed to support the Agilex 5 Modu
 6. After programming FIM and reboot, the host machine should be able to detect the new FPGA via its PCIe connection. 
 
     ```bash session
-    lspci | grep acc 
+    lspci | grep bcce
     ```
 
     ![](./images/Picture7.png)

@@ -11,7 +11,7 @@ Refer to the *Supported Unit Tests* table for a list of the supported unit tests
 
 *Table: Supported Unit Tests*
 
-| Test Name | Description | n6001 | n6000 | fseries-dk | iseries-dk |
+| Test Name | Description | ${{env.N6001_MODEL}} | ${{env.N6000_MODEL}} | ${{env.FTILE_DK_MODEL}} | ${{env.ISERIES_DK_MODEL}} |
 | --- | --- | :---: | :---: | :---: | :---: |
 | bfm_test | This is the unit test for PCIe BFM. The test uses HE-LB to perform memory loopback between FIM and the host. | &check; | &check; | &check; | &check; |
 | csr_test | This is the unit test for FIM CSR access and AFU memory write/read<br><br>The Verilog macro 'SIM_USE_PCIE_DUMMY_CSR' is enabled to switch to a dummy CSR instance in pcie_top.<br><br>The dummy CSR implements full RW registers which is useful to test MMIO write/read burst to FIM CSR region.<br><br>It covers the following test scenarios:<br>&nbsp;&nbsp;&bull; MMIO write 32-bit address and 64-bit address (FIM and AFU)<br>&nbsp;&nbsp;&bull; MMIO read 32-bit address and 64-bit address (FIM and AFU)<br>&nbsp;&nbsp;&bull; Simple memory loopback test using he_lb - this is similar to simple_test_pcie except that it uses a simple pcie BFM | &check; | &check; | &check; | &check; |

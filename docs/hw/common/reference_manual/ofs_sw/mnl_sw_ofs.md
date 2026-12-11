@@ -23,7 +23,7 @@ Former OPAE and DFL software documents were combined with the Software Reference
 |Accelerator Functional Unit	|AFU	|Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region.|
 |Basic Building Block	|BBB|	Features within an AFU or part of an FPGA interface that can be reused across designs. These building blocks do not have stringent interface requirements like the FIM's AFU and host interface requires. All BBBs must have a (globally unique identifier) GUID.|
 |Best Known Configuration	|BKC	|The software and hardware configuration Intel uses to verify the solution.|
-|Board Management Controller|	BMC	|Supports features such as board power managment, flash management, configuration management, and board telemetry monitoring and protection. The majority of the BMC logic is in a separate component, such as an Intel® Max® 10 or Intel Cyclone® 10 device; a small portion of the BMC known as the PMCI resides in the main Agilex FPGA.
+|Board Management Controller|	BMC	|Supports features such as board power managment, flash management, configuration management, and board telemetry monitoring and protection. The majority of the BMC logic is in a separate component, such as a Max® 10 or Cyclone® 10 device; a small portion of the BMC known as the PMCI resides in the main Agilex® FPGA.
 |Configuration and Status Register	|CSR	|The generic name for a register space which is accessed in order to interface with the module it resides in (e.g. AFU, BMC, various sub-systems and modules).|
 |Data Parallel C++	|DPC++|	DPC++ is Intel’s implementation of the SYCL standard. It supports additional attributes and language extensions which ensure DCP++ (SYCL) is efficiently implanted on Intel hardware.
 |Device Feature List	|DFL	| The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration. This concept is the foundation for the OFS software framework. [(link)](https://docs.kernel.org/fpga/dfl.html)|
@@ -34,11 +34,10 @@ Former OPAE and DFL software documents were combined with the Software Reference
 |Intel Virtualization Technology for Directed I/O	|Intel VT-d	|Extension of the VT-x and VT-I processor virtualization technologies which adds new support for I/O device virtualization.|
 |Joint Test Action Group	|JTAG	| Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.|
 |Memory Mapped Input/Output	|MMIO|	The memory space users may map and access both control registers and system memory buffers with accelerators.|
-|oneAPI Accelerator Support Package	|oneAPI-asp	|A collection of hardware and software components that enable oneAPI kernel to communicate with oneAPI runtime and OFS shell components. oneAPI ASP hardware components and oneAPI kernel form the AFU region of a oneAPI system in OFS.|
 |Open FPGA Stack	|OFS|	OFS is a software and hardware infrastructure providing an efficient approach to develop a custom FPGA-based platform or workload using an Intel, 3rd party, or custom board. |
 |Open Programmable Acceleration Engine Software Development Kit|	OPAE SDK|	The OPAE SDK is a software framework for managing and accessing programmable accelerators (FPGAs). It consists of a collection of libraries and tools to facilitate the development of software applications and accelerators. The OPAE SDK resides exclusively in user-space.|
 |Platform Interface Manager	|PIM|	An interface manager that comprises two components: a configurable platform specific interface for board developers and a collection of shims that AFU developers can use to handle clock crossing, response sorting, buffering and different protocols.|
-|Platform Management Controller Interface|	PMCI|	The portion of the BMC that resides in the Agilex FPGA and allows the FPGA to communicate with the primary BMC component on the board.|
+|Platform Management Controller Interface|	PMCI|	The portion of the BMC that resides in the Agilex® FPGA and allows the FPGA to communicate with the primary BMC component on the board.|
 |Partial Reconfiguration	|PR	|The ability to dynamically reconfigure a portion of an FPGA while the remaining FPGA design continues to function. For OFS designs, the PR region is referred to as the pr_slot.|
 |Port|	N/A	|When used in the context of the fpgainfo port command it represents the interfaces between the static FPGA fabric and the PR region containing the AFU.|
 |Remote System Update|	RSU	|The process by which the host can remotely update images stored in flash through PCIe. This is done with the OPAE software command "fpgasupdate".|
@@ -53,7 +52,7 @@ Former OPAE and DFL software documents were combined with the Software Reference
 
 ### **1.3 OPAE Software Development Kit (SDK)**
 
-The OPAE C library is a lightweight user-space library that provides abstraction for FPGA resources in a compute environment. Built on top of the OPAE Intel® FPGA driver stack that supports Intel® FPGA platforms, the library abstracts away hardware specific and OS specific details and exposes the underlying FPGA resources as a set of features accessible from within software programs running on the host. The OPAE source code is available on the [OPAE SDK repository](https://github.com/OFS/opae-sdk).
+The OPAE C library is a lightweight user-space library that provides abstraction for FPGA resources in a compute environment. Built on top of the OPAE FPGA driver stack that supports Altera FPGA platforms, the library abstracts away hardware specific and OS specific details and exposes the underlying FPGA resources as a set of features accessible from within software programs running on the host. The OPAE source code is available on the [OPAE SDK repository](https://github.com/OFS/opae-sdk).
 
 By providing a unified C API, the library supports different FPGA
 integration and deployment models, ranging from single-node systems with one or a few FPGA devices to large-scale FPGA deployments in a data center. At one end of the spectrum, the API supports a simple application using a PCIe link to reconfigure the FPGA with different accelerator functions. At the other end of the spectrum, resource
@@ -129,10 +128,7 @@ the OPAE library. Make sure to install these libraries.
 ### Sample Code
 The library source includes two code samples. Use these samples
 to learn how to call functions in the library. Build and run these samples
-to determine if your installation and environment are set up properly. 
-
-Refer to the [Running the Hello FPGA Example](https://www.altera.com/content/altera-www/global/en_us/index/documentation/dnv1485190478614.html#vks1498593668425) chapter in the _Intel&reg; Acceleration Stack
-Quick Start Guide for for Intel Programmable Acceleration Card with Intel Arria&reg; 10 GX FPGA_ for more information about using the sample code.  
+to determine if your installation and environment are set up properly.   
 
 ### High-Level Directory Structure
 Building and installing the OPAE library results in the following directory structure on the Linux OS.
@@ -171,8 +167,7 @@ applications.
 * `fpga_event_handle`: An opaque handle the FPGA driver uses to notify your
 application about an event. 
 * `fpga_event_type`: An enum type that represents the types of events. The following are valid values: 
-`FPGA_EVENT_INTERRUPT`, `FPGA_EVENT_ERROR`, and `FPGA_EVENT_POWER_THERMAL`. (The Intel Programmable Acceleration Card (PAC) with
-Intel Arria 10 GX FPGA does not handle thermal and power events.)
+`FPGA_EVENT_INTERRUPT`, `FPGA_EVENT_ERROR`, and `FPGA_EVENT_POWER_THERMAL`.
 * `fpga_result`: An enum type to represent the result of an API function. If the
 function returns successfully the result is `FPGA_OK`. Otherwise, the result is
 the appropriate error codes. Function `fpgaErrStr()` translates an error code
@@ -202,11 +197,6 @@ The table below groups important API calls by their functionality. For more info
 |Management: Reconfiguration | ```fpgaReconfigureSlot()``` | Yes | No | Replace an existing AFU with a new one |
 |Error report | ```fpgaErrStr()``` | Yes| Yes|Map an error code to a human readable string |
 
-.. note::
-
-```
-The UMsg APIs are not supported for the Intel(R) PAC cards. They will be deprecated in a future release.
-```
 
 ### FPGA Resource Propertie
 Applications query resource properties by specifying the property name for `Prop` in the 
@@ -2879,6 +2869,7 @@ The command-line interface to fpgasupdate was designed to be as simple as possib
 <p align = "center">Figure 79 fpgasupdate Interface</p>
 
 fpgasupdate can apply a variety of firmware image updates.
+
 | Image| Description|
 | -----| -----|
 |Programmable Region Image|	.gbs or Green BitStream|
@@ -3537,6 +3528,7 @@ If you edit this file to update the version information, then re-run the create 
 ### **9.1	Enabling Debug Logging**
 
 The OPAE SDK has a built-in debug logging facility.  To enable it, set the cmake flag `-DCMAKE_BUILD_TYPE=Debug` and then use the following environment variables:
+
 | Variable| Description|
 | ----- | ----- |
 |LIBOPAE_LOG=1|	Enable debug logging output.  When not set, only critical error messages are displayed.|
@@ -3983,7 +3975,7 @@ The OFS driver software can be found in the OFS repositories [linux-dfl](https:/
 ### **11.1 Hardware Architecture**
 
 The Linux Operating System treats the FPGA hardware as a PCIe\* device. A predefined data structure,
-Device Feature List (DFL), allows for dynamic feature discovery in an Intel
+Device Feature List (DFL), allows for dynamic feature discovery in an Altera
 FPGA solution.
 
 The Linux Device Driver implements PCIe Single Root I/O Virtualization (SR-IOV) for the creation of
@@ -3995,7 +3987,6 @@ for assignment to virtual machines (VMs).
 The FPGA Management Engine provides error reporting, reconfiguration, performance reporting, and other
 infrastructure functions. Each FPGA has one FME which is always accessed through the Physical
 Function (PF). The Intel Xeon&reg; Processor with Integrated FPGA also performs power and thermal management.
-These functions are not available on the Intel Programmable Acceleration Card (PAC).
 
 User-space applications can acquire exclusive access to the FME using `open()`,
 and release it using `close()`. Device access may be managed by standard Linux
@@ -4120,10 +4111,10 @@ The FME Platform Module Device Driver performs the the following functions:
 * Creates the FME sysfs files and implements the FME sysfs file accessors.
 * Implements the FME private feature sub-drivers.
 * FME private feature sub-drivers:
-    * FME Header
-    * Partial Reconfiguration
-    * Global Error
-    * Global Performance
+  * FME Header
+  * Partial Reconfiguration
+  * Global Error
+  * Global Performance
 
 #### **11.7.5 Port Platform Module Device Driver**
 
@@ -4140,10 +4131,10 @@ The Port Platform Module Device Driver performs the the following functions:
 * Creates the Port character device node.
 * Creates the Port sysfs files and implements the Port sysfs file accessors.
 * Implements the following Port private feature sub-drivers.
-    * Port Header
-    * AFU
-    * Port Error
-    * Signal Tap
+  * Port Header
+  * AFU
+  * Port Error
+  * Signal Tap
 
 #### **11.7.7 OPAE FPGA Driver Interface**
 The user-space interface consists of a sysfs hierarchy and ioctl requests. Most
@@ -4756,7 +4747,7 @@ in several locations. In this section we will walk through the additions necessa
 to associate your new device with OPAE, choose the correct OPAE plugin to associate with your board, and change basic descriptors to properly
 display the name of your new custom platform when using OPAE's management interfaces. 
 
-This section does not require useage of an entirely new platform - we will use the Intel N6001's FIM design as our base, and alter only those
+This section does not require useage of an entirely new platform - we will use the Silicom N6011's FIM design as our base, and alter only those
 settings in the PCIe IP necessary to change the following PCIe IDs for both the PF and VF:
 
 - Vendor ID
@@ -4764,7 +4755,7 @@ settings in the PCIe IP necessary to change the following PCIe IDs for both the 
 - Subsystem Vendor ID
 - Subsystem Device ID
 
-This document will not cover the process by which a FIM can be modified to support these new IDs. Refer to the [Shell Developer Guide: Agilex™ 7 SoC Attach: Open FPGA Stack](../../../f2000x/dev_guides/fim_dev/ug_dev_fim_ofs.md#4441-walkthrough-modify-pcie-sub-system-and-pfvf-mux-configuration-using-ip-presets) or [Shell Developer Guide for Open FPGA Stack: Intel® FPGA SmartNIC N6000-PL / Intel® FPGA SmartNIC N6001-PL PCIe Attach](../../../n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001.md#444-pcie-sub-system-configuration-using-ip-presets) FIM Developer guide
+This document will not cover the process by which a FIM can be modified to support these new IDs. Refer to the [Shell Developer Guide for Open FPGA Stack: Silicom SmartNIC N6010 / Silicom SmartNIC N6011 PCIe Attach](../../../n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001.md#444-pcie-sub-system-configuration-using-ip-presets) FIM Developer guide
 for an overview of this process. The following sections assume you have a FIM that has been configured with new IDs. This FIM can be loaded onto your N6001 board using either the SOF via a USB-BlasterII cable and the Quartus Programmer, or by using the OPAE command `fpgasupdate` consuming a compatible binary programming
 file. The following values will be used as our new device IDs.
 
@@ -4776,17 +4767,17 @@ file. The following values will be used as our new device IDs.
 | Subsystem Device ID   | 0x0x5678      | 0x5678            |
 
 The only value that differs between PF0 and PF0-VF in this example is the Device ID, and all other values do not currently exist in either the OPAE SDK
-or linux-dfl drivers. You will need to download the OPAE SDK and linux-dfl sources from GitHub and modify their contents. We will be using a validated Agilex OFS release to pair
+or linux-dfl drivers. You will need to download the OPAE SDK and linux-dfl sources from GitHub and modify their contents. We will be using a validated Agilex® OFS release to pair
 our OPAE SDK and linux-dfl versions together. Refer to the below table for a list of the exact version we will use for each software component and where you can 
 learn how to build and install. Your versions may not match those in the document.
 
 | Software      | Version       | Build Instructions                  |
 | -----         | -----         | -----                               |
 | OPAE SDK      | 2.3.0-1       | [**4.0 OPAE Software Development Kit**](../../sw_installation/pcie_attach/sw_install_pcie_attach.md#40-opae-software-development-kit) |
-| linux-dfl     | ofs-2022.3-2  | [**3.0 Intel OFS DFL Kernel Drivers**](../../sw_installation/pcie_attach/sw_install_pcie_attach.md#30-ofs-dfl-kernel-drivers)  |
+| linux-dfl     | ofs-2022.3-2  | [**3.0 OFS DFL Kernel Drivers**](../../sw_installation/pcie_attach/sw_install_pcie_attach.md#30-ofs-dfl-kernel-drivers)  |
 
-The following steps will enable your device to use the OPAE SDK. We will call our new device the "Intel FPGA Programmable Acceleration Card N6002".
-This device is identical to the Intel FPGA Programmable Acceleration Card N6001, and will use the pre-existing plugins and feature ID associated with that device. We will also use the enum value `FPGA_HW_DCP_N6002` to describe our new board
+The following steps will enable your device to use the OPAE SDK. We will call our new device the "Silicom SmartNIC N6012".
+This device is identical to the silicom SmartNIC N6011, and will use the pre-existing plugins and feature ID associated with that device. We will also use the enum value `FPGA_HW_DCP_N6012` to describe our new board
 in the code. These plugins can be customized as you become more familiar with the OPAE SDK software. 
 
 1. Download the OPAE SDK from GitHub. File paths assume the user is in the directory `opae-sdk`.
@@ -4796,7 +4787,7 @@ in the code. These plugins can be customized as you become more familiar with th
 
 ```c
 (0xff00, 0x1234, 0xff00, 0x5678) : {
-        'platform': 'Intel FPGA Programmable Acceleration Card N6002'
+        'platform': 'Silicom SmartNIC N6012'
     },
 ```
 
@@ -4808,9 +4799,9 @@ in the code. These plugins can be customized as you become more familiar with th
 STATIC fpgainfo_config_data default_fpgainfo_config_table[] = {
 ...
 { 0xff00, 0x1234, 0xff00, 0x5678, 0x12, "libboard_n6000.so", NULL,
-"Intel FPGA Programmable Acceleration Card N6002" },                  // N6002 PF0
+"Silicom SmartNIC N6012" },                  // N6012 PF0
 { 0xff00, 0x5555, 0xff00, 0x5678, 0x12, "libboard_n6000.so", NULL,
-"Intel FPGA Programmable Acceleration Card N6002" },                  // N6002 PF0-VF
+"Silicom SmartNIC N6012" },                  // N6012 PF0-VF
 ```
 
 **Example:**
@@ -4818,8 +4809,8 @@ STATIC fpgainfo_config_data default_fpgainfo_config_table[] = {
 ```c
 STATIC libopae_config_data default_libopae_config_table[] = {
 ...
-{ 0xff00, 0x1234, 0xff00,          0x5678,          "libxfpga.so",  "{}", 0 }    , // N6002 PF0
-{ 0xff00, 0x5555, 0xff00,          0x5678,          "libxfpga.so",  "{}", 0 }    , // N6002 PF0-VF
+{ 0xff00, 0x1234, 0xff00,          0x5678,          "libxfpga.so",  "{}", 0 }    , // N6012 PF0
+{ 0xff00, 0x5555, 0xff00,          0x5678,          "libxfpga.so",  "{}", 0 }    , // N6012 PF0-VF
 ```
 4. Open the file `libraries/plugins/xfpga/metrics/metric_utils.c`. Add one entry to the switch case under `enum_fpga_metrics(fpga_handle handle)`. The enum value used should match the enum set in step 6. 
 Add a new condition to the if statement beginning `if (((_fpga_enum_metric->hw_type == FPGA_HW_DCP_N3000)`. Save and exit.
@@ -4830,7 +4821,7 @@ Add a new condition to the if statement beginning `if (((_fpga_enum_metric->hw_t
                  // DCP VC DC
                  case FPGA_HW_DCP_N3000:
                  case FPGA_HW_DCP_D5005:
-                 case FPGA_HW_DCP_N6002:
+                 case FPGA_HW_DCP_N6012:
                  case FPGA_HW_DCP_N5010: {
                  ...
 ```
@@ -4840,7 +4831,7 @@ Add a new condition to the if statement beginning `if (((_fpga_enum_metric->hw_t
 ```c
                             if (((_fpga_enum_metric->hw_type == FPGA_HW_DCP_N3000) ||
                                  (_fpga_enum_metric->hw_type == FPGA_HW_DCP_D5005) ||
-                                 (_fpga_enum_metric->hw_type == FPGA_HW_DCP_N6002) ||
+                                 (_fpga_enum_metric->hw_type == FPGA_HW_DCP_N6012) ||
                                  (_fpga_enum_metric->hw_type == FPGA_HW_DCP_N5010)) &&
 ```
 5. Open the file `libraries/plugins/xfpga/sysfs.c`. Add a new set of switch cases under `enum fpga_hw_type opae_id_to_hw_type(uint16_t vendor_id, uint16_t device_id)`. The enum value
@@ -4853,7 +4844,7 @@ used should match the enum value set in step 6. Save and exit.
                  switch (device_id) {
                          case 0x1234:
                          case 0x5555:
-                                 hw_type = FPGA_HW_DCP_N6002;
+                                 hw_type = FPGA_HW_DCP_N6012;
                          break;
                  default:
                          OPAE_ERR("unknown device id: 0x%04x", device_id);
@@ -4869,34 +4860,34 @@ enum fpga_hw_type {
          FPGA_HW_DCP_D5005,
          FPGA_HW_DCP_N3000,
          FPGA_HW_DCP_N5010,
-         FPGA_HW_DCP_N6002,
+         FPGA_HW_DCP_N6012,
          FPGA_HW_UNKNOWN
 };
 ```
-7. Open the file `opae.cfg`. Create a new entry for device "n6002" by copying the entry for "n6001,"" substituting our new values. Add one new entry under "configs" for the name "n6002." Save and exit.
+7. Open the file `opae.cfg`. Create a new entry for device "N6012" by copying the entry for "n6001,"" substituting our new values. Add one new entry under "configs" for the name "N6012." Save and exit.
 
 **Example:**
 
 ```c
-    "n6002": {
+    "n6012": {
       "enabled": true,
-      "platform": "Intel Acceleration Development Platform N6002",
+      "platform": "Silicom SmartNIC N6012",
       "devices": [
-        { "name": "n6002_pf", "id": [ "0xff00", "0x1234", "0xff00", "0x5678" ] },
-        { "name": "n6002_vf", "id": [ "0xff00", "0x5555", "0xff00", "0x5678" ] }
+        { "name": "n6012_pf", "id": [ "0xff00", "0x1234", "0xff00", "0x5678" ] },
+        { "name": "n6012_vf", "id": [ "0xff00", "0x5555", "0xff00", "0x5678" ] }
       ],
       "opae": {
         "plugin": [
           {
             "enabled": true,
             "module": "libxfpga.so",
-            "devices": [ "n6002_pf" ],
+            "devices": [ "n6012_pf" ],
             "configuration": {}
           },
           {
             "enabled": true,
             "module": "libopae-v.so",
-            "devices": [ "n6002_pf", "n6002_vf" ],
+            "devices": [ "n6012_pf", "n6012_vf" ],
             "configuration": {}
           }
         ],
@@ -4905,8 +4896,8 @@ enum fpga_hw_type {
             "enabled": true,
             "module": "libboard_n6000.so",
             "devices": [
-              { "device": "n6002_pf", "feature_id": "0x12" },
-              { "device": "n6002_vf", "feature_id": "0x12" }
+              { "device": "n6012_pf", "feature_id": "0x12" },
+              { "device": "n6012_vf", "feature_id": "0x12" }
             ]
           }
         ],
@@ -4914,7 +4905,7 @@ enum fpga_hw_type {
          {
             "enabled": true,
             "module": "libfpgad-vc.so",
-            "devices": [ "n6002_pf" ],
+            "devices": [ "n6012_pf" ],
             "configuration": {
               "cool-down": 30,
               "get-aer":     [ "setpci -s %s ECAP_AER+0x08.L",
@@ -4931,20 +4922,20 @@ enum fpga_hw_type {
         "rsu": [
           {
             "enabled": true,
-            "devices": [ "n6002_pf" ],
+            "devices": [ "n6012_pf" ],
             "fpga_default_sequences": "common_rsu_sequences"
           }
         ],
         "fpgareg": [
           {
             "enabled": true,
-            "devices": [ "n6002_pf", "n6002_vf" ]
+            "devices": [ "n6012_pf", "N6012_vf" ]
           }
         ],
         "opae.io": [
           {
             "enabled": true,
-            "devices": [ "n6002_pf", "n6002_vf" ]
+            "devices": [ "n6012_pf", "N6012_vf" ]
           }
         ]
       }
@@ -4964,7 +4955,7 @@ enum fpga_hw_type {
      "n5014",
      "n6000",
      "n6001",
-     "n6002",
+     "n6012",
      ...
 ```
 These conclude our integration of our new platform with the OPAE SDK. The next step is to download the source for linux-dfl (as shown above) 
@@ -4976,11 +4967,11 @@ one for PF0 and the other for PF0-VF. Save and exit.
 **Example:**
 
 ```c
-/* N6002 IDS */
-#define PCIE_DEVICE_ID_PF_N6002                 0x1234
-#define PCIE_VENDOR_ID_PF_N6002                 0xff00
-#define PCIE_SUBDEVICE_ID_PF_N6002              0x5678
-#define PCIE_DEVICE_ID_VF_N6002                 0x5555
+/* N6012 IDS */
+#define PCIE_DEVICE_ID_PF_N6012                 0x1234
+#define PCIE_VENDOR_ID_PF_N6012                 0xff00
+#define PCIE_SUBDEVICE_ID_PF_N6012              0x5678
+#define PCIE_DEVICE_ID_VF_N6012                 0x5555
 ```
 
 **Example:**
@@ -4988,19 +4979,19 @@ one for PF0 and the other for PF0-VF. Save and exit.
 ```c
 static struct pci_device_id cci_pcie_id_tbl[] = {
         ...
-        {PCI_DEVICE_SUB(PCIE_VENDOR_ID_PF_N6002, PCIE_DEVICE_ID_PF_N6002,
-                    PCIE_VENDOR_ID_PF_N6002, PCIE_SUBDEVICE_ID_PF_N6002),}, //N6002 PF0
-        {PCI_DEVICE_SUB(PCIE_VENDOR_ID_PF_N6002, PCIE_DEVICE_ID_VF_N6002,
-                    PCIE_VENDOR_ID_PF_N6002, PCIE_SUBDEVICE_ID_PF_N6002),}, //N6002 PF0-VF
+        {PCI_DEVICE_SUB(PCIE_VENDOR_ID_PF_N6012, PCIE_DEVICE_ID_PF_N6012,
+                    PCIE_VENDOR_ID_PF_N6012, PCIE_SUBDEVICE_ID_PF_N6012),}, //N6012 PF0
+        {PCI_DEVICE_SUB(PCIE_VENDOR_ID_PF_N6012, PCIE_DEVICE_ID_VF_N6012,
+                    PCIE_VENDOR_ID_PF_N6012, PCIE_SUBDEVICE_ID_PF_N6012),}, //N6012 PF0-VF
                     ...
 ```
 
 This concludes our integration our new platform with the linux-dfl driver set. Build and install the linux-dfl enabled kernel and the OPAE SDK userspace libraries as discussed in their relevant
-sections in the user guide linked above. If the above conditions have been met, and your N6001 board has been configured with this new "N6002" FIM, you should see the following output when running the command "fpgainfo fme" (your Bitstream ID,
+sections in the user guide linked above. If the above conditions have been met, and your N6001 board has been configured with this new "N6012" FIM, you should see the following output when running the command "fpgainfo fme" (your Bitstream ID,
 PR Interface ID, and Image Info entries may differ). Check that the board's display name at the top and values for Vendor/Device/SubVendor/Subdevice IDs are correct.
 
 ```c
-Intel Acceleration Development Platform N6002
+Silicom SmartNIC N6012
 Board Management Controller NIOS FW version: 3.11.0
 Board Management Controller Build version: 3.11.0
 //****** FME ******//
@@ -5030,72 +5021,73 @@ Altera® Corporation technologies may require enabled hardware, software or serv
 OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of the Khronos Group™.  
 
 
-[Open FPGA Stack (OFS) Collateral Site]: https://ofs.github.io/ofs-2025.1-1
-[OFS Welcome Page]: https://ofs.github.io/ofs-2025.1-1
-[OFS Collateral for Stratix® 10 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/ofs-2025.1-1/hw/doc_modules/contents_s10_pcie_attach
-[OFS Collateral for Agilex™ 7 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/ofs-2025.1-1/hw/doc_modules/contents_agx7_pcie_attach
-[OFS Collateral for Agilex™ SoC Attach Reference FIM]: https://ofs.github.io/ofs-2025.1-1/hw/doc_modules/contents_agx7_soc_attach
+[Open FPGA Stack (OFS) Collateral Site]: https://ofs.github.io/${{env.OFS_mkdocs_release}}
+[OFS Welcome Page]: https://ofs.github.io/${{env.OFS_mkdocs_release}}
+[OFS Collateral for Agilex® 7 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_agx7_pcie_attach
+[OFS Collateral for Stratix® 10 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_s10_pcie_attach
+[OFS Collateral for Agilex® SoC Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_agx7_soc_attach
 
 
-[Automated Evaluation User Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/d5005/user_guides/ug_eval_ofs_d5005/ug_eval_script_ofs_d5005/
-[Automated Evaluation User Guide: OFS for Agilex™ 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/ug_eval_script_ofs_agx7_pcie_attach/ug_eval_script_ofs_agx7_pcie_attach/
-[Automated Evaluation User Guide: OFS for Agilex™ 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/user_guides/ug_eval_ofs/ug_eval_script_ofs_f2000x/
+[Automated Evaluation User Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_eval_script_ofs_agx7_pcie_attach/ug_eval_script_ofs_agx7_pcie_attach/
+[Automated Evaluation User Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_eval_ofs_d5005/ug_eval_script_ofs_d5005/
+[Automated Evaluation User Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_eval_ofs/ug_eval_script_ofs_f2000x/
 
 
-[Board Installation Guide: OFS for Acceleration Development Platforms]: https://ofs.github.io/ofs-2025.1-1/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines
-[Board Installation Guide: OFS for Agilex™ 7 PCIe Attach Development Kits]: https://ofs.github.io/ofs-2025.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
-[Board Installation Guide: OFS For Agilex™ 7 SoC Attach IPU F2000X-PL]: https://ofs.github.io/ofs-2025.1-1/hw/common/board_installation/f2000x_board_installation/f2000x_board_installation
-[Board Installation Guide: OFS for Agilex™ 5 PCIe Attach Development Kits]: https://ofs.github.io/ofs-2025.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
+[Board Installation Guide: OFS for Acceleration Development Platforms]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines
+[Board Installation Guide: OFS for Agilex® 7 PCIe Attach Development Kits]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
+[Board Installation Guide: OFS for Agilex® 5 PCIe Attach Development Kits]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
+[Board Installation Guide: OFS For Agilex® 7 SoC Attach IPU F2000X-PL]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/f2000x_board_installation/f2000x_board_installation
 
 
-[Software Installation Guide: OFS for PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach
-[Software Installation Guide: OFS for Agilex™ 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/common/sw_installation/soc_attach/sw_install_soc_attach
+[Software Installation Guide: OFS on Red Hat Enterprise Linux]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach
+[Software Installation Guide: OFS on Ubuntu]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/soc_attach/sw_install_soc_attach
+[Software Installation Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/soc_attach/sw_install_soc_attach
 
 
-[Getting Started Guide: OFS for Stratix 10® FPGA PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/d5005/user_guides/ug_qs_ofs_d5005/ug_qs_ofs_d5005/
-[Getting Started Guide: OFS for Agilex™ 7 PCIe Attach FPGAs (I-Series Development Kit (2xR-Tile, 1xF-Tile))]: https://ofs.github.io/ofs-2025.1-1/hw/iseries_devkit/user_guides/ug_qs_ofs_iseries/ug_qs_ofs_iseries/
-[Getting Started Guide: OFS for Agilex™ 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))]: https://ofs.github.io/ofs-2025.1-1/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/ug_qs_ofs_ftile/
-[Getting Started Guide: OFS for Agilex™ 7 PCIe Attach FPGAs (Intel® FPGA SmartNIC N6001-PL/N6000-PL)]: https://ofs.github.io/ofs-2025.1-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/
-[Getting Started Guide: OFS for Agilex™ 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (I-Series Development Kit (2xR-Tile, 1xF-Tile))]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/iseries_devkit/user_guides/ug_qs_ofs_iseries/ug_qs_ofs_iseries/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/ug_qs_ofs_ftile/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (Silicom FPGA SmartNIC N6010/N6011)]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/
+[Getting Started Guide: OFS for Stratix 10® FPGA PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_qs_ofs_d5005/ug_qs_ofs_d5005/
+[Getting Started Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/
 
 
-[Shell Technical Reference Manual: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/
-[Shell Technical Reference Manual: OFS for Agilex™ 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/
-[Shell Technical Reference Manual: OFS for Agilex™ 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/reference_manuals/ofs_fim/mnl_fim_ofs/
+[Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/
+[Shell Technical Reference Manual: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/
+[Shell Technical Reference Manual: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/reference_manuals/ofs_fim/mnl_fim_ofs/
 
 
-[Shell Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/
-[Shell Developer Guide: OFS for Agilex™ 7 PCIe Attach (2xR-tile, F-tile) FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/iseries_devkit/dev_guides/fim_dev/ug_ofs_iseries_dk_fim_dev/
-[Shell Developer Guide: OFS for Agilex™ 7 PCIe Attach (2xF-tile) FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/ftile_devkit/dev_guides/fim_dev/ug_ofs_ftile_dk_fim_dev/
-[Shell Developer Guide: OFS for Agilex™ 7 PCIe Attach (P-tile, E-tile) FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
-[Shell Developer Guide: OFS for Agilex™ 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/
-[Shell Developer Guide: OFS for Agilex™ 5 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xR-tile, F-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/iseries_devkit/dev_guides/fim_dev/ug_ofs_iseries_dk_fim_dev/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xF-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/ug_ofs_ftile_dk_fim_dev/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (P-tile, E-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
+[Shell Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
+[Shell Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/
+[Shell Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/
 
 
-[Workload Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/d5005/dev_guides/afu_dev/ug_dev_afu_d5005/
-[Workload Developer Guide: OFS for Agilex™ 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/
-[Workload Developer Guide: OFS for Agilex™ 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/dev_guides/afu_dev/ug_dev_afu_ofs_f2000x/
-[Workload Developer Guide: OFS for Agilex™ 5 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/agx5/user_guides/afu_dev/ug_dev_afu_ofs_agx5/
+[Workload Developer Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/
+[Workload Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/ug_dev_afu_ofs_agx5/
+[Workload Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/dev_guides/afu_dev/ug_dev_afu_d5005/
+[Workload Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/dev_guides/afu_dev/ug_dev_afu_ofs_f2000x/
 
 
-[oneAPI Accelerator Support Package (ASP): Getting Started User Guide]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/oneapi_asp/ug_oneapi_asp/
-[oneAPI Accelerator Support Package(ASP) Reference Manual: Open FPGA Stack]: https://ofs.github.io/ofs-2025.1-1/hw/common/reference_manual/oneapi_asp/oneapi_asp_ref_mnl/
+[oneAPI Accelerator Support Package (ASP): Getting Started User Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/oneapi_asp/ug_oneapi_asp/
+[oneAPI Accelerator Support Package(ASP) Reference Manual: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/reference_manual/oneapi_asp/oneapi_asp_ref_mnl/
 
 
-[UVM Simulation User Guide: OFS for Stratix® 10 PCIe Attach]: https://ofs.github.io/ofs-2025.1-1/hw/d5005/user_guides/ug_sim_ofs_d5005/ug_sim_ofs_d5005/
-[UVM Simulation User Guide: OFS for Agilex™ 7 PCIe Attach]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/ug_sim_ofs_agx7_pcie_attach/ug_sim_ofs_agx7_pcie_attach/
-[UVM Simulation User Guide: OFS for Agilex™ 7 SoC Attach]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/user_guides/ug_sim_ofs/ug_sim_ofs/
+[UVM Simulation User Guide: OFS for Agilex® 7 PCIe Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_sim_ofs_agx7_pcie_attach/ug_sim_ofs_agx7_pcie_attach/
+[UVM Simulation User Guide: OFS for Stratix® 10 PCIe Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_sim_ofs_d5005/ug_sim_ofs_d5005/
+[UVM Simulation User Guide: OFS for Agilex® 7 SoC Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_sim_ofs/ug_sim_ofs/
 
 
-[FPGA Developer Journey Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/ug_fpga_developer/ug_fpga_developer/ 
-[PIM Based AFU Developer Guide]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/
-[AFU Simulation Environment User Guide]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/ug_dev_afu_sim_env/
-[AFU Host Software Developer Guide]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_host_software/ug_dev_afu_host_software/
-[Docker User Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/ug_docker/ug_docker/
-[KVM User Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/ug_kvm/ug_kvm/
-[Hard Processor System Software Developer Guide: OFS for Agilex™ FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/n6001/dev_guides/hps_dev/hps_developer_ug/
-[Software Reference Manual: Open FPGA Stack]: https://ofs.github.io/ofs-2025.1-1/hw/common/reference_manual/ofs_sw/mnl_sw_ofs/
-[Troubleshooting Guide for OFS Agilex™ 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/ug_troubleshoot/ug_agx7_troubleshoot/
+[FPGA Developer Journey Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_fpga_developer/ug_fpga_developer/ 
+[PIM Based AFU Developer Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/
+[AFU Simulation Environment User Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/ug_dev_afu_sim_env/
+[AFU Host Software Developer Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_host_software/ug_dev_afu_host_software/
+[Docker User Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_docker/ug_docker/
+[KVM User Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_kvm/ug_kvm/
+[Hard Processor System Software Developer Guide: OFS for Agilex® FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/hps_dev/hps_developer_ug/
+[Software Reference Manual: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/reference_manual/ofs_sw/mnl_sw_ofs/
+[Troubleshooting Guide for OFS Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_troubleshoot/ug_agx7_troubleshoot/
 
 
 [OFS repository - linux-dfl]: https://github.com/OFS/linux-dfl
@@ -5105,16 +5097,8 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 [examples-afu]: https://github.com/OFS/examples-afu.git
 
 
-[Intel® oneAPI Base Toolkit (Base Kit)]: https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html
-[Intel® oneAPI Toolkits Installation Guide for Linux* OS]: https://www.intel.com/content/www/us/en/develop/documentation/installation-guide-for-intel-oneapi-toolkits-linux/top.html
-[Intel® oneAPI Programming Guide]: https://www.intel.com/content/www/us/en/develop/documentation/oneapi-programming-guide/top.html
-[FPGA Optimization Guide for Intel® oneAPI Toolkits]: https://www.intel.com/content/www/us/en/develop/documentation/oneapi-fpga-optimization-guide/top.html
-[oneAPI-samples]: https://github.com/oneapi-src/oneAPI-samples.git
-[Intel® oneAPI DPC++/C++ Compiler Handbook for Intel® FPGAs]: https://www.intel.com/content/www/us/en/docs/oneapi-fpga-add-on/developer-guide/current.html
-
-
-[OPAE SDK]: https://ofs.github.io/ofs-2025.1-1/sw/fpga_api/quick_start/readme/
-[OFS DFL kernel driver]: https://ofs.github.io/ofs-2025.1-1/sw/fpga_api/quick_start/readme/#build-the-opae-linux-device-drivers-from-the-source
+[OPAE SDK]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/quick_start/readme/
+[OFS DFL kernel driver]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/quick_start/readme/#build-the-opae-linux-device-drivers-from-the-source
 
 
 [Connecting an AFU to a Platform using PIM]: https://github.com/OPAE/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_AFU_interface.md
@@ -5131,15 +5115,18 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 [ifcs_classes]: https://github.com/OFS/ofs-platform-afu-bbb/tree/master/plat_if_develop/ofs_plat_if/src/rtl/ifc_classes
 [utils]: https://github.com/OFS/ofs-platform-afu-bbb/tree/master/plat_if_develop/ofs_plat_if/src/rtl/utils
 [Device Feature List Overview]: https://github.com/OFS/linux-dfl/blob/fpga-ofs-dev/Documentation/fpga/dfl.rst#device-feature-list-dfl-overview
-
+[example AFUs]: https://github.com/OFS/examples-afu.git
+[examples AFU]: https://github.com/OFS/examples-afu.git
 
 
 [Token authentication requirements for Git operations]: https://github.blog/2020-12-15-token-authentication-requirements-for-git-operations
-[4.0 OPAE Software Development Kit]: https://ofs.github.io/ofs-2025.1-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
-[6.2 Installing the OPAE SDK On the Host]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/#62-installing-the-opae-sdk-on-the-host
+[4.0 OPAE Software Development Kit]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
+[6.2 Installing the OPAE SDK On the Host]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/#62-installing-the-opae-sdk-on-the-host
 
-[Signal Tap Logic Analyzer: Introduction & Getting Started]: https://www.intel.com/content/www/us/en/programmable/support/training/course/odsw1164.html
-[Quartus Pro Prime Download]: https://www.intel.com/content/www/us/en/software-kit/839515/intel-quartus-prime-pro-edition-design-software-version-24-3-for-linux.html
+[Pin-Out Files for Altera FPGAs]: https://www.altera.com/developers/device-resources/pinouts
+
+[Signal Tap Logic Analyzer: Introduction & Getting Started]: https://docs.altera.com/r/docs/683819/26.1/quartus-prime-pro-edition-user-guide/signal-tap-logic-analyzer-introduction
+[Quartus Pro Prime Download]: http://www.altera.com/download
 
 [Red Hat Linux]: https://access.redhat.com/downloads/content/479/ver=/rhel---9/9.4/x86_64/product-software
 [OFS GitHub Docker]: https://github.com/OFS/ofs.github.io/tree/main/docs/hw/common/user_guides/ug_docker
@@ -5148,9 +5135,9 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 
 [Device Feature List Feature IDs]: https://github.com/OFS/dfl-feature-id/blob/main/dfl-feature-ids.rst
 
-[OFS 2024.1 F2000X-PL Release Notes]: https://github.com/OFS/ofs-f2000x-pl/releases/tag/ofs-2025.1-1
+[OFS 2024.1 F2000X-PL Release Notes]: https://github.com/OFS/ofs-f2000x-pl/releases/tag/${{env.OFS_mkdocs_release}}
 
-[AXI Streaming IP for PCI Express User Guide]: https://www.intel.com/content/www/us/en/docs/programmable/790711/24-3-1/introduction.html
+[AXI Streaming IP for PCI Express User Guide]: https://docs.altera.com/r/docs/790711/26.1/axi-streaming-ip-for-pci-express-user-guide/introduction
 
 [PIM Core Concepts]: https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_core_concepts.md
  

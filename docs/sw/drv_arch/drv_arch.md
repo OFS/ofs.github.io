@@ -154,10 +154,10 @@ The FME Platform Module Device Driver performs the the following functions:
 * Creates the FME sysfs files and implements the FME sysfs file accessors.
 * Implements the FME private feature sub-drivers.
 * FME private feature sub-drivers:
-    * FME Header
-    * Partial Reconfiguration
-    * Global Error
-    * Global Performance
+  * FME Header
+  * Partial Reconfiguration
+  * Global Error
+  * Global Performance
 
 ### Port Platform Module Device Driver ###
 
@@ -174,10 +174,10 @@ The Port Platform Module Device Driver performs the the following functions:
 * Creates the Port character device node.
 * Creates the Port sysfs files and implements the Port sysfs file accessors.
 * Implements the following Port private feature sub-drivers.
-    * Port Header
-    * AFU
-    * Port Error
-    * Signal Tap
+  * Port Header
+  * AFU
+  * Port Error
+  * Signal Tap
 
 ### OPAE FPGA Driver Interface ###
 The user-space interface consists of a sysfs hierarchy and ioctl requests. Most

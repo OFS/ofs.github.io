@@ -1,17 +1,17 @@
-# **AFU Developer Guide: OFS for Stratix® 10 FPGA PCIe Attach FPGAs**
+# **AFU Developer Guide: OFS for ${{env.D5005_DEVICE}} PCIe Attach FPGAs**
 
 ## **1. Introduction**
 
-This document is a design guide for creating an Accelerator Functional Unit (AFU) using Open FPGA Stack (OFS) for Stratix® 10 FPGA. The AFU concept consists of separating the FPGA design development process into two parts, the FIM and AFU, as shown in the diagram below:
+This document is a design guide for creating an Accelerator Functional Unit (AFU) using Open FPGA Stack (OFS) for ${{env.D5005_DEVICE}}. The AFU concept consists of separating the FPGA design development process into two parts, the FIM and AFU, as shown in the diagram below:
 ![](./images/FIM_top_intro.png)
 </br></br>
 
-This diagram shows the FPGA board interface development separation from the internal FPGA workload creation. This separation starts with the FPGA Interface Manager (FIM), which consists of the external interfaces and board management functions. The FIM is the base system layer typically provided by board vendors. The FIM interface is specific to a particular physical platform. The AFU uses the external interfaces with user-defined logic to perform a specific application. Separating the lengthy and complicated process of developing and integrating external interfaces for an FPGA into a board allows the AFU developer to focus on their workload needs.  OFS for Stratix® 10 FPGA provides the following tools for rapid AFU development:
+This diagram shows the FPGA board interface development separation from the internal FPGA workload creation. This separation starts with the FPGA Interface Manager (FIM), which consists of the external interfaces and board management functions. The FIM is the base system layer typically provided by board vendors. The FIM interface is specific to a particular physical platform. The AFU uses the external interfaces with user-defined logic to perform a specific application. Separating the lengthy and complicated process of developing and integrating external interfaces for an FPGA into a board allows the AFU developer to focus on their workload needs.  OFS for ${{env.D5005_DEVICE}} provides the following tools for rapid AFU development:
 
 - Scripts for both compilation setup
 - Integration with Open Programmable Acceleration Engine (OPAE) SDK for rapid software development for your AFU application
 
-Please notice that the AFU region consists of both static and PR logic in the above block diagram. Creating AFU logic for the static region is described in [Shell Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs](https://ofs.github.io/ofs-2025.1-1/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/). This guide covers logic in the AFU Main (PR) region.
+Please notice that the AFU region consists of both static and PR logic in the above block diagram. Creating AFU logic for the static region is described in [Shell Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/). This guide covers logic in the AFU Main (PR) region.
 
 
 ### **1.1 Document Organization**
@@ -19,17 +19,17 @@ Please notice that the AFU region consists of both static and PR logic in the ab
 This document is organized as follows:
 
 - Description of design flow
-- Interfaces and functionality provided in the Intel® FPGA PAC D5005 FIM
+- Interfaces and functionality provided in the ${{env.D5005_BOARD}} FIM
 - Downloading and installing OFS and OPAE SDK
 - Hardware/Software co-simulation using ASE
-- Testing the AFU example in Intel® FPGA PAC D5005
+- Testing the AFU example in ${{env.D5005_BOARD}}
 - Debugging an AFU with Remote Signal Tap
 
 This guide provides theory followed by tutorial steps to solidify your AFU development knowledge.
 
-This guide uses the Intel® FPGA PAC D5005 as the platform for all tutorial steps. Additionally, this guide and the tutorial steps can be used with other platforms; However, please consult the **board** and FIM supplier of other platforms for specific instructions on the use of custom FIM to develop  AFU design.
+This guide uses the ${{env.D5005_BOARD}} as the platform for all tutorial steps. Additionally, this guide and the tutorial steps can be used with other platforms; However, please consult the **board** and FIM supplier of other platforms for specific instructions on the use of custom FIM to develop  AFU design.
 
-If you have worked with previous Programmable Acceleration products, you will find OFS for Stratix® 10 FPGA is similar; however, there are differences, and you are advised to carefully read and follow the tutorial steps to understand the design tools and flow fully.
+If you have worked with previous Programmable Acceleration products, you will find OFS for ${{env.D5005_DEVICE}} is similar; however, there are differences, and you are advised to carefully read and follow the tutorial steps to understand the design tools and flow fully.
 
 
 
@@ -50,20 +50,20 @@ To run the tutorial steps in this guide requires this **development** environmen
 
 | Item                          | Version         |
 | ------------------------- | ---------- |
-|  Operating System   | RHEL 8.6 |
-| Python    | 3.6.8 |
-| cmake     | 3.15 |
-| GCC       | 8.5.0 |
-| git       | 1.8.3.1 |
-| perl      | 5.8.8 |
+|  Operating System   | ${{env.D5005_HOST_OS_S}} |
+| Python    | ${{env.D5005_PYTHON_VER}} |
+| cmake     | ${{env.D5005_CMAKE_VER}} |
+| GCC       | ${{env.D5005_GCC_VER}} |
+| git       | ${{env.D5005_GIT_VER}} |
+| perl      | ${{env.D5005_PERL_VER}} |
 
 Verify your development has the above tools installed.
 
 
 The following server and PAC card are required to run the examples in this guide:
 
-1. Intel® FPGA PAC D5005 with root entry hash erased (Please contact Altera® for root entry hash erase instructions). The standard Intel® FPGA PAC D5005 card is programmed only to allow the FIM binary files signed by Altera® to be loaded. The root entry hash erases process will allow unsigned FIM binary files to be loaded.
-2. Intel® FPGA PAC D5005 installed in a qualified server following instructions in [Board Installation Guide: OFS for Acceleration Development Platforms](https://ofs.github.io/ofs-2025.1-1/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines).
+1. ${{env.D5005_BOARD}} with root entry hash erased (Please contact Altera® for root entry hash erase instructions). The standard ${{env.D5005_BOARD}} card is programmed only to allow the FIM binary files signed by Altera® to be loaded. The root entry hash erases process will allow unsigned FIM binary files to be loaded.
+2. ${{env.D5005_BOARD}} installed in a qualified server following instructions in [Board Installation Guide: OFS for Acceleration Development Platforms](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines).
 
 ### **1.3 Acceleration Functional Unit (AFU) Development Flow**
 
@@ -77,38 +77,69 @@ OFS Stack provides a rapid design methodology for creating complex FPGA applicat
 
 For any non-Altera® platform, contact your board vendor for the above components specific to the platform.
 
-To start with AFU development, the first step should be to understand your platform capabilities. For example, what interface is the FPGA connected to the Host machine over PCI-E, if it is AXI like the Stratix® 10 FPGA Platform, or CCIP or CXL. Does the platform provide an External Memory Interface or the HSSI interface? Once you know what the platform offers, you can develop your AFU requirements and architecture as the next step. 
+To start with AFU development, the first step should be to understand your platform capabilities. For example, what interface is the FPGA connected to the Host machine over PCI-E, if it is AXI like the ${{env.D5005_DEVICE}} Platform, or CCIP or CXL. Does the platform provide an External Memory Interface or the HSSI interface? Once you know what the platform offers, you can develop your AFU requirements and architecture as the next step. 
 
-This document will cover example AFU architecture and things that will help build AFU for Stratix® 10 FPGA reference platform and others coming in the future. In addition, this knowledge can be relatively applied for AFU development on other vendor-provided platforms.
+This document will cover example AFU architecture and things that will help build AFU for ${{env.D5005_DEVICE}} reference platform and others coming in the future. In addition, this knowledge can be relatively applied for AFU development on other vendor-provided platforms.
 
 The figure below shows a typical AFU development process independent of the platform used. 
 
 <br>
 
 ```mermaid
-flowchart  TB;
-    A[Understand platform capabilities with OFS]-->B[Review AFU requirements and code samples provided];
-    B[Review AFU requirements and code samples provided]-->C[Define AFU architecture];
-    C[Define AFU architecture]-->D[Design AFU hardware];
-    D[Design AFU hardware]-->E[Develop AFU software to control hardware];
-    E[Develop AFU software to control hardware]-->F{"Simulate in AFU Simulation Enviroment (ASE)"};
-    F:::if -- Pass --> H["Compile AFU for synthesis, place & route and timing (uses Quartus)"];
-    H["Compile AFU for synthesis, place & route and timing (uses Quartus)"] --> I["Analyze Quartus Compile reports"];
-    I --> J{"Quartus reports clean? (e.g. timing closed)"};
-    J:::if -- No --> P2;
-    J -- Yes --> K["Run/Validate design on OFS Platform"];
-    K --> L{"Hardware validation pass?"};
-    L == Yes ==> M["AFU ready to deploy"];
-    L -- No --> N["Debug on hardware using traditional FPGA tools (e.g. SignalTab"];
-    N --> P2["Fix AFU design (e.g Design changes, timing closure constraints)"];
-    P2 --> O{"Need functional validation?"};
-    O:::if -- Yes -->P["Fix AFU design (e.g Functional design changes, bug fixes)"];
-    O -- No -->H;    
-    F -- Fail --> P;
-    P -->D;      
-    
-    classDef default color:#fff,fill:#0071c5,stroke:#71c5,stroke-width:1px
-    classDef if color:#0071c5,fill:#fff,stroke:#0071c5,stroke-width:2px
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: Verdana
+    fontSize: 15px
+    lineColor: "#3963fd"
+    edgeLabelBackground: "#ffffff"
+  flowchart:
+    curve: basis
+    wrappingWidth: 560
+    nodeSpacing: 40
+    rankSpacing: 40
+    padding: 22
+---
+flowchart TB
+    classDef step fill:#041122,stroke:#0026ff,stroke-width:2px,color:#ffffff;
+    classDef fix fill:#041122,stroke:#7491ff,stroke-width:2px,stroke-dasharray:6 4,color:#ffffff;
+    classDef decision fill:#0d1b45,stroke:#63ceff,stroke-width:2px,color:#ffffff;
+    classDef done fill:#041122,stroke:#63ceff,stroke-width:4px,color:#ffffff;
+
+    A("<div style='width:320px'><small><b style='color:rgb(99,206,255)'>PLAN</b></small><br/><big><b>Understand Platform<br/>Capabilities</b></big><br/>with OFS</div>"):::step
+    B("<div style='width:320px'><small><b style='color:rgb(99,206,255)'>PLAN</b></small><br/><big><b>Review AFU Requirements</b></big><br/>and the code samples provided</div>"):::step
+    C("<div style='width:320px'><small><b style='color:rgb(99,206,255)'>PLAN</b></small><br/><big><b>Define AFU Architecture</b></big></div>"):::step
+    D("<div style='width:320px'><small><b style='color:rgb(99,206,255)'>DESIGN</b></small><br/><big><b>Design AFU Hardware</b></big></div>"):::step
+    E("<div style='width:320px'><small><b style='color:rgb(99,206,255)'>DESIGN</b></small><br/><big><b>Develop AFU Software</b></big><br/>to control the hardware</div>"):::step
+    F{"<b>Simulate<br/>in ASE</b><br/><small>AFU Simulation<br/>Environment</small>"}:::decision
+    H("<div style='width:320px'><small><b style='color:rgb(99,206,255)'>COMPILE</b></small><br/><big><b>Compile AFU</b></big><br/>Synthesis, place & route and timing<br/>(uses Quartus®)</div>"):::step
+    I("<div style='width:320px'><small><b style='color:rgb(99,206,255)'>COMPILE</b></small><br/><big><b>Analyze Compile Reports</b></big><br/>Quartus® compile reports</div>"):::step
+    J{"<b>Quartus®<br/>reports clean?</b><br/><small>e.g. timing closed</small>"}:::decision
+    K("<div style='width:320px'><small><b style='color:rgb(99,206,255)'>VALIDATE</b></small><br/><big><b>Run and Validate Design</b></big><br/>on the OFS platform</div>"):::step
+    L{"<b>Hardware validation<br/>passes?</b>"}:::decision
+    M("<div style='width:320px'><small><b style='color:rgb(99,206,255)'>DEPLOY</b></small><br/><big><b>AFU Ready to Deploy</b></big></div>"):::done
+    N("<div style='width:320px'><small><b style='color:rgb(116,145,255)'>DEBUG</b></small><br/><big><b>Debug on Hardware</b></big><br/>Traditional FPGA tools (e.g. Signal Tap)</div>"):::fix
+    P2("<div style='width:320px'><small><b style='color:rgb(116,145,255)'>FIX</b></small><br/><big><b>Fix AFU Design</b></big><br/>e.g. design changes,<br/>timing closure constraints</div>"):::fix
+    O{"<b>Need functional<br/>validation?</b>"}:::decision
+    P("<div style='width:320px'><small><b style='color:rgb(116,145,255)'>FIX</b></small><br/><big><b>Fix AFU Design</b></big><br/>e.g. functional design changes,<br/>bug fixes</div>"):::fix
+
+    A --> B --> C --> D --> E --> F
+    F -- Pass --> H
+    H --> I --> J
+    J -- No --> P2
+    J -- Yes --> K
+    K --> L
+    L == Yes ==> M
+    L -- No --> N
+    N --> P2
+    P2 --> O
+    O -- Yes --> P
+    O -- No --> H
+    F -- Fail --> P
+    P --> D
+
+    linkStyle default stroke:#3963fd,stroke-width:2.5px;
 ```
 
 #### **1.3.1. High Level Data Flow**
@@ -129,8 +160,8 @@ The control and data are composed of the following:
   * HPS Peripheral
 
 * Fabrics
-   * Peripheral Fabric (multi-drop)
-   * AFU Streaming fabric (point to point)
+  * Peripheral Fabric (multi-drop)
+  * AFU Streaming fabric (point to point)
 
 Peripherals are connected using AXI or Avalon:
 
@@ -144,11 +175,11 @@ Peripherals are presented to software as:
 
 The peripherals connected to the peripheral fabric are primarily OPAE managed resources, whereas the peripherals connected to the AFU are "primarily" driven by native OS drivers. The word "primarily" is used since the AFU is not mandated to expose all its peripherals to OPAE. Instead, it can be connected to the peripheral fabric but can choose to expose only a subset of its capability to OPAE.
 
-OFS uses a defined set of CSRs to expose the functionality of the FPGA to the host software. These registers are described in [Open FPGA Stack Reference Manual - MMIO Regions section](https://ofs.github.io/ofs-2024.1-1/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/#7-mmio-regions).
+OFS uses a defined set of CSRs to expose the functionality of the FPGA to the host software. These registers are described in [Open FPGA Stack Reference Manual - MMIO Regions section](https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/#7-mmio-regions).
 
-If you make changes to the FIM that affect the software operation, OFS provides a mechanism to communicate that information to the proper software driver. The [Device Feature Header (DFH) structure](https://ofs.github.io/ofs-2024.1-1/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/#721-device-feature-header-dfh-structure) provides a mechanism to maintain compatibility with OPAE software. Please see [FPGA Device Feature List (DFL) Framework Overview](https://github.com/ofs/linux-dfl/blob/fpga-ofs-dev/Documentation/fpga/dfl.rst#fpga-device-feature-list-dfl-framework-overview) for an excellent description of DFL operation from the driver perspective.
+If you make changes to the FIM that affect the software operation, OFS provides a mechanism to communicate that information to the proper software driver. The [Device Feature Header (DFH) structure](https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/#721-device-feature-header-dfh-structure) provides a mechanism to maintain compatibility with OPAE software. Please see [FPGA Device Feature List (DFL) Framework Overview](https://github.com/ofs/linux-dfl/blob/fpga-ofs-dev/Documentation/fpga/dfl.rst#fpga-device-feature-list-dfl-framework-overview) for an excellent description of DFL operation from the driver perspective.
 
-When planning your address space for your FIM updates, please be aware OFS FIM targeting Intel® FPGA PAC D5005, 256KB of MMIO region is allocated for external FME features, and 128kB of MMIO region is given for external port features. Each external feature must implement a feature DFH, and the DFH needs to be placed at the 4KB boundary. The last feature in the external feature list must have the EOL bit in its DFH set to 1 to mark the end of the external feature list. Since the FPGA address space is limited, consider using an indirect addressing scheme to conserve address space.
+When planning your address space for your FIM updates, please be aware OFS FIM targeting ${{env.D5005_BOARD}}, 256KB of MMIO region is allocated for external FME features, and 128kB of MMIO region is given for external port features. Each external feature must implement a feature DFH, and the DFH needs to be placed at the 4KB boundary. The last feature in the external feature list must have the EOL bit in its DFH set to 1 to mark the end of the external feature list. Since the FPGA address space is limited, consider using an indirect addressing scheme to conserve address space.
 
 
 #### **1.3.2. Considerations for PIM Usage**
@@ -162,7 +193,7 @@ The following resources are available to assist in creating an AFU:
 
 [PIM Core Concepts](https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_core_concepts.md) provides details on using the PIM and its capabilities. 
 
-[PIM Based AFU Developer Guide](https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/) provides details on interfacing your AFU to the FIM using the PIM.
+[PIM Based AFU Developer Guide](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/) provides details on interfacing your AFU to the FIM using the PIM.
 
 The [examples-afu](https://github.com/OFS/examples-afu.git) repo provides several AFU examples: 
 
@@ -177,18 +208,18 @@ The [examples-afu](https://github.com/OFS/examples-afu.git) repo provides severa
 These examples can be run with the current OFS FIM package.  There are three [AFU types](https://github.com/OFS/examples-afu/tree/main/tutorial/afu_types) of examples provided (PIM based, hybrid and native).  Each example provides the following:
 
 * RTL, which includes the following interfaces: 
-   * [Host Channel](https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_host_channel.md): 
-     * Host memory, providing a DMA interface.
-     * MMIO, providing a CSR interface.  
-   * [Local Memory](https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_local_mem.md)
-* Host software example interfacing to the CSR interface and host memory interface, using the [OPAE C API](https://ofs.github.io/ofs-2024.1-1/sw/fpga_api/prog_guide/readme/#opae-c-api-programming-guide).
+  * [Host Channel](https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_host_channel.md): 
+    * Host memory, providing a DMA interface.
+    * MMIO, providing a CSR interface.  
+  * [Local Memory](https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_local_mem.md)
+* Host software example interfacing to the CSR interface and host memory interface, using the [OPAE C API](https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/sw/fpga_api/prog_guide/readme/#opae-c-api-programming-guide).
 * Accelerator Description File .json file
 * Source file list
 
-#### **1.3.3 AFU Interfaces Included with Intel® FPGA PAC D5005**
+#### **1.3.3 AFU Interfaces Included with ${{env.D5005_BOARD}}**
 
 
-The figure below shows the interfaces available to the AFU in this architecture. It also shows the design hierarchy with module names from the FIM (top.sv) to the PR  region AFU (afu_main.sv). One of the main differences from the previous Stratix® 10 FPGA OFS architecture is a static port gasket region (port_gasket.sv) that has components to facilitate the AFU and also consists of the GBS region (afu_main.sv) via the PR  slot. The Port Gasket contains all the PR -specific modules and logic, e.g., PR  slot reset/freeze control, user clock, remote STP etc. Architecturally, a Port Gasket can have multiple PR  slots to which user workload can be programmed. However, only one PR  slot is supported for OFS Release for Stratix® 10 FPGA. Therefore, everything in the Port Gasket until the PR  slot should be provided by the FIM developer. The task of the AFU developer is to add their desired application in the afu_main.sv module by stripping out unwanted logic and instantiating the target accelerator. As shown in the figure below, here are the interfaces connected to the AFU (highlighted in green) via Intel® FPGA PAC D5005 FIM:
+The figure below shows the interfaces available to the AFU in this architecture. It also shows the design hierarchy with module names from the FIM (top.sv) to the PR  region AFU (afu_main.sv). One of the main differences from the previous ${{env.D5005_DEVICE}} OFS architecture is a static port gasket region (port_gasket.sv) that has components to facilitate the AFU and also consists of the GBS region (afu_main.sv) via the PR  slot. The Port Gasket contains all the PR -specific modules and logic, e.g., PR  slot reset/freeze control, user clock, remote STP etc. Architecturally, a Port Gasket can have multiple PR  slots to which user workload can be programmed. However, only one PR  slot is supported for OFS Release for ${{env.D5005_DEVICE}}. Therefore, everything in the Port Gasket until the PR  slot should be provided by the FIM developer. The task of the AFU developer is to add their desired application in the afu_main.sv module by stripping out unwanted logic and instantiating the target accelerator. As shown in the figure below, here are the interfaces connected to the AFU (highlighted in green) via ${{env.D5005_BOARD}} FIM:
 
 * AXI Streaming (AXI-S) interface to the Host via PCIe Gen3x16
 * Avalon Memory-Mapped Channels (4) to the DDR4 EMIF interface
@@ -198,13 +229,13 @@ The figure below shows the interfaces available to the AFU in this architecture.
 
 #### **1.3.4. Platform Capabilities**
 
-The FIM targets operation in the Intel® FPGA PAC D5005 card.  The block diagram of the Intel® FPGA PAC D5005 is shown below:
+The FIM targets operation in the ${{env.D5005_BOARD}} card.  The block diagram of the ${{env.D5005_BOARD}} is shown below:
 ![](./images//d5005_Top.png)
 
-The key Intel® FPGA PAC D5005 FPGA interfaces are:
+The key ${{env.D5005_BOARD}} FPGA interfaces are:
 
 - Host interface 
-    - PCIe Gen3 x 16
+  - PCIe Gen3 x 16
 - Network interface
   - 2 - QSFP28 cages
   - Current FIM supports 1 x 10 GbE, other interfaces can be created  
@@ -228,11 +259,11 @@ This section covers:
 
 * Development environment set up
 * Retrieving and installing OFS, OPAE SDK
-*  Building theIntel® FPGA PAC D5005 FIM
+*  Building the${{env.D5005_BOARD}} FIM
 * Building a relocatable AFU tree
 * Compiling the host_chan_mmio example AFU
 
-Additionally, this section includes steps to demonstrate loading and running the host_chan_mmio example AFU in an Intel® FPGA PAC D5005 equipped Linux server.
+Additionally, this section includes steps to demonstrate loading and running the host_chan_mmio example AFU in an ${{env.D5005_BOARD}} equipped Linux server.
 
 
 
@@ -245,47 +276,47 @@ Typical development and hardware test environments consist of a development serv
 
 ![](./images/AFU_Dev_Deploy.png)
 
-Please refer to Unit Level Simulation if you would like to make any simulation [Unit Level Simulation](https://ofs.github.io/ofs-2024.1-1/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/#412-unit-level-simulation).
+Please refer to Unit Level Simulation if you would like to make any simulation [Unit Level Simulation](https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/#412-unit-level-simulation).
 
 Note that both development and hardware testing can be performed on the same server if desired.
 
-This guide uses Intel® FPGA PAC D5005 as the target OFS-compatible FPGA PCIe card platform for demonstration steps. The Intel® FPGA PAC D5005 must be fully installed following [Board Installation Guide: OFS for Acceleration Development Platforms](https://ofs.github.io/ofs-2025.1-1/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines). If using a different OFS FPGA PCIe card, contact your supplier for instructions on how to install and operate a user-developed AFU.
+This guide uses ${{env.D5005_BOARD}} as the target OFS-compatible FPGA PCIe card platform for demonstration steps. The ${{env.D5005_BOARD}} must be fully installed following [Board Installation Guide: OFS for Acceleration Development Platforms](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines). If using a different OFS FPGA PCIe card, contact your supplier for instructions on how to install and operate a user-developed AFU.
 
 
 > **_NOTE:_**  
 >
->The following chapters assume you use the same server for development and Deployment (Run the FIM/AFU/SW over the Intel® FPGA PAC D5005):
+>The following chapters assume you use the same server for development and Deployment (Run the FIM/AFU/SW over the ${{env.D5005_BOARD}}):
 >
 >Development: Modify the FIM/AFU/SW run simulation and compile the design (Generate the binaries). 
->Deployment: Program the binaries under the Intel® FPGA PAC D5005 and exercise the Hardware and Sw with real hardware
+>Deployment: Program the binaries under the ${{env.D5005_BOARD}} and exercise the Hardware and Sw with real hardware
 >
 >
 
 #### **2.1.1. Installation of Quartus and OFS**
 
-Building AFU with OFS forStratix® 10 FPGA requires the build machine to have at least 64 GB of RAM.  
+Building AFU with OFS for${{env.D5005_DEVICE}} requires the build machine to have at least 64 GB of RAM.  
 
 The following is a summary of the steps to set up for AFU development:
 
-1. Install Quartus® Prime Pro Edition  23.4 Linux with Stratix® 10 FPGA device support.
+1. Install Quartus® Prime Pro Edition  ${{env.D5005_QUARTUS_PRO_VER_S}} Linux with ${{env.D5005_DEVICE}} device support.
 2. Make sure support tools are installed and meet version requirements.
 3. Clone the repository.
 4. Review the files provided in the repository.
 5. Build a relocatable PR  tree - this will be the base FIM for your AFU.
 
-Quartus® Prime Pro Edition version  23.4 is the currently verified version of Quartus® Prime Pro Edition 23.4 used for building the AFU images. The recommended Best Known Configuration (BKC) OFS Version 2024.1-1:
+Quartus® Prime Pro Edition version  ${{env.D5005_QUARTUS_PRO_VER_S}} is the currently verified version of Quartus® Prime Pro Edition ${{env.D5005_QUARTUS_PRO_VER_S}} used for building the AFU images. The recommended Best Known Configuration (BKC) OFS Version ${{env.D5005_OFS_VER}}:
 
 | Item                          | Version         |
 | ------------------------- | ---------- |
-|  Quartus® Prime Pro Edition   |  23.4  |
-| Operating System   | RHEL 8.6 |
-| OPAE SDK   |  [2.12.0-5](https://github.com/OFS/opae-sdk/tree/2.12.0-5 )  |
-| OFS Release | [ofs-2024.1-1](https://github.com/OFS/ofs-d5005/releases/tag/ofs-2024.1-1) |
-| Python    | 3.6.8 |
-| cmake     | 3.15 |
-| GCC       | 8.5.0 |
-| git       | 1.8.3.1 |
-| perl      | 5.8.8 |
+|  Quartus® Prime Pro Edition   |  ${{env.D5005_QUARTUS_PRO_VER_S}}  |
+| Operating System   | ${{env.D5005_HOST_OS_S}} |
+| OPAE SDK   |  [${{env.D5005_OPAE_TAG}}](https://github.com/OFS/opae-sdk/tree/${{env.D5005_OPAE_TAG}} )  |
+| OFS Release | [${{env.D5005_OFS_FIM_RELEASE}}](https://github.com/OFS/${{env.D5005_OFS_FIM_REPO}}/releases/tag/${{env.D5005_OFS_FIM_RELEASE}}) |
+| Python    | ${{env.D5005_PYTHON_VER}} |
+| cmake     | ${{env.D5005_CMAKE_VER}} |
+| GCC       | ${{env.D5005_GCC_VER}} |
+| git       | ${{env.D5005_GIT_VER}} |
+| perl      | ${{env.D5005_PERL_VER}} |
 
 
 ##### **2.1.1.1 Installation of Quartus**
@@ -308,12 +339,12 @@ cd ofs_fim_build_root
 export OFS_BUILD_ROOT=$PWD
 ```
 ```sh
-git clone --recurse-submodules  https://github.com/OFS/ofs-d5005.git
+git clone --recurse-submodules  https://github.com/OFS/${{env.D5005_OFS_FIM_REPO}}.git
 ```
 
 > **_Console Output:_**  
 >```sh
->Cloning into 'ofs-d5005' ...
+>Cloning into '${{env.D5005_OFS_FIM_REPO}}' ...
 >Username for 'https://github.com': <<Enter your git hub username>>
 >Password for 'https://<<Your username>>': <<Enter your personal access token>>
 >remote: Enumerating objects:  ....
@@ -326,19 +357,19 @@ git clone --recurse-submodules  https://github.com/OFS/ofs-d5005.git
 Edit your bashrc file ~/.bashrc to add the following lines:
 
 ```sh
-export OFS_ROOTDIR=$OFS_BUILD_ROOT/ofs-d5005
+export OFS_ROOTDIR=$OFS_BUILD_ROOT/${{env.D5005_OFS_FIM_REPO}}
 export WORKDIR=$OFS_ROOTDIR
 export VERDIR=$OFS_ROOTDIR/verification
 ```
 
 ```sh
-cd ofs-d5005
+cd ${{env.D5005_OFS_FIM_REPO}}
 ```
 
 Select the latest [OFS Release](https://github.com/OFS/ofs-d5005/releases/)
 
 ```bash
-git checkout tags/ofs-2024.1-1
+git checkout tags/${{env.D5005_OFS_FIM_RELEASE}}
 ```
 
 > **_Console Output:_**  
@@ -348,7 +379,7 @@ git checkout tags/ofs-2024.1-1
 >If you want to create a new branch to retain commits you create, you may do so (now or later) by using -b with the checkout command again. Example:
 >
 > git checkout -b <new-branch-name>
->HEAD is now at 7e4dc70 ofs-2024.1-1
+>HEAD is now at 7e4dc70 ${{env.D5005_OFS_FIM_RELEASE}}
 
 ##### **2.1.1.3. Directory Structure of OFS**
 
@@ -387,7 +418,7 @@ The directories are arranged as shown below:
 │   └── README.md
 ├── license
 │   └── quartus-0.0-0.01iofs-linux.run    ** Quartus Patch with IP licenses.  
-│                                         ** Note, these licenses are not used for Intel® FPGA PAC D5005** 
+│                                         ** Note, these licenses are not used for ${{env.D5005_BOARD}}** 
 ├── sim             **Unit level simulation files**
 │   ├── unit_test
 │   ├── scripts
@@ -436,7 +467,7 @@ The ofs-platform-afu-bbb repository contains the PIM files and example AFU that 
 cd $OFS_BUILD_ROOT
 ```
 ```sh
-git clone https://github.com/OFS/ofs-platform-afu-bbb.git
+git clone ${{env.D5005_OFS_PLATFORM_AFU_BBB_REPO_URL}}
 ```
 Edit your bashrc file ~/.bashrc to add the following lines:
 ```sh
@@ -475,7 +506,7 @@ Set required environment variables as shown below. These environment variables m
 
 Edit your bashrc file ~/.bashrc to add the following lines:
 ```sh
-export OPAE_SDK_REPO_BRANCH=release/2.12.0
+export OPAE_SDK_REPO_BRANCH=${{env.D5005_OPAE_BRANCH}}
 ```
 > **_Check point :_**  
 >Ensure you file ~/.bashrc have all the following lines:
@@ -489,12 +520,12 @@ export OPAE_SDK_REPO_BRANCH=release/2.12.0
 >export IP_ROOTDIR=$QUARTUS_ROOTDIR/../ip
 >export QSYS_ROOTDIR=$QUARTUS_MAINPATH/qsys/bin
 >export PATH=$PATH:$QUARTUS_ROOTDIR/bin
->export OFS_BUILD_ROOT=<root location> ** Here should be located your ofs-d5005 and ofs-platform-afu-bbb
->export OFS_ROOTDIR=$OFS_BUILD_ROOT/ofs-d5005
+>export OFS_BUILD_ROOT=<root location> ** Here should be located your ${{env.D5005_OFS_FIM_REPO}} and ofs-platform-afu-bbb
+>export OFS_ROOTDIR=$OFS_BUILD_ROOT/${{env.D5005_OFS_FIM_REPO}}
 >export WORKDIR=$OFS_ROOTDIR
 >export VERDIR=$OFS_ROOTDIR/verification
 >export OFS_PLATFORM_AFU_BBB=$OFS_BUILD_ROOT/ofs-platform-afu-bbb
->export OPAE_SDK_REPO_BRANCH=release/2.12.0
+>export OPAE_SDK_REPO_BRANCH=${{env.D5005_OPAE_BRANCH}}
 >```
 > 
 
@@ -508,19 +539,19 @@ ofs-common/scripts/common/syn/build_top.sh [-p] target_configuration work_dir
       * target_configuration - Specifies the project  
          For example: d5005
   
-      * work_dir - Work Directory for this build in the form a directory name. It is created in the <local repo directory>/ofs-d5005/<work_dir> 
+      * work_dir - Work Directory for this build in the form a directory name. It is created in the <local repo directory>/${{env.D5005_OFS_FIM_REPO}}/<work_dir> 
           - NOTE: The directory name must start with "work". If the working directory exists, the script stops and asks if you want to overwrite the directory.
             - e.g.
                 - ofs-common/scripts/common/syn/build_top.sh d5005 work_d5005
                 
-                work directory as a name will be created in <local repo directory>/ofs-d5005/work_d5005
+                work directory as a name will be created in <local repo directory>/${{env.D5005_OFS_FIM_REPO}}/work_d5005
 
                 
-                The obmission of <work_dir> results in a default work directory (<local repo  directory>/ofs-d5005/work)
+                The obmission of <work_dir> results in a default work directory (<local repo  directory>/${{env.D5005_OFS_FIM_REPO}}/work)
 
         - compile reports and artifacts (.rpt, .sof, etc) are stored in <work_dir>/syn/<OFS_PROJECT>/<OFS_FIM>/<OFS_BOARD>/syn_top/output_files
   
-        - There is a log file created in ofs-d5005 directory.  
+        - There is a log file created in ${{env.D5005_OFS_FIM_REPO}} directory.  
         - [-p]  Optional switch for creating a relocatable PR  build tree supporting the creation of a PR -able AFU workload.   
         The "-p" switch invokes generate_pr_release.sh at the end of the FIM build and writes the PR  build tree to the top of the working directory. More information on this option is provided below. 
 ```
@@ -559,7 +590,7 @@ ofs-common/scripts/common/syn/build_top.sh d5005 work_d5005
 > **_Pro Tip:_**  
 > if the timing report fails, try to go into the iofs_pr_afu.qsf and modify the seed number from 3 to 4, it will create multiple seed/starting points of your design to find the best timing/fit.
 > ```
-> /home/<myuser>/<mainfolderforOFS>/ofs-d5005/work_d5005/syn/syn_top/iofs_pr_afu.qsf
+> /home/<myuser>/<mainfolderforOFS>/${{env.D5005_OFS_FIM_REPO}}/work_d5005/syn/syn_top/iofs_pr_afu.qsf
 >```
 >```sh
 >set_global_assignment -name SEED 0 #0-4
@@ -574,7 +605,7 @@ Some of the critical output files are described below:
 $OFS_ROOTDIR/<work_dir "work_d5005">/syn/syn_top
 
 ```
-├── syn_top                    //Intel® FPGA PAC D5005 Quartus build area with Quartus files used this build
+├── syn_top                    //${{env.D5005_BOARD}} Quartus build area with Quartus files used this build
 │  ├── d5005.ipregen.rpt       // IP regeneration report states the output of IP upgrade
 │  ├── d5005.qpf               // Quartus Project File (qpf) mentions about Quartus version and project revision
 │  ├── d5005.qsf               // Quartus Settings File (qsf) lists current project settings and entity level assignments
@@ -588,9 +619,9 @@ $OFS_ROOTDIR/<work_dir "work_d5005">/syn/syn_top
 
 $OFS_ROOTDIR/<work_dir>/syn/syn_top/output_files == Directory with build reports and FPGA programming files.
 
-The programming files consist of the Quartus generated d5005.sof and d5005.pof. The Intel® FPGA PAC D5005 board hardware provides a 2 Gb flash device to store the FPGA programming files and a BMC CARD that reads this flash and programs the Intel® FPGA PAC D5005 Stratix® 10 FPGA. The ./ofs-common/scripts/common/syn/build_top.sh script runs script file ./ofs-common/scripts/common/syn/build_top.sh which takes the Quartus generated d5005.sof and creates binary files in the proper format to be loaded into the 2 Gb flash device.  You can also run build_flash.sh by itself if needed. 
+The programming files consist of the Quartus generated d5005.sof and d5005.pof. The ${{env.D5005_BOARD}} board hardware provides a 2 Gb flash device to store the FPGA programming files and a BMC CARD that reads this flash and programs the ${{env.D5005_BOARD}} ${{env.D5005_DEVICE}}. The ./ofs-common/scripts/common/syn/build_top.sh script runs script file ./ofs-common/scripts/common/syn/build_top.sh which takes the Quartus generated d5005.sof and creates binary files in the proper format to be loaded into the 2 Gb flash device.  You can also run build_flash.sh by itself if needed. 
 
-The build script will run PACSign and create an unsigned FPGA programming file for both user1 and user2 locations of the Intel® FPGA PAC D5005 flash. Please note, if the Intel® FPGA PAC D5005 has the root entry hash key loaded, then PACsign must be run to add the proper key to the FPGA binary file. Please see [Security User Guide: Open FPGA Stack](https://github.com/otcshare/ofs-bmc/blob/main/docs/user_guides/security/ug-pac-security.md) for details on the security aspects of Open FPGA Stack and refer to [Board Management User Guide](https://github.com/otcshare/ofs-bmc/tree/main/docs/user_guides/bmc/ug_dev_bmc_ofs_n600x.md) for Flash partition.
+The build script will run PACSign and create an unsigned FPGA programming file for both user1 and user2 locations of the ${{env.D5005_BOARD}} flash. Please note, if the ${{env.D5005_BOARD}} has the root entry hash key loaded, then PACsign must be run to add the proper key to the FPGA binary file. Please see [Security User Guide: Open FPGA Stack](https://github.com/otcshare/ofs-bmc/blob/main/docs/user_guides/security/ug-pac-security.md) for details on the security aspects of Open FPGA Stack and refer to [Board Management User Guide](https://github.com/otcshare/ofs-bmc/tree/main/docs/user_guides/bmc/ug_dev_bmc_ofs_n600x.md) for Flash partition.
 
 The following table provides further detail on the generated bin files.
 
@@ -599,7 +630,7 @@ The following table provides further detail on the generated bin files.
 | d5005.sof | This is the Quartus generated programming file created by Quartus synthesis and place and route. This file can be used to program the FPGA using a <span title='Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.'>**JTAG** </span> programmer. This file is the source file for the binary files used to program the FPGA flash. |
 | d5005.bin |  This is an intermediate raw binary image of the FPGA  |
 | d5005_page1.bin | This is the binary file created from the input file, d5005.sof. This file is used as the input file to the PACSign utility to generate **d5005_page1_unsigned.bin** binary image file. |
-| d5005_page1_unsigned.bin | This is the unsigned PACSign output which can be programmed into the FPGA flash of an unsigned Intel® FPGA PAC D5005 using the OPAE SDK utility **fpgasupdate** |
+| d5005_page1_unsigned.bin | This is the unsigned PACSign output which can be programmed into the FPGA flash of an unsigned ${{env.D5005_BOARD}} using the OPAE SDK utility **fpgasupdate** |
 | mfg_d5005_reversed.bin | A particular programming file for a third-party device used in board manufacturing. This file is typically not used.|
 
 
@@ -616,7 +647,7 @@ Creating the relocatable PR directory tree requires a clone of the Basic Buildin
 cd $OFS_BUILD_ROOT
 ```
 ```sh
-git clone https://github.com/OFS/ofs-platform-afu-bbb.git
+git clone ${{env.D5005_OFS_PLATFORM_AFU_BBB_REPO_URL}}
 ```
 ```sh
 export OFS_PLATFORM_AFU_BBB=$OFS_BUILD_ROOT/ofs-platform-afu-bbb
@@ -701,34 +732,34 @@ sudo fpgainfo fme
 > **_Console Output:_**  
 >```sh
 >
->Board Management Controller, MAX10 NIOS FW version: 2.0.8
->Board Management Controller, MAX10 Build version: 2.0.8
+>Board Management Controller, MAX10 NIOS FW version: ${{env.D5005_BMC_FW_VER}}
+>Board Management Controller, MAX10 Build version: ${{env.D5005_BMC_RTL_VER}}
 >//****** FME ******//
 >Object Id                        : 0xF000000
 >PCIe s:b:d.f                     : 0000:3B:00.0
 >Device Id                        : 0xBCCE
 >Socket Id                        : 0x00
 >Ports Num                        : 01
->Bitstream Id                     : 288511860124977321
+>Bitstream Id                     : ${{env.D5005_BITSTREAM_ID}}
 >Bitstream Version                : 4.0.1
->Pr Interface Id                  : a195b6f7-cf23-5a2b-8ef9-1161e184ec4e
+>Pr Interface Id                  : ${{env.D5005_PR_ID}}
 >Boot Page                        : user
 >```
 > 
 
 
-##### **2.1.4.1. Load FIM into the Flash of the Intel® FPGA PAC D5005**
+##### **2.1.4.1. Load FIM into the Flash of the ${{env.D5005_BOARD}}**
 
-The base FIM used in AFU compilation must be loaded on the board. In this step, you will load the generated FIM binary into the Intel® FPGA PAC D5005 FPGA flash. By performing this step, subsequent AFU developed in this guide will use this base FIM and allow your newly created AFU to match the base FIM loaded on the board.
+The base FIM used in AFU compilation must be loaded on the board. In this step, you will load the generated FIM binary into the ${{env.D5005_BOARD}} FPGA flash. By performing this step, subsequent AFU developed in this guide will use this base FIM and allow your newly created AFU to match the base FIM loaded on the board.
 
-More information related to fpgaupdate is located [Software Installation Guide: OFS for PCIe Attach FPGAs](https://ofs.github.io/ofs-2025.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach).
+More information related to fpgaupdate is located [Software Installation Guide: OFS on Red Hat Enterprise Linux](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach).
 
-Run fpgasupdate to load the image into the user location of the Intel® FPGA PAC D5005 FPGA flash and the <span title='Remote System Update, A Remote System Update operation sends an instruction to the Intel® FPGA PAC D5005 that triggers a power cycle of the card only, forcing reconfiguration.'>**RSU** </span> command to reboot the PCIE Card:
+Run fpgasupdate to load the image into the user location of the ${{env.D5005_BOARD}} FPGA flash and the <span title='Remote System Update, A Remote System Update operation sends an instruction to the ${{env.D5005_BOARD}} that triggers a power cycle of the card only, forcing reconfiguration.'>**RSU** </span> command to reboot the PCIE Card:
 
 ```sh
 sudo fpgasupdate $OFS_ROOTDIR/work_d5005/syn/syn_top/output_files/d5005_page1_unsigned.bin 3b:00.0
 ```
-Run rsu command to re-configure FPGA on Intel® FPGA PAC D5005.
+Run rsu command to re-configure FPGA on ${{env.D5005_BOARD}}.
 
 ```sh
 sudo rsu bmcimg 3b:00.0
@@ -741,23 +772,23 @@ sudo fpgainfo fme
 > **_Console Output:_**  
 >
 >
->Board Management Controller, MAX10 NIOS FW version: 2.0.8
->Board Management Controller, MAX10 Build version: 2.0.8
+>Board Management Controller, MAX10 NIOS FW version: ${{env.D5005_BMC_FW_VER}}
+>Board Management Controller, MAX10 Build version: ${{env.D5005_BMC_RTL_VER}}
 >//****** FME ******//
 >Object Id                        : 0xF000000
 >PCIe s:b:d.f                     : 0000:3b:00.0
 >Device Id                        : 0xBCCE
 >Socket Id                        : 0x00
 >Ports Num                        : 01
->Bitstream Id                     : 288511860124977321
+>Bitstream Id                     : ${{env.D5005_BITSTREAM_ID}}
 >Bitstream Version                : 4.0.1
->Pr Interface Id                  : a195b6f7-cf23-5a2b-8ef9-1161e184ec4e
+>Pr Interface Id                  : ${{env.D5005_PR_ID}}
 >Boot Page                        : user
 >
 
 ## **3.0 OPAE Software Development Kit**
 
-The OPAE SDK software stack sits in user space on top of the OFS kernel drivers. It is a common software infrastructure layer that simplifies and streamlines the integration of programmable accelerators such as FPGAs into software applications and environments. OPAE consists of a set of drivers, user-space libraries, and tools to discover, enumerate, share, query, access, manipulate, and re-configure programmable accelerators. OPAE is designed to support a layered, common programming model across different platforms and devices. To learn more about OPAE, its documentation, code samples, an explanation of the available tools, and an overview of the software architecture, please visit the [OPAE.io](https://ofs.github.io/ofs-2024.1-1/sw/fpga_api/quick_start/readme/) page.
+The OPAE SDK software stack sits in user space on top of the OFS kernel drivers. It is a common software infrastructure layer that simplifies and streamlines the integration of programmable accelerators such as FPGAs into software applications and environments. OPAE consists of a set of drivers, user-space libraries, and tools to discover, enumerate, share, query, access, manipulate, and re-configure programmable accelerators. OPAE is designed to support a layered, common programming model across different platforms and devices. To learn more about OPAE, its documentation, code samples, an explanation of the available tools, and an overview of the software architecture, please visit the [OPAE.io](https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/sw/fpga_api/quick_start/readme/) page.
 
 The OPAE SDK source code is contained within a single GitHub repository
 hosted at the [OPAE GitHub](https://github.com/OFS/opae-sdk). This repository is open source and should not require any permissions to access.
@@ -803,19 +834,19 @@ Perform the following steps to install OPAE SDK:
 
 ```sh
 cd $OFS_BUILD_ROOT
-git clone https://github.com/OFS/opae-sdk
+git clone ${{env.D5005_OPAE_SDK_REPO_URL}}
 cd opae-sdk
-git checkout tags/2.12.0-5 -b release/2.12.0
+git checkout tags/${{env.D5005_OPAE_TAG}} -b ${{env.D5005_OPAE_BRANCH}}
 ```
 Verify proper branch is selected
 
 ```sh
 git describe
-  2.12.0-5
+  ${{env.D5005_OPAE_TAG}}
     
 git branch
   master
-  * release/2.12.0
+  * ${{env.D5005_OPAE_BRANCH}}
 ```
 
 
@@ -842,15 +873,15 @@ The `install-opae-sdk` directory location was selected for ease of use. If the u
 ```sh
 cd $OFS_BUILD_ROOT/opae-sdk/install-opae-sdk
 ls | grep rpm
-opae-2.12.0-5.x86_64.rpm                                                                                                    
-opae-PACSign-2.12.0-5.x86_64.rpm                                                                                            
-opae-devel-2.12.0-5.x86_64.rpm                                                                                              
-opae-libs-2.12.0-5.x86_64.rpm                                                                                               
-opae-opae.admin-2.12.0-5.x86_64.rpm                                                                                         
-opae-packager-2.12.0-5.x86_64.rpm                                                                                           
-opae-tests-2.12.0-5.x86_64.rpm                                                                                              
-opae-tools-2.12.0-5.x86_64.rpm                                                                                              
-opae-tools-extra-2.12.0-5.x86_64.rpm
+opae-${{env.D5005_OPAE_TAG}}.x86_64.rpm                                                                                                    
+opae-PACSign-${{env.D5005_OPAE_TAG}}.x86_64.rpm                                                                                            
+opae-devel-${{env.D5005_OPAE_TAG}}.x86_64.rpm                                                                                              
+opae-libs-${{env.D5005_OPAE_TAG}}.x86_64.rpm                                                                                               
+opae-opae.admin-${{env.D5005_OPAE_TAG}}.x86_64.rpm                                                                                         
+opae-packager-${{env.D5005_OPAE_TAG}}.x86_64.rpm                                                                                           
+opae-tests-${{env.D5005_OPAE_TAG}}.x86_64.rpm                                                                                              
+opae-tools-${{env.D5005_OPAE_TAG}}.x86_64.rpm                                                                                              
+opae-tools-extra-${{env.D5005_OPAE_TAG}}.x86_64.rpm
 ```
 
 **3.** Install the OPAE SDK packages:
@@ -864,15 +895,15 @@ sudo dnf localinstall -y opae*.rpm
 
 ```sh
 rpm -qa | grep opae
-opae-devel-2.12.0-5.x86_64                                                                                                  
-opae-packager-2.12.0-5.x86_64                                                                                               
-opae-2.12.0-5.x86_64                                                                                                        
-opae-tools-2.12.0-5.x86_64                                                                                                  
-opae-PACSign-2.12.0-5.x86_64                                                                                                
-opae-tools-extra-2.12.0-5.x86_64                                                                                            
-opae-opae.admin-2.12.0-5.x86_64                                                                                             
-opae-tests-2.12.0-5.x86_64                                                                                                  
-opae-libs-2.12.0-5.x86_64
+opae-devel-${{env.D5005_OPAE_TAG}}.x86_64                                                                                                  
+opae-packager-${{env.D5005_OPAE_TAG}}.x86_64                                                                                               
+opae-${{env.D5005_OPAE_TAG}}.x86_64                                                                                                        
+opae-tools-${{env.D5005_OPAE_TAG}}.x86_64                                                                                                  
+opae-PACSign-${{env.D5005_OPAE_TAG}}.x86_64                                                                                                
+opae-tools-extra-${{env.D5005_OPAE_TAG}}.x86_64                                                                                            
+opae-opae.admin-${{env.D5005_OPAE_TAG}}.x86_64                                                                                             
+opae-tests-${{env.D5005_OPAE_TAG}}.x86_64                                                                                                  
+opae-libs-${{env.D5005_OPAE_TAG}}.x86_64
 ```
 
 **5.** Setup required environment variables
@@ -891,7 +922,7 @@ export PYTHONPATH=$PWD
 ## **4. Compiling An AFU**
 
 
-This section will use the FIM build tree created in the previous steps to compile an example AFU. This section will continue the work with the `host_chan_mmio` AFU.. You can perform the build steps listed below to demonstrate the ease in building and running a real example on the Intel® FPGA PAC D5005.
+This section will use the FIM build tree created in the previous steps to compile an example AFU. This section will continue the work with the `host_chan_mmio` AFU.. You can perform the build steps listed below to demonstrate the ease in building and running a real example on the ${{env.D5005_BOARD}}.
 
 To run the steps in this section, you must complete all steps in section [2. Set Up AFU Development Environment](#2-set-up-afu-development-environment), and ensure the `OPAE_PLATFORM_ROOT` "environment variable that points to the directory of the PR  build tree generated previously. 
 
@@ -928,7 +959,7 @@ optional arguments:
   -f, --force           Overwrite target directory if it exists.
 ```
 
-Execute `afu_synth_setup` "as follows to create the synthesis environment for a `host_chan_mmio` "AFU that fits the Intel® FPGA PAC D5005 FIM previously constructed.
+Execute `afu_synth_setup` "as follows to create the synthesis environment for a `host_chan_mmio` "AFU that fits the ${{env.D5005_BOARD}} FIM previously constructed.
 
 ```sh
 cd $OFS_ROOTDIR/work_d5005/
@@ -953,7 +984,7 @@ Wrote host_chan_mmio.gbs
 
 #### **4.1.1. Loading and Running the host_chan_mmio example AFU**
 
-Once the compilation completes successfully, load the new bitstream file, `host_chan_mmio.gbs`, into the partial reconfiguration region of the target Intel® FPGA PAC D5005. Keep in mind, that the loaded image is dynamic - this image is not stored in flash, and if the card is power cycled, then the PR  region is re-loaded with the default AFU.
+Once the compilation completes successfully, load the new bitstream file, `host_chan_mmio.gbs`, into the partial reconfiguration region of the target ${{env.D5005_BOARD}}. Keep in mind, that the loaded image is dynamic - this image is not stored in flash, and if the card is power cycled, then the PR  region is re-loaded with the default AFU.
 
 To load the image, perform the following steps:
 
@@ -967,9 +998,9 @@ Partial Reconfiguration OK
 [INFO    ] Total time: 0:00:01.88
 ```
 
-Determine the BDF of the Intel® FPGA PAC D5005.
+Determine the BDF of the ${{env.D5005_BOARD}}.
 
-The PCIe BDF address is initially determined when the server powers on. The user can determine the addresses of all Intel® FPGA PAC D5005 using lspci:
+The PCIe BDF address is initially determined when the server powers on. The user can determine the addresses of all ${{env.D5005_BOARD}} using lspci:
 
 ```sh
 lspci -d :bcce
@@ -1136,7 +1167,7 @@ The following instructions can be used to compile other AFU samples accompanying
 
 ```bash
    cd $OFS_BUILD_ROOT 
-   git clone https://github.com/OFS/examples-afu.git
+   git clone ${{env.D5005_EXAMPLES_AFU_REPO_URL}}
 ```
 
 2. Make sure to set the next environment variables.
@@ -1173,7 +1204,7 @@ Wrote hello_world.gbs
 
 ```
 
-4. To test the AFU in actual hardware, load the ```hello_world.gbs``` to the Intel® FPGA PAC D5005 card. For this step to be successful, the Intel® FPGA PAC D5005 FIM must have already been loaded to the Intel® FPGA PAC D5005 card following the steps described in Section 2 of this document.
+4. To test the AFU in actual hardware, load the ```hello_world.gbs``` to the ${{env.D5005_BOARD}} card. For this step to be successful, the ${{env.D5005_BOARD}} FIM must have already been loaded to the ${{env.D5005_BOARD}} card following the steps described in Section 2 of this document.
 
 ```bash
   $ cd $OFS_ROOTDIR/work_d5005/hello_world_synth
@@ -1185,7 +1216,7 @@ Partial Reconfiguration OK
 [2022-12-06 13:25:12.06] [INFO    ] Total time: 0:00:01.83
 ```
 
-Set up your Intel® FPGA PAC D5005 board to work with the newly loaded ```hello_world.gbs``` file.
+Set up your ${{env.D5005_BOARD}} board to work with the newly loaded ```hello_world.gbs``` file.
 
 ```bash
 #  Create the Virtual Functions (VFs):
@@ -1321,7 +1352,7 @@ Save the changes to ```host_chan_mmio.json``` file, then execute the ```afu_synt
   $ cd $OFS_ROOTDIR/work_d5005
   $ afu_synth_setup -s $OFS_PLATFORM_AFU_BBB/plat_if_tests/host_chan_mmio/hw/rtl/test_mmio_axi1.txt build_d5005_afu_clks
 
-Loading platform database: /home/<Your username>/<Your localpath>/ofs-d5005/work_d5005/build_tree/hw/lib/platform/platform_db/ofs_d5005.json
+Loading platform database: /home/<Your username>/<Your localpath>/${{env.D5005_OFS_FIM_REPO}}/work_d5005/build_tree/hw/lib/platform/platform_db/ofs_d5005.json
 Loading platform-params database: /usr/share/opae/platform/platform_db/platform_defaults.json
 Loading AFU database: /usr/share/opae/platform/afu_top_ifc_db/ofs_plat_afu.json
 Writing platform/platform_afu_top_config.vh
@@ -1412,10 +1443,10 @@ In this section you will set up your server to support ASE by independently down
 
 #### **5.1.1. Install OPAE SDK**
 
-The Intel® FPGA PAC D5005 PAC card requires **opae-2.12.0-5**. Follow the instructions documented in the [Software Installation Guide: OFS for PCIe Attach FPGAs](https://ofs.github.io/ofs-2025.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach) to build and install the required OPAE SDK for the Intel® FPGA PAC D5005 PAC card. Make sure to check out the cloned repository to tag **2.12.0-5** and branch **release/2.12.0**.
+The ${{env.D5005_BOARD}} PAC card requires **opae-${{env.D5005_OPAE_TAG}}**. Follow the instructions documented in the [Software Installation Guide: OFS on Red Hat Enterprise Linux](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach) to build and install the required OPAE SDK for the ${{env.D5005_BOARD}} PAC card. Make sure to check out the cloned repository to tag **${{env.D5005_OPAE_TAG}}** and branch **${{env.D5005_OPAE_BRANCH}}**.
 
 ```bash
-git checkout tags/2.12.0-5 -b release/2.12.0
+git checkout tags/${{env.D5005_OPAE_TAG}} -b ${{env.D5005_OPAE_BRANCH}}
 ```
 
 
@@ -1433,13 +1464,13 @@ ASE must be installed separatedly from the OPAE-SDK. However, the recommendation
 ```bash
 
   $ cd $OFS_BUILD_ROOT
-  $ git clone https://github.com/OFS/opae-sim.git
+  $ git clone ${{env.D5005_OPAE_SIM_REPO_URL}}
   $ cd opae-sim  
 ```
 2. Building ASE requires the include file ```mock/opae_std.h```. If the OPAE-SDK was installed under the default system directories, the **C_INCLUDE_PATH** variable must be set as follows. 
 
 ```bash
-export C_INCLUDE_PATH="/usr/src/debug/opae-2.12.0-5.el8.x86_64/tests/framework"
+export C_INCLUDE_PATH="/usr/src/debug/opae-${{env.D5005_OPAE_TAG}}.el8.x86_64/tests/framework"
 ```
 
 3. Create a build directory and build ASE to be installed under the default system directories along with OPAE SDK.
@@ -1590,7 +1621,7 @@ Copying ASE from /usr/share/opae/ase...
 #################################################################
 
 Tool Brand: VCS
-Loading platform database: /home/<Your username>/<Your localpath>/ofs-d5005/work_d5005/build_tree/hw/lib/platform/platform_db/ofs_d5005.json
+Loading platform database: /home/<Your username>/<Your localpath>/${{env.D5005_OFS_FIM_REPO}}/work_d5005/build_tree/hw/lib/platform/platform_db/ofs_d5005.json
 Loading platform-params database: /usr/share/opae/platform/platform_db/platform_defaults.json
 Loading AFU database: /usr/share/opae/platform/afu_top_ifc_db/ofs_plat_afu.json
 Writing rtl/platform_afu_top_config.vh
@@ -1695,7 +1726,7 @@ In this section, you will quickly simulate the PIM-based ```hello_world``` sampl
     #################################################################
     
     Tool Brand: VCS
-    Loading platform database: /home/<Your username>/<Your localpath>/ofs-d5005/work_d5005/build_tree/hw/lib/platform/platform_db/ofs_d5005.json
+    Loading platform database: /home/<Your username>/<Your localpath>/${{env.D5005_OFS_FIM_REPO}}/work_d5005/build_tree/hw/lib/platform/platform_db/ofs_d5005.json
     Loading platform-params database: /usr/share/opae/platform/platform_db/platform_defaults.json
     Loading AFU database: /usr/share/opae/platform/afu_top_ifc_db/ofs_plat_afu.json
     Writing rtl/platform_afu_top_config.vh
@@ -1782,9 +1813,9 @@ The OPAE SDK provides a remote Signal Tap facility. It also supports the followi
 
 This section is a short guide on adding remote Signal Tap instances to an AFU for in-system debugging. In order of execution, you can follow the steps in the following sections to create an instrumented AFU. The host_chan_mmio AFU is used in this guide as the target AFU to be instrumented.
 
-You need a basic understanding of Signal Tap. Please see the [Signal Tap Logic Analyzer: Introduction & Getting Started](https://www.intel.com/content/www/us/en/programmable/support/training/course/odsw1164.html) Web-Based Training for more information.
+You need a basic understanding of Signal Tap. Please see the [Signal Tap Logic Analyzer: Introduction & Getting Started](https://docs.altera.com/r/docs/683819/26.1/quartus-prime-pro-edition-user-guide/signal-tap-logic-analyzer-introduction) Web-Based Training for more information.
 
-You will run with a Signal Tap GUI running locally on the server with the Intel® FPGA PAC D5005 as shown below:
+You will run with a Signal Tap GUI running locally on the server with the ${{env.D5005_BOARD}} as shown below:
 
 ![](./images/RSTP_local.png)
 
@@ -1894,7 +1925,7 @@ Partial Reconfiguration OK
 [INFO    ] Total time: 0:00:01.87
 ```
 
-15. Use the OPAE SDK mmlink tool to create a TCP/IP connection to your Stratix® 10 FPGA card under test. The mmlink command has the following format:
+15. Use the OPAE SDK mmlink tool to create a TCP/IP connection to your ${{env.D5005_DEVICE}} card under test. The mmlink command has the following format:
 
 ```
 
@@ -1935,7 +1966,7 @@ Server socket is listening on port: 3333
 
 Leave this shell open with the mmlink connection.
 
-16. In this step, you will open a new shell and enable JTAG over protocol. You must have Quartus Prime Pro ®  ${{ env.D5005_QUARTUS_PRIME_PRO_VER_S }} Programmer loaded on the Intel® FPGA PAC D5005 server for local debugging.
+16. In this step, you will open a new shell and enable JTAG over protocol. You must have Quartus Prime Pro ®  ${{env.D5005_QUARTUS_PRIME_PRO_VER_S}} Programmer loaded on the ${{env.D5005_BOARD}} server for local debugging.
 
 ```sh
 $ jtagconfig --add JTAG-over-protocol sti://localhost:0/intel/remote-debug/127.0.0.1:3333/0
@@ -1944,7 +1975,7 @@ Verify connectivity with jtagconfig --debug
 
 $ jtagconfig --debug
 1) JTAG-over-protocol [sti://localhost:0/intel/remote-debug/127.0.0.1:3333/0]
-   (JTAG Server Version ${{ env.D5005_QUARTUS_PRIME_PRO_VER_S }}.0 Build 104 09/14/2022 SC Pro Edition)
+   (JTAG Server Version ${{env.D5005_QUARTUS_PRIME_PRO_VER_S}}.0 Build 104 09/14/2022 SC Pro Edition)
   020D10DD   VTAP10 (IR=10)
     Design hash    D41D8CD98F00B204E980
     + Node 00406E00  Virtual JTAG #0
@@ -1956,7 +1987,7 @@ $ jtagconfig --debug
 ```
 
 17. Start Quartus Signal Tap GUI, connect to target, load stp file by navigating to 
-$OPAE_PLATFORM_ROOT/hw/lib/build/syn/syn_top/ . The Quartus Signal Tap must be the same version of Quartus used to compile the host_chan_mmio.gbs. Quartus Prime Pro ®  ${{ env.D5005_QUARTUS_PRIME_PRO_VER_S }} Pro is used in the steps below:
+$OPAE_PLATFORM_ROOT/hw/lib/build/syn/syn_top/ . The Quartus Signal Tap must be the same version of Quartus used to compile the host_chan_mmio.gbs. Quartus Prime Pro ®  ${{env.D5005_QUARTUS_PRIME_PRO_VER_S}} Pro is used in the steps below:
 
 ```sh
 cd $OPAE_PLATFORM_ROOT/hw/lib/build/syn/syn_top/
@@ -2052,19 +2083,19 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 [License quartus-0.0-0.01iofs-linux.run]: https://github.com/OFS/ofs-d5005/blob/release/1.0.x/license/quartus-0.0-0.01iofs-linux.run
 [OFS D5005 FIM Github Branch]: https://github.com/OFS/ofs-d5005
 [OFS FIM_COMMON Github Branch]: https://github.com/OFS/ofs-fim-common
-[OPAE SDK Branch]: https://github.com/OFS/opae-sdk/tree/2.12.0-5
-[OPAE SDK Tag]: https://github.com/OFS/opae-sdk/releases/tag/2.12.0-5
-[OPAE SDK SIM Branch]: https://github.com/OFS/opae-sim/tree/2.12.0-5
-[OPAE SDK SIM Tag]: https://github.com/OFS/opae-sim/releases/tag/2.12.0-5
+[OPAE SDK Branch]: https://github.com/OFS/opae-sdk/tree/${{env.D5005_OPAE_TAG}}
+[OPAE SDK Tag]: https://github.com/OFS/opae-sdk/releases/tag/${{env.D5005_OPAE_TAG}}
+[OPAE SDK SIM Branch]: https://github.com/OFS/opae-sim/tree/${{env.D5005_OPAE_TAG}}
+[OPAE SDK SIM Tag]: https://github.com/OFS/opae-sim/releases/tag/${{env.D5005_OPAE_TAG}}
 [Linux DFL]: https://github.com/OFS/linux-dfl
-[Kernel Driver Branch]: https://github.com/OFS/linux-dfl/tree/ofs-2024.1-6.1-2
-[Kernel Driver Tag]: https://github.com/OFS/linux-dfl/releases/tag/ofs-2024.1-6.1-2
+[Kernel Driver Branch]: https://github.com/OFS/linux-dfl/tree/${{env.D5005_KERNEL_TAG}}
+[Kernel Driver Tag]: https://github.com/OFS/linux-dfl/releases/tag/${{env.D5005_KERNEL_TAG}}
 [OFS Release]: https://github.com/OFS/ofs-d5005/releases/
-[Quartus® Prime Pro Edition Linux]: https://www.intel.com/content/www/us/en/software-kit/782411/intel-quartus-prime-pro-edition-design-software-version-25-1-for-linux.html
+[Quartus® Prime Pro Edition Linux]: https://www.altera.com/downloads
 
-[Qualified Servers]: https://www.intel.com/content/www/us/en/products/details/fpga/platforms/pac/d5005/view.html
-[Open FPGA Stack Reference Manual - MMIO Regions section]: https://ofs.github.io/ofs-2024.1-1/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/#7-mmio-regions
-[Device Feature Header (DFH) structure]: https://ofs.github.io/ofs-2024.1-1/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/#721-device-feature-header-dfh-structure
+[Qualified Servers]: https://www.mouser.com/en/ProductDetail/Altera/BD-ACD-D5005-1?qs=BJlw7L4Cy78sMIB68zPdIA%3D%3D
+[Open FPGA Stack Reference Manual - MMIO Regions section]: https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/#7-mmio-regions
+[Device Feature Header (DFH) structure]: https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/#721-device-feature-header-dfh-structure
 [FPGA Device Feature List (DFL) Framework Overview]: https://github.com/ofs/linux-dfl/blob/fpga-ofs-dev/Documentation/fpga/dfl.rst#fpga-device-feature-list-dfl-framework-overview
 [ofs-platform-afu-bbb]: https://github.com/OFS/ofs-platform-afu-bbb
 [PIM Core Concepts]: https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_core_concepts.md
@@ -2073,96 +2104,100 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 [AFU types]: https://github.com/OFS/examples-afu/tree/main/tutorial/afu_types
 [Host Channel]: https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_host_channel.md
 [Local Memory]: https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_local_mem.md
-[OPAE C API]: https://ofs.github.io/ofs-2024.1-1/sw/fpga_api/prog_guide/readme/#opae-c-api-programming-guide
+[OPAE C API]: https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/sw/fpga_api/prog_guide/readme/#opae-c-api-programming-guide
 [example AFUs]: https://github.com/OFS/examples-afu.git
 [PIM Tutorial]: https://github.com/OFS/examples-afu/tree/main/tutorial
 [Non-PIM AFU Development]: https://github.com/OFS/examples-afu/tree/main/tutorial
-[Unit Level Simulation]: https://ofs.github.io/ofs-2024.1-1/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/#412-unit-level-simulation
+[Unit Level Simulation]: https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/#412-unit-level-simulation
+[OFS AFU Development Guide]: https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/hw/d5005/dev_guides/afu_dev/ug_dev_afu_d5005/
 
-[Security User Guide: Intel® Open FPGA Stack for Intel® Stratix 10® PCIe Attach FPGAs]: https://github.com/otcshare/ofs-bmc/blob/main/docs/user_guides/security/ug-pac-security.md
+[Security User Guide: Open FPGA Stack for Altera Stratix 10® PCIe Attach FPGAs]: https://github.com/otcshare/ofs-bmc/blob/main/docs/user_guides/security/ug-pac-security.md
 [Board Management User Guide]: https://github.com/otcshare/ofs-bmc/tree/main/docs/user_guides/bmc/ug_dev_bmc_ofs_n600x.md
-[OPAE.io]: https://ofs.github.io/ofs-2024.1-1/sw/fpga_api/quick_start/readme/
+[OPAE.io]: https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/sw/fpga_api/quick_start/readme/
 [OPAE GitHub]: https://github.com/OFS/opae-sdk
 
-[5.0 OPAE Software Development Kit]: https://ofs.github.io/ofs-2024.1-1/hw/d5005/user_guides/ug_qs_ofs_d5005/ug_qs_ofs_d5005/#50-opae-software-development-kit
+[5.0 OPAE Software Development Kit]: https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/hw/d5005/user_guides/ug_qs_ofs_d5005/ug_qs_ofs_d5005/#50-opae-software-development-kit
 [README_ofs_d5005_eval.txt]: https://github.com/OFS/ofs-d5005/blob/release/1.0.x/eval_scripts/README_ofs_d5005_eval.txt
-[FIM MMIO Regions]: https://ofs.github.io/ofs-2024.1-1/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/#mmio_regions
+[FIM MMIO Regions]: https://ofs.github.io/${{env.D5005_OFS_FIM_RELEASE}}/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/#mmio_regions
 
-[evaluation script]: https://github.com/OFS/ofs-d5005/releases/tag/ofs-2024.1-1
+[evaluation script]: https://github.com/OFS/ofs-d5005/releases/tag/${{env.D5005_OFS_FIM_TAG}}
 [OFS]: https://github.com/OFS
 [OFS GitHub page]: https://ofs.github.io
 [DFL Wiki]: https://github.com/OPAE/linux-dfl/wiki
-[release notes]: https://github.com/OFS/ofs-d5005/releases/tag/ofs-2024.1-1
- 
+[release notes]: ${{env.D5005_OFS_FIM_RELEASE_PAGE_URL}}
+
+[Memory Subsystem Altera IP User Guide]: https://docs.altera.com/r/docs/789389/24.1/agilextm-7-f-series-and-i-series-fpga-memory-subsystem-ip-user-guide/device-feature-list
+[Ethernet Subsystem Altera IP User Guide]: https://docs.altera.com/r/docs/773413/25.3/ethernet-subsystem-ip-user-guide/introduction 
 
 
 
-[Open FPGA Stack (OFS) Collateral Site]: https://ofs.github.io/ofs-2025.1-1
-[OFS Welcome Page]: https://ofs.github.io/ofs-2025.1-1
-[OFS Collateral for Stratix® 10 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/ofs-2025.1-1/hw/doc_modules/contents_s10_pcie_attach
-[OFS Collateral for Agilex™ 7 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/ofs-2025.1-1/hw/doc_modules/contents_agx7_pcie_attach
-[OFS Collateral for Agilex™ SoC Attach Reference FIM]: https://ofs.github.io/ofs-2025.1-1/hw/doc_modules/contents_agx7_soc_attach
+[Open FPGA Stack (OFS) Collateral Site]: https://ofs.github.io/${{env.OFS_mkdocs_release}}
+[OFS Welcome Page]: https://ofs.github.io/${{env.OFS_mkdocs_release}}
+[OFS Collateral for Agilex® 7 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_agx7_pcie_attach
+[OFS Collateral for Stratix® 10 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_s10_pcie_attach
+[OFS Collateral for Agilex® SoC Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_agx7_soc_attach
 
 
-[Automated Evaluation User Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/d5005/user_guides/ug_eval_ofs_d5005/ug_eval_script_ofs_d5005/
-[Automated Evaluation User Guide: OFS for Agilex™ 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/ug_eval_script_ofs_agx7_pcie_attach/ug_eval_script_ofs_agx7_pcie_attach/
-[Automated Evaluation User Guide: OFS for Agilex™ 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/user_guides/ug_eval_ofs/ug_eval_script_ofs_f2000x/
+[Automated Evaluation User Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_eval_script_ofs_agx7_pcie_attach/ug_eval_script_ofs_agx7_pcie_attach/
+[Automated Evaluation User Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_eval_ofs_d5005/ug_eval_script_ofs_d5005/
+[Automated Evaluation User Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_eval_ofs/ug_eval_script_ofs_f2000x/
 
 
-[Board Installation Guide: OFS for Acceleration Development Platforms]: https://ofs.github.io/ofs-2025.1-1/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines
-[Board Installation Guide: OFS for Agilex™ 7 PCIe Attach Development Kits]: https://ofs.github.io/ofs-2025.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
-[Board Installation Guide: OFS For Agilex™ 7 SoC Attach IPU F2000X-PL]: https://ofs.github.io/ofs-2025.1-1/hw/common/board_installation/f2000x_board_installation/f2000x_board_installation
-[Board Installation Guide: OFS for Agilex™ 5 PCIe Attach Development Kits]: https://ofs.github.io/ofs-2025.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
+[Board Installation Guide: OFS for Acceleration Development Platforms]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines
+[Board Installation Guide: OFS for Agilex® 7 PCIe Attach Development Kits]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
+[Board Installation Guide: OFS for Agilex® 5 PCIe Attach Development Kits]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
+[Board Installation Guide: OFS For Agilex® 7 SoC Attach IPU F2000X-PL]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/f2000x_board_installation/f2000x_board_installation
 
 
-[Software Installation Guide: OFS for PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach
-[Software Installation Guide: OFS for Agilex™ 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/common/sw_installation/soc_attach/sw_install_soc_attach
+[Software Installation Guide: OFS on Red Hat Enterprise Linux]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach
+[Software Installation Guide: OFS on Ubuntu]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/soc_attach/sw_install_soc_attach
+[Software Installation Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/soc_attach/sw_install_soc_attach
 
 
-[Getting Started Guide: OFS for Stratix 10® FPGA PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/d5005/user_guides/ug_qs_ofs_d5005/ug_qs_ofs_d5005/
-[Getting Started Guide: OFS for Agilex™ 7 PCIe Attach FPGAs (I-Series Development Kit (2xR-Tile, 1xF-Tile))]: https://ofs.github.io/ofs-2025.1-1/hw/iseries_devkit/user_guides/ug_qs_ofs_iseries/ug_qs_ofs_iseries/
-[Getting Started Guide: OFS for Agilex™ 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))]: https://ofs.github.io/ofs-2025.1-1/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/ug_qs_ofs_ftile/
-[Getting Started Guide: OFS for Agilex™ 7 PCIe Attach FPGAs (Intel® FPGA SmartNIC N6001-PL/N6000-PL)]: https://ofs.github.io/ofs-2025.1-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/
-[Getting Started Guide: OFS for Agilex™ 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (I-Series Development Kit (2xR-Tile, 1xF-Tile))]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/iseries_devkit/user_guides/ug_qs_ofs_iseries/ug_qs_ofs_iseries/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/ug_qs_ofs_ftile/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (Silicom FPGA SmartNIC N6010/N6011)]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/
+[Getting Started Guide: OFS for Stratix 10® FPGA PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_qs_ofs_d5005/ug_qs_ofs_d5005/
+[Getting Started Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/
 
 
-[Shell Technical Reference Manual: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/
-[Shell Technical Reference Manual: OFS for Agilex™ 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/
-[Shell Technical Reference Manual: OFS for Agilex™ 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/reference_manuals/ofs_fim/mnl_fim_ofs/
+[Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/
+[Shell Technical Reference Manual: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/
+[Shell Technical Reference Manual: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/reference_manuals/ofs_fim/mnl_fim_ofs/
 
 
-[Shell Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/
-[Shell Developer Guide: OFS for Agilex™ 7 PCIe Attach (2xR-tile, F-tile) FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/iseries_devkit/dev_guides/fim_dev/ug_ofs_iseries_dk_fim_dev/
-[Shell Developer Guide: OFS for Agilex™ 7 PCIe Attach (2xF-tile) FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/ftile_devkit/dev_guides/fim_dev/ug_ofs_ftile_dk_fim_dev/
-[Shell Developer Guide: OFS for Agilex™ 7 PCIe Attach (P-tile, E-tile) FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
-[Shell Developer Guide: OFS for Agilex™ 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/
-[Shell Developer Guide: OFS for Agilex™ 5 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xR-tile, F-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/iseries_devkit/dev_guides/fim_dev/ug_ofs_iseries_dk_fim_dev/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xF-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/ug_ofs_ftile_dk_fim_dev/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (P-tile, E-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
+[Shell Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
+[Shell Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/
+[Shell Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/
 
 
-[Workload Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/d5005/dev_guides/afu_dev/ug_dev_afu_d5005/
-[Workload Developer Guide: OFS for Agilex™ 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/
-[Workload Developer Guide: OFS for Agilex™ 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/dev_guides/afu_dev/ug_dev_afu_ofs_f2000x/
-[Workload Developer Guide: OFS for Agilex™ 5 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/agx5/user_guides/afu_dev/ug_dev_afu_ofs_agx5/
+[Workload Developer Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/
+[Workload Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/ug_dev_afu_ofs_agx5/
+[Workload Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/dev_guides/afu_dev/ug_dev_afu_d5005/
+[Workload Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/dev_guides/afu_dev/ug_dev_afu_ofs_f2000x/
 
 
-[oneAPI Accelerator Support Package (ASP): Getting Started User Guide]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/oneapi_asp/ug_oneapi_asp/
-[oneAPI Accelerator Support Package(ASP) Reference Manual: Open FPGA Stack]: https://ofs.github.io/ofs-2025.1-1/hw/common/reference_manual/oneapi_asp/oneapi_asp_ref_mnl/
+[oneAPI Accelerator Support Package (ASP): Getting Started User Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/oneapi_asp/ug_oneapi_asp/
+[oneAPI Accelerator Support Package(ASP) Reference Manual: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/reference_manual/oneapi_asp/oneapi_asp_ref_mnl/
 
 
-[UVM Simulation User Guide: OFS for Stratix® 10 PCIe Attach]: https://ofs.github.io/ofs-2025.1-1/hw/d5005/user_guides/ug_sim_ofs_d5005/ug_sim_ofs_d5005/
-[UVM Simulation User Guide: OFS for Agilex™ 7 PCIe Attach]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/ug_sim_ofs_agx7_pcie_attach/ug_sim_ofs_agx7_pcie_attach/
-[UVM Simulation User Guide: OFS for Agilex™ 7 SoC Attach]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/user_guides/ug_sim_ofs/ug_sim_ofs/
+[UVM Simulation User Guide: OFS for Agilex® 7 PCIe Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_sim_ofs_agx7_pcie_attach/ug_sim_ofs_agx7_pcie_attach/
+[UVM Simulation User Guide: OFS for Stratix® 10 PCIe Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_sim_ofs_d5005/ug_sim_ofs_d5005/
+[UVM Simulation User Guide: OFS for Agilex® 7 SoC Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_sim_ofs/ug_sim_ofs/
 
 
-[FPGA Developer Journey Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/ug_fpga_developer/ug_fpga_developer/ 
-[PIM Based AFU Developer Guide]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/
-[AFU Simulation Environment User Guide]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/ug_dev_afu_sim_env/
-[AFU Host Software Developer Guide]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_host_software/ug_dev_afu_host_software/
-[Docker User Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/ug_docker/ug_docker/
-[KVM User Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/ug_kvm/ug_kvm/
-[Hard Processor System Software Developer Guide: OFS for Agilex™ FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/n6001/dev_guides/hps_dev/hps_developer_ug/
-[Software Reference Manual: Open FPGA Stack]: https://ofs.github.io/ofs-2025.1-1/hw/common/reference_manual/ofs_sw/mnl_sw_ofs/
-[Troubleshooting Guide for OFS Agilex™ 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2025.1-1/hw/common/user_guides/ug_troubleshoot/ug_agx7_troubleshoot/
+[FPGA Developer Journey Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_fpga_developer/ug_fpga_developer/ 
+[PIM Based AFU Developer Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/
+[AFU Simulation Environment User Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/ug_dev_afu_sim_env/
+[AFU Host Software Developer Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_host_software/ug_dev_afu_host_software/
+[Docker User Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_docker/ug_docker/
+[KVM User Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_kvm/ug_kvm/
+[Hard Processor System Software Developer Guide: OFS for Agilex® FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/hps_dev/hps_developer_ug/
+[Software Reference Manual: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/reference_manual/ofs_sw/mnl_sw_ofs/
+[Troubleshooting Guide for OFS Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_troubleshoot/ug_agx7_troubleshoot/
 
 
 [OFS repository - linux-dfl]: https://github.com/OFS/linux-dfl
@@ -2172,16 +2207,8 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 [examples-afu]: https://github.com/OFS/examples-afu.git
 
 
-[Intel® oneAPI Base Toolkit (Base Kit)]: https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html
-[Intel® oneAPI Toolkits Installation Guide for Linux* OS]: https://www.intel.com/content/www/us/en/develop/documentation/installation-guide-for-intel-oneapi-toolkits-linux/top.html
-[Intel® oneAPI Programming Guide]: https://www.intel.com/content/www/us/en/develop/documentation/oneapi-programming-guide/top.html
-[FPGA Optimization Guide for Intel® oneAPI Toolkits]: https://www.intel.com/content/www/us/en/develop/documentation/oneapi-fpga-optimization-guide/top.html
-[oneAPI-samples]: https://github.com/oneapi-src/oneAPI-samples.git
-[Intel® oneAPI DPC++/C++ Compiler Handbook for Intel® FPGAs]: https://www.intel.com/content/www/us/en/docs/oneapi-fpga-add-on/developer-guide/current.html
-
-
-[OPAE SDK]: https://ofs.github.io/ofs-2025.1-1/sw/fpga_api/quick_start/readme/
-[OFS DFL kernel driver]: https://ofs.github.io/ofs-2025.1-1/sw/fpga_api/quick_start/readme/#build-the-opae-linux-device-drivers-from-the-source
+[OPAE SDK]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/quick_start/readme/
+[OFS DFL kernel driver]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/quick_start/readme/#build-the-opae-linux-device-drivers-from-the-source
 
 
 [Connecting an AFU to a Platform using PIM]: https://github.com/OPAE/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_AFU_interface.md
@@ -2198,15 +2225,18 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 [ifcs_classes]: https://github.com/OFS/ofs-platform-afu-bbb/tree/master/plat_if_develop/ofs_plat_if/src/rtl/ifc_classes
 [utils]: https://github.com/OFS/ofs-platform-afu-bbb/tree/master/plat_if_develop/ofs_plat_if/src/rtl/utils
 [Device Feature List Overview]: https://github.com/OFS/linux-dfl/blob/fpga-ofs-dev/Documentation/fpga/dfl.rst#device-feature-list-dfl-overview
-
+[example AFUs]: https://github.com/OFS/examples-afu.git
+[examples AFU]: https://github.com/OFS/examples-afu.git
 
 
 [Token authentication requirements for Git operations]: https://github.blog/2020-12-15-token-authentication-requirements-for-git-operations
-[4.0 OPAE Software Development Kit]: https://ofs.github.io/ofs-2025.1-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
-[6.2 Installing the OPAE SDK On the Host]: https://ofs.github.io/ofs-2025.1-1/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/#62-installing-the-opae-sdk-on-the-host
+[4.0 OPAE Software Development Kit]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
+[6.2 Installing the OPAE SDK On the Host]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/#62-installing-the-opae-sdk-on-the-host
 
-[Signal Tap Logic Analyzer: Introduction & Getting Started]: https://www.intel.com/content/www/us/en/programmable/support/training/course/odsw1164.html
-[Quartus Pro Prime Download]: https://www.intel.com/content/www/us/en/software-kit/839515/intel-quartus-prime-pro-edition-design-software-version-24-3-for-linux.html
+[Pin-Out Files for Altera FPGAs]: https://www.altera.com/developers/device-resources/pinouts
+
+[Signal Tap Logic Analyzer: Introduction & Getting Started]: https://docs.altera.com/r/docs/683819/26.1/quartus-prime-pro-edition-user-guide/signal-tap-logic-analyzer-introduction
+[Quartus Pro Prime Download]: http://www.altera.com/download
 
 [Red Hat Linux]: https://access.redhat.com/downloads/content/479/ver=/rhel---9/9.4/x86_64/product-software
 [OFS GitHub Docker]: https://github.com/OFS/ofs.github.io/tree/main/docs/hw/common/user_guides/ug_docker
@@ -2215,9 +2245,9 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 
 [Device Feature List Feature IDs]: https://github.com/OFS/dfl-feature-id/blob/main/dfl-feature-ids.rst
 
-[OFS 2024.1 F2000X-PL Release Notes]: https://github.com/OFS/ofs-f2000x-pl/releases/tag/ofs-2025.1-1
+[OFS 2024.1 F2000X-PL Release Notes]: https://github.com/OFS/ofs-f2000x-pl/releases/tag/${{env.OFS_mkdocs_release}}
 
-[AXI Streaming IP for PCI Express User Guide]: https://www.intel.com/content/www/us/en/docs/programmable/790711/24-3-1/introduction.html
+[AXI Streaming IP for PCI Express User Guide]: https://docs.altera.com/r/docs/790711/26.1/axi-streaming-ip-for-pci-express-user-guide/introduction
 
 [PIM Core Concepts]: https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_core_concepts.md
  
