@@ -4,7 +4,7 @@ Currently supported configuration options for an OFSS file with IP type `hssi` a
 
 *Table: HSSI OFSS File Options*
 
-| Section | Parameter | Options | Description | n6001 Default Value | n6000 Default Value | fseries-dk Default Value | iseries-dk Default Value |
+| Section | Parameter | Options | Description | ${{env.N6001_MODEL}} Default Value | ${{env.N6000_MODEL}} Default Value | ${{env.FTILE_DK_MODEL}} Default Value | ${{env.ISERIES_DK_MODEL}} Default Value |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `[ip]` | `type` | `hssi` | Specifies that this OFSS file configures the Ethernet-SS | `hssi` | `hssi` | `hssi` | `hssi` |
 | `[settings]` | `output_name` | `hssi_ss` | Specifies the output name of the Ethernet-SS | `hssi_ss` | `hssi_ss` | `hssi_ss` | `hssi_ss` |

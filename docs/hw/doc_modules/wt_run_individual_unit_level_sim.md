@@ -2,20 +2,20 @@ Perform the following steps to run an individual unit test.
 
 Pre-requisites:
 
-* This walkthrough requires a development environment. Refer to the [Walkthrough: Set Up Development Environment] Section for instructions on setting up a development environment.
+* This walkthrough requires a development environment. Refer to the [Set Up Development Environment] Section for instructions on setting up a development environment.
 
 Steps:
 
-1. Clone the FIM repository (or use an existing cloned repository). Refer to the [Walkthrough: Clone FIM Repository] section for step-by-step instructions.
+1. Clone the FIM repository (or use an existing cloned repository). Refer to the [Clone FIM Repository] section for step-by-step instructions.
 
-2. Set development environment variables. Refer to the [Walkthrough: Set Development Environment Variables] section for step-by-step instructions.
+2. Set development environment variables. Refer to the [Set Development Environment Variables] section for step-by-step instructions.
 
-3. Generate the simulation files for the ${{ env.MODEL }}
+3. Generate the simulation files for the ${{env.MODEL}}
 
   ```bash
   cd $OFS_ROOTDIR/ofs-common/scripts/common/sim
 
-  ./gen_sim_files.sh --ofss=$OFS_ROOTDIR/tools/ofss_config/${{ env.MODEL }}.ofss ${{ env.MODEL }}
+  ./gen_sim_files.sh --ofss=$OFS_ROOTDIR/tools/ofss_config/${{env.MODEL}}.ofss ${{env.MODEL}}
   ```
 
 4. Navigate to the common simulation directory
@@ -59,7 +59,7 @@ Steps:
      test_dfh_walking (id=0) - pass
   Test passed!
   Assertion count: 0
-  $finish called from file "/home/${{ env.OFS_FIM_REPO }}/sim/unit_test/scripts/../../bfm/rp_bfm_simple/tester.sv", line 210.
+  $finish called from file "/home/${{env.OFS_FIM_REPO}}/sim/unit_test/scripts/../../bfm/rp_bfm_simple/tester.sv", line 210.
   $finish at simulation time         356233750000
              V C S   S i m u l a t i o n   R e p o r t
   Time: 356233750000 fs

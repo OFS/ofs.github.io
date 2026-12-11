@@ -1,6 +1,7 @@
+
 # **AFU Simulation Environment User Guide**
 
-Last updated: **September 25, 2025** 
+Last updated: **December 11, 2026** 
 
 ## **1. Intended Audience**
 
@@ -15,7 +16,7 @@ Previous FPGA place and route (PAR) experience is not required to be successful,
 
 ## **2. Introduction** ##
 
-The ASE provides a consistent transaction-level hardware interface and software API that allows you to develop a production-quality Accelerated Functional Unit (AFU) and host software application.  The ASE supports both the Intel® Xeon® Processor with Integrated FPGA and the Intel Acceleration Stack for programmable FPGA acceleration card for Intel® Xeon® processors.
+The ASE provides a consistent transaction-level hardware interface and software API that allows you to develop a production-quality Accelerated Functional Unit (AFU) and host software application.  The ASE supports both the Intel® Xeon® Processor with Integrated FPGA and the Altera Acceleration Stack for programmable FPGA acceleration card for Intel® Xeon® processors.
 
 To use the ASE Environment you must have source code in a language that RTL simulators can interpret. The following languages are possible:
 
@@ -25,12 +26,12 @@ To use the ASE Environment you must have source code in a language that RTL simu
 
 **Note: The ASE supports one AFU and one application at a time. The ASE does not support multiple-slot simulation.**
 
-![](/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/platform.png)
+![](/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/platform.png)
 
 ### **2.1. AFU Simulation Environment (ASE) Overview** ###
 ASE is a dual-process simulator. One process runs an AFU RTL simulation. The other process connects to software that runs on the RTL AFU simulation. This unified simulation environment reduces AFU hardware and software development time. The OPAE software distribution includes the ASE.
 
-![](/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/ase_overview.png)
+![](/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/ase_overview.png)
 
 The ASE provides two interfaces:
 
@@ -66,7 +67,7 @@ When using ASE in the application development cycle, consider the following limi
 
 ### **2.4 ASE-Based AFU Design Workflow** ###
 
-![](/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/workflow_rev1.png)
+![](/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/workflow_rev1.png)
 
 AFU development using the ASE includes the following four stages:
 
@@ -74,7 +75,7 @@ AFU development using the ASE includes the following four stages:
 
 2. Development Phase: Use the ASE to develop AFU RTL and software application in a single workflow. Develop RTL from the specification or by modifying existing sample RTL. The ASE includes a behavioral model of the FPGA Interface Manager (FIM) IP that provides immediate feedback on functionality during the development phase. The ASE flags errors in PCIe TLP protocols, transactions, and memory accesses. Consequently, you can fix these errors before moving to the time-consuming bitstream generation phase.
 
-3. Bitstream Generation: Once AFU RTL and software are functionally correct, open the AFU RTL in the Intel Quartus Prime Pro Edition software. Run the place and route (PAR) tools for your platform.
+3. Bitstream Generation: Once AFU RTL and software are functionally correct, open the AFU RTL in the Altera Quartus Prime Pro Edition software. Run the place and route (PAR) tools for your platform.
 
   Use the Synthesis reports to correct problems in the AFU RTL. Then, return to the development phase and revalidate in ASE.
   Bitstream generation can take hours depending on design complexity, area, and so on. After successful bitstream generation,
@@ -84,7 +85,7 @@ AFU development using the ASE includes the following four stages:
 
 4. In-system Deployment: Test the AF in system hardware. Use Signal Tap to debug problems. Develop platform-specific software optimizations.
 
-![](/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/portability_rev1.png)
+![](/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/portability_rev1.png)
 
 The AFU RTL code and OPAE software code you create in the ASE is compatible with the Quartus Prime PAR software if the following two conditions are true:
 
@@ -104,8 +105,8 @@ In the simulation environment, complete the following steps to create an AF bits
 The OPAE software release includes the ASE. The current OPAE ASE release supports both Acceleration Stack for the Intel® Xeon® Processor with Integrated FPGA and Acceleration Stack for a programmable FPGA acceleration card for Intel® Xeon® processors.
 
 The ASE is available only on 64-bit Linux operating systems with one of the following simulators:
-* Synopsys® VCS® Simulator (U-2023.03-SP2-1 or newer)
-* Siemens® QuestaSim® Simulator (2024.3 or newer)
+* Synopsys® VCS® Simulator (${{env.N6001_SIM_VCS_VER_S}} or newer)
+* Siemens® QuestaSim® Simulator (${{env.N6001_SIM_UVM_QS}} or newer)
 
 Consult your RTL simulator vendor for Synopsys® or Siemens® for specific simulation requirements.
 
@@ -114,16 +115,16 @@ The following Linux locations should exist and be writeable. In most Linux distr
 
 Here are the other ASE requirements:
 
-* C-Compiler: gcc 11.5.0 or above
+* C-Compiler: gcc ${{env.N6001_GCC_VER}} or above
 
-    * Boost Development libraries
-    * UUID Development libraries
-    * JSON Development libraries
-    * Please see the dependencies of the OPAE System library build process
+  * Boost Development libraries
+  * UUID Development libraries
+  * JSON Development libraries
+  * Please see the dependencies of the OPAE System library build process
 
-* CMake: version 3.26.5 or above
-* Python: version 3.8.10 or above
-* Intel Quartus Prime Pro 25.1: The ASE must find the ```$QUARTUS_HOME/eda/sim_lib/``` directory. You specify this directory during project definition in the Intel Quartus Prime Pro Edition software.
+* CMake: version ${{env.N6001_CMAKE_VER}} or above
+* Python: version ${{env.N6001_PYTHON_VER}} or above
+* Altera Quartus Prime Pro ${{env.N6001_QUARTUS_PRO_VER_S}}: The ASE must find the ```$QUARTUS_HOME/eda/sim_lib/``` directory. You specify this directory during project definition in the Altera Quartus Prime Pro Edition software.
 
 The ASE provides the ```env_check.sh``` bash script in the ```/opae-sim/ase/scripts``` directory. Run this script to verify the your installation.
 
@@ -155,10 +156,10 @@ The opae-sim source directory tree is:
 This directory tree shows the package structure of the ASE distribution. The following directories implement and run the ASE simulator:
 
 * ```ase```: This is the ASE simulator implementation directory. It contains the following subdirectories:
-    * ```api/src```: This directory contains the OPAE Intel ASE implementation as a compiled library. You can link statically or dynamically to this library.
-    * ```rtl```: This directory contains the RTL components of the ASE. You can compile this RTL for either platform.
-    * ```scripts```: This directory contains several useful scripts. Refer to the ASE Scripts Section for more information.
-    * ``` sw```: This directory contains the software components of the ASE. All simulations require the software components.
+  * ```api/src```: This directory contains the OPAE Altera ASE implementation as a compiled library. You can link statically or dynamically to this library.
+  * ```rtl```: This directory contains the RTL components of the ASE. You can compile this RTL for either platform.
+  * ```scripts```: This directory contains several useful scripts. Refer to the ASE Scripts Section for more information.
+  * ``` sw```: This directory contains the software components of the ASE. All simulations require the software components.
       The GNU Compiler Collection (GCC) compiles these components.
       
 ### **4.1. ASE Scripts** ###
@@ -233,7 +234,7 @@ optional arguments:
 
 * ```--help``` The ```help``` argument lists all the arguments to ```afu_sim_setup```.
 * ```--platform```: The ```platform```argument specifies any platform defined in the platform database, including both
-  the Integrated FPGA Platform or the Intel PAC. This argument is generally not required when a hardware platform
+  the Integrated FPGA Platform or the Altera PAC. This argument is generally not required when a hardware platform
   release is installed. In that case, the OPAE_PLATFORM_ROOT environment variable points to the hardware release,
   which defines the platform.
 
@@ -298,7 +299,7 @@ Use the ASE cleanup script located in ```scripts/ipc_clean.py``` to kill zombie 
 
 The AFU ASE is a server-client simulation environment. The AFU RTL is the server process. The software application compiled and linked to the  OPAE ASE library is the client process. Communication between server and client uses named pipes. The ASE abstracts most of the simulation infrastructure. You do not need to modify it.
 
-![](/ofs-2025.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/ase_server_client_process.png)
+![](/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/ase_server_client_process.png)
 
 
 **Server Process**:
@@ -365,7 +366,7 @@ ASE must be installed separatedly from the OPAE SDK. However, the recommendation
 ```sh
 
 $ cd $OFS_BUILD_ROOT
-$ git clone https://github.com/OFS/opae-sim.git
+$ git clone ${{env.COMMON_OPAE_SIM_REPO_URL}}
 $ cd opae-sim
 # Checkout tag and branch based on your OFS release
 $ git checkout tags/<tag> -b <branch>
@@ -400,7 +401,7 @@ $ afu_sim_setup -s ./hw/rtl/sources.txt -t VCS afu_sim
 Copying ASE from /usr/local/share/opae/ase...
 #################################################################
 #                                                               #
-#             OPAE Intel(R) Xeon(R) + FPGA Library              #
+#             OPAE Intel(R) Xeon(R) + Altera FPGA Library       #
 #               AFU Simulation Environment (ASE)                #
 #                                                               #
 #################################################################
@@ -425,7 +426,7 @@ $ cd afu_sim
 $ make
 #################################################################
 #                                                               #
-#             OPAE Intel(R) Xeon(R) + FPGA Library              #
+#             OPAE Intel(R) Xeon(R) + Altera FPGA Library       #
 #               AFU Simulation Environment (ASE)                #
 #                                                               #
 #################################################################
@@ -456,7 +457,7 @@ Specify the environment variable ```ASE_WORKDIR``` Terminal 1.
 $ make sim
 #################################################################
 #                                                               #
-#             OPAE Intel(R) Xeon(R) + FPGA Library              #
+#             OPAE Intel(R) Xeon(R) + Altera FPGA Library       #
 #               AFU Simulation Environment (ASE)                #
 #                                                               #
 #################################################################
@@ -552,8 +553,8 @@ Upon completion, the simulation generates the following files:
 
 * Waveform dump: `make wave` opens the waveform for the selected tool.
 
-    * `$ASE_WORKDIR/inter.vpd`: VCS Waveform file
-    * `$ASE_WORKDIR/vsim.wlf`: Questa waveform file.
+  * `$ASE_WORKDIR/inter.vpd`: VCS Waveform file
+  * `$ASE_WORKDIR/vsim.wlf`: Questa waveform file.
 
 * `$ASE_WORKDIR/log_ase_events.tsv`: Events log listing all events observed between the host and afu interface. The timestamps indicate the corresponding time interval in the waveform dump VPD file.
 * `$ASE_WORKDIR/workspace_info.log`: Information about buffers the simulation opened.

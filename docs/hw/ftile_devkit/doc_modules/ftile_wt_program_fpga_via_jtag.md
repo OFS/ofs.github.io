@@ -1,14 +1,14 @@
-This walkthrough describes the steps to program the Agilex FPGA on the Agilex™ 7 FPGA F-Series Development Kit (2x F-Tile) with a `SOF` image via JTAG.
+This walkthrough describes the steps to program the Agilex® FPGA on the ${{env.FTILE_DK_BOARD}} with a `SOF` image via JTAG.
 
 Pre-Requisites:
 
-* This walkthrough requires an OFS Agilex PCIe Attach deployment environment. Refer to the [Getting Started Guide: OFS for Agilex™ 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))))](https://ofs.github.io/ofs-2023.2/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/ug_qs_ofs_ftile/) for instructions on setting up a deployment environment.
+* This walkthrough requires an OFS Agilex® PCIe Attach deployment environment. Refer to the [Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))))](https://ofs.github.io/ofs-2023.2/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/ug_qs_ofs_ftile/) for instructions on setting up a deployment environment.
 
-* This walkthrough requires a `SOF` image which will be programmed to the Agilex FPGA. Refer to the [Walkthrough: Compile OFS FIM] Section for step-by-step instructions for generating a `SOF` image.
+* This walkthrough requires a `SOF` image which will be programmed to the Agilex® FPGA. Refer to the [Compile OFS FIM] Section for step-by-step instructions for generating a `SOF` image.
 
-* This walkthrough requires a JTAG connection to the fseries-dk. Refer to the [Walkthrough: Set up JTAG] section for step-by-step instructions.
+* This walkthrough requires a JTAG connection to the ${{env.FTILE_DK_MODEL}}. Refer to the [Set up JTAG] section for step-by-step instructions.
 
-* This walkthrough requires a Full Quartus Installation or Standalone Quartus Prime Programmer & Tools running on the machine where the Agilex™ 7 FPGA F-Series Development Kit (2x F-Tile) is connected via JTAG.
+* This walkthrough requires a Full Quartus Installation or Standalone Quartus Prime Programmer & Tools running on the machine where the ${{env.FTILE_DK_BOARD}} is connected via JTAG.
 
 Steps:
 
@@ -46,7 +46,7 @@ Steps:
   Boot Page                        : N/A
   ```
 
-  >**Note:** The errors related to the BMC are the result of the OFS BMC not being present on the fseries-dk design. These will be removed in a future release.
+  >**Note:** The errors related to the BMC are the result of the OFS BMC not being present on the ${{env.FTILE_DK_MODEL}} design. These will be removed in a future release.
 
 3. Remove the card from PCIe prior to programming. This will disable AER for the PCIe root port to prevent a surprise link-down event during programming.
 
@@ -54,7 +54,7 @@ Steps:
   sudo pci_device b1:00.0 unplug
   ```
 
-4. Switch to the machine with JTAG connection to the fseries-dk, if different than your deployment machine.
+4. Switch to the machine with JTAG connection to the ${{env.FTILE_DK_MODEL}}, if different than your deployment machine.
 
 5. Open the Quartus programmer GUI
 
@@ -62,33 +62,33 @@ Steps:
   quartus_pgmw
   ```
 
-  ![quartus_pgmw](/ofs-2025.1-1/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw.png)
+  ![quartus_pgmw](/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw.png)
 
 1. Click **Hardware Setup** to open the Hardware Setup dialog window.
 
-  1. In the **Currently selected hardware** field select the fseries-dk.
+  1. In the **Currently selected hardware** field select the ${{env.FTILE_DK_MODEL}}.
 
   2. In the **Hardware frequency** field enter `16000000` Hz
 
-      ![quartus_pgmw_hardware_setup](/ofs-2025.1-1/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw_hardware_setup.png)
+      ![quartus_pgmw_hardware_setup](/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw_hardware_setup.png)
 
   3. Click **Close**
 
 2. In the **Quartus Prime Programmer** window, click **Auto Detect**.
 
-3. If prompted, select the AGFB027R24C2E2VR2 device. The JTAG chain should show the device.
+3. If prompted, select the ${{env.FTILE_DK_MPN}} device. The JTAG chain should show the device.
 
-  ![quartus_pgmw_device_chain](/ofs-2025.1-1/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw_device_chain.png)
+  ![quartus_pgmw_device_chain](/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw_device_chain.png)
 
-9. Right click the AGFB027R24C2E2VR2 row and selct **Change File**.
+9. Right click the ${{env.FTILE_DK_MPN}} row and selct **Change File**.
 
-  ![quartus_pgmw_change_file](/ofs-2025.1-1/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw_change_file.png)
+  ![quartus_pgmw_change_file](/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw_change_file.png)
 
 1.  In the **Select New Programming File** window that opens, select  `ofs_top_hps.sof` and click **Open**.
 
-2.  Check the **Program/Configure** box for the AGFB027R24C2E2VR2 row, then click **Start**. Wait for the **Progress** bar to show `100% (Success)`.
+2.  Check the **Program/Configure** box for the ${{env.FTILE_DK_MPN}} row, then click **Start**. Wait for the **Progress** bar to show `100% (Success)`.
 
-  ![quartus_pgmw_success](/ofs-2025.1-1/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw_success.png)
+  ![quartus_pgmw_success](/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw_success.png)
 
 12. Close the Quartus Programmer GUI.
 
@@ -120,10 +120,10 @@ Steps:
   SubDevice Id                     : 0x1771
   Socket Id                        : 0x00
   Ports Num                        : 01
-  Bitstream Id                     : 360571656009101231
+  Bitstream Id                     : ${{env.FTILE_DK_BITSTREAM_ID}}
   Bitstream Version                : 5.0.1
-  Pr Interface Id                  : 5a2d5e39-7ef2-58f8-b0b9-a737303ab4ab
+  Pr Interface Id                  : ${{env.FTILE_DK_PR_ID}}
   Boot Page                        : N/A
   ```
 
-  >**Note:** The errors related to the BMC are the result of the OFS BMC not being present on the fseries-dk design. These will be removed in a future release.
+  >**Note:** The errors related to the BMC are the result of the OFS BMC not being present on the ${{env.FTILE_DK_MODEL}} design. These will be removed in a future release.

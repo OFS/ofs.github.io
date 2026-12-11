@@ -1,28 +1,28 @@
-Perform the following steps to set up a JTAG connection to the Intel® FPGA SmartNIC N6001-PL.
+Perform the following steps to set up a JTAG connection to the ${{env.N6001_BOARD}}.
 
 Pre-requisites:
 
-* This walkthrough requires an OFS Agilex PCIe Attach deployment environment. Refer to the [Getting Started Guide: OFS for Agilex™ 7 PCIe Attach FPGAs (Intel® FPGA SmartNIC N6001-PL/N6000-PL)] for instructions on setting up a deployment environment.
+* This walkthrough requires an OFS Agilex® PCIe Attach deployment environment. Refer to the [Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (Silicom FPGA SmartNIC N6010/N6011)] for instructions on setting up a deployment environment.
 
-* This walkthrough requires a workstation with Quartus Prime Pro Version 25.1 tools installed, specifically the `jtagconfig` tool.
+* This walkthrough requires a workstation with ${{env.N6001_QUARTUS_PRO_VER_L}} tools installed, specifically the `jtagconfig` tool.
 
-* This walkthrough requires an [Intel FPGA Download Cable II].
+* This walkthrough requires an [Altera Download Cable II].
 
 Steps:
 
-1. Set the board switches to dynamically select either the Agilex™ 7 FPGA or MAX® 10 device on the JTAG chain.
+1. Set the board switches to dynamically select either the ${{env.N6001_DEVICE}} or MAX® 10 device on the JTAG chain.
 
-   1. Set SW1.1=ON as shown in the next image. The switches are located at the back of the Intel® FPGA SmartNIC N6001-PL.
+   1. Set SW1.1=ON as shown in the next image. The switches are located at the back of the ${{env.N6001_BOARD}}.
 
    ![](images/n6000_sw2_position_0_for_agilex_jtag.png)
 
-2. The Intel® FPGA SmartNIC N6001-PL has a 10 pin JTAG header on the top side of the board. Connect an Intel® FPGA Download II Cable to the JTAG header of the Intel® FPGA SmartNIC N6001-PL as shown in picture below. This picture shows the Intel® FPGA SmartNIC N6001-PL card installed in the middle bay, top slot of a SuperMicro® SYS-220HE-FTNR server where the lower slot does not have card installed allowing the Intel® Download II cables to pass through removed the slot access. 
+2. The ${{env.N6001_BOARD}} has a 10 pin JTAG header on the top side of the board. Connect an Altera FPGA Download II Cable to the JTAG header of the ${{env.N6001_BOARD}} as shown in picture below. This picture shows the ${{env.N6001_BOARD}} card installed in the middle bay, top slot of a SuperMicro® SYS-220HE-FTNR server where the lower slot does not have card installed allowing the Altera Download II cables to pass through removed the slot access. 
 
   ![](images/n6000_jtag_connection.png)
 
-  >**Note:** If using the Intel FGPA download Cable on Linux, add the udev rule as described in [Intel FPGA Download Cable Driver for Linux].
+  >**Note:** If using the Intel FGPA download Cable on Linux, add the udev rule as described in [Altera Download Cable Driver for Linux].
 
-3. Set the JTAG chain to select the ${{ env.DEVICE }} as the target by writing to the JTAG enable register in the BMC (Register `0x378`). This is done via PMCI registers `0x2040C` and `0x20400`.
+3. Set the JTAG chain to select the ${{env.DEVICE}} as the target by writing to the JTAG enable register in the BMC (Register `0x378`). This is done via PMCI registers `0x2040C` and `0x20400`.
 
   >**Note:** The commands below are targeted to a board with PCIe B:D.F of 98:00.0. Use the correct PCIe B:D.F of your card.
 
@@ -42,19 +42,19 @@ Steps:
   sudo opae.io release -d 0000:b1:00.0
   ```
 
-  Optionally, rather than dynamically commanding Agilex™ 7 FPGA/MAX10 selection with the PMCI register settings, you can fix the selection with the following switch settings shown in the table below:
+  Optionally, rather than dynamically commanding ${{env.N6001_DEVICE}}/MAX10 selection with the PMCI register settings, you can fix the selection with the following switch settings shown in the table below:
 
   | SW1.1 | SW2  | JTAG Target                                                  |
   | ----- | ---- | ------------------------------------------------------------ |
-  | OFF   | OFF  | Agilex™ 7 FPGA                                             |
+  | OFF   | OFF  | ${{env.N6001_DEVICE}}                                             |
   | OFF   | ON   | MAX® 10 FPGA                                                 |
-  | ON    | X    | Agilex™ 7 FPGA if BMC register `0x378=0x1` |
+  | ON    | X    | ${{env.N6001_DEVICE}} if BMC register `0x378=0x1` |
   | ON    | X    | MAX® 10 FPGA if BMC register `0x378=0x0` |
 
-4. Use the `jtagconfig` tool to check that the JTAG chain contains the AGFB014R24A2E2V device.
+4. Use the `jtagconfig` tool to check that the JTAG chain contains the ${{env.N6001_MPN}} device.
 
   ```bash
-  <QUARTUS_INSTALL_DIR>/25.1/quartus/bin/jtagconfig
+  <QUARTUS_INSTALL_DIR>/${{env.N6001_QUARTUS_PRO_VER_S}}/quartus/bin/jtagconfig
   ```
 
   Example expected output:

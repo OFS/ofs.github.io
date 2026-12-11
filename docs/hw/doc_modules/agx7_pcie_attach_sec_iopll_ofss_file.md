@@ -6,7 +6,7 @@ Currently supported configuration options for an OFSS file with IP type `iopll` 
 
 *Table: IOPLL OFSS File Options*
 
-| Section | Parameter | Options | Description | n6001 Default Value | n6000 Default Value | fseries-dk Default Value | iseries-dk Default Value |
+| Section | Parameter | Options | Description | ${{env.N6001_MODEL}} Default Value | ${{env.N6000_MODEL}} Default Value | ${{env.FTILE_DK_MODEL}} Default Value | ${{env.ISERIES_DK_MODEL}} Default Value |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `[ip]` | `type` | `iopll` | Specifies that this OFSS file configures the IOPLL | `iopll` | `iopll` | `iopll` | `iopll` |
 | `[settings]` | `output_name` | `sys_pll` | Specifies the output name of the IOPLL. | `sys_pll` | `sys_pll` | `sys_pll` | `sys_pll` |

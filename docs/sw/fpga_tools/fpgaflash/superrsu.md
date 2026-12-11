@@ -29,13 +29,13 @@ At a high level, the flow of super-rsu should be:
    images defined in the "flash" section in the rsu_config data (or nvmupdate
    section).
    Each item in the "flash" section is a "flash spec" that contains:
-   * The flash type ("user", "bmc_fw", "bmc_img", ...)
-   * The filename of the image to flash. super-rsu will look for this file
+  * The flash type ("user", "bmc_fw", "bmc_img", ...)
+  * The filename of the image to flash. super-rsu will look for this file
      first in the same directory of the rsu_config file, and then look in the
      current working directory.
-   * The version of the image.
-   * An optional "force" indicator
-   * An optional "requires" indicator
+  * The version of the image.
+  * An optional "force" indicator
+  * An optional "requires" indicator
    The "nvmupdate" section is used to describe an Ethernet firmware file and
    its version.
 4. Using the data in the "nvmupdate" and "flash" sections, the update routine
@@ -55,8 +55,8 @@ At a high level, the flow of super-rsu should be:
        the target component.
     3. Create a task to call fpgaflash if either of the following conditions is
        met (and the revision specified is compatible):
-       * The "force" indicator is present and set to true.
-       * The version in the spec does not match the version reported by the
+      * The "force" indicator is present and set to true.
+      * The version in the spec does not match the version reported by the
          system OR the flash type is factory type.
   * For each task created from the "flash" section:
     1. Call fpgaflash with the command line arguments that correspond to the

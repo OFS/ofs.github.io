@@ -387,7 +387,7 @@ Done
 
 ## Setup IOFS Release1 Bitstream on FPGA PCIe card
 
-Program IOFS Release1 bitstream on the FPGA D5005 or N6000 cards and reboot the system.
+Program IOFS Release1 bitstream on the FPGA N6000 card and reboot the system.
 
 Run this command:
 
