@@ -7,7 +7,7 @@
 ### **1.1 About this Document**
 
 
-This document serves as a set-up and user guide for the checkout and evaluation of an ${{env.N6001_BOARD}}, ${{env.FTILE_DK_BOARD}} and ${{env.ISERIES_DK_BOARD}} development platform using Open FPGA Stack (OFS). After reviewing the document, you will be able to:
+This document serves as a set-up and user guide for the checkout and evaluation of an Silicom N6011 SmartNIC Platform, Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) and Agilex® 7 FPGA I-Series Development Kit (2x R-Tile and 1xF-Tile) development platform using Open FPGA Stack (OFS). After reviewing the document, you will be able to:
 
 * Use the script to run through the most common build and simulation flows when using OFS
 
@@ -20,18 +20,18 @@ This document serves as a set-up and user guide for the checkout and evaluation 
 
 | Component | Version |  Description |
 | --------- | ------- | -------|
-| FPGA Platform | [${{env.N6001_BOARD}}](https://www.altera.com/partners/offering/po-2750/silicom-fpga-smartnic-n60106011-n6001-pln6000-pl-arrow-creek), [${{env.FTILE_DK_BOARD}}](https://www.altera.com/products/devkit/po-3004/agilex-7-fpga-f-series-development-kit-2x-f-tile-agf023), [${{env.ISERIES_DK_BOARD}}](https://www.altera.com/products/devkit/po-3247/agilex-7-fpga-i-series-development-kit-2x-r-tile-and-1x-f-tile-rev-b), | Agilex® platform you can use for your custom board development |
-| OFS FIM Source Code| [Branch: ${{env.N6001_OFS_FIM_REPO_URL}}](${{env.N6001_OFS_FIM_REPO_URL}}), [Tag: ${{env.N6001_OFS_FIM_TAG}}](${{env.N6001_OFS_FIM_REPO_URL}}/releases/tag/${{env.N6001_OFS_FIM_TAG}}) | OFS Shell RTL for Agilex® FPGA (targeting ${{env.N6001_BOARD}}) |
-| AFU Examples| [Branch: examples-afu](https://github.com/OFS/examples-afu) , [Tag:${{env.N6001_EXAMPLES_AFU_TAG}}](${{env.N6001_EXAMPLES_AFU_TAG_URL}}) | Tutorials and simple examples for the Accelerator Functional Unit region (workload region)|
-| OPAE SDK | [Branch: ${{env.N6001_OPAE_TAG}}](https://github.com/OFS/opae-sdk/tree/${{env.N6001_OPAE_TAG}}), [Tag: ${{env.N6001_OPAE_TAG}}](https://github.com/OFS/opae-sdk/releases/tag/${{env.N6001_OPAE_TAG}}) | Open Programmable Acceleration Engine Software Development Kit |
-| Kernel Drivers | [Branch: ${{env.N6001_KERNEL_TAG}}](https://github.com/OFS/linux-dfl-backport/tree/${{env.N6001_KERNEL_TAG}}), [Tag: ${{env.N6001_KERNEL_TAG}}](https://github.com/OFS/linux-dfl-backport/releases/tag/${{env.N6001_KERNEL_TAG}}) | OFS specific kernel drivers|
-| OPAE Simulation| [Branch: opae-sim](https://github.com/OFS/opae-sim), [Tag: ${{env.N6001_OPAE_SIM_TAG}}](https://github.com/OFS/opae-sim/releases/tag/${{env.N6001_OPAE_SIM_TAG}}) | Accelerator Simulation Environment for hardware/software co-simulation of your AFU (workload)|
-| Quartus Prime Pro Edition Design Software | [Quartus® Prime Pro Edition Linux ${{env.N6001_QUARTUS_PRO_VER_S}}](https://www.altera.com/downloads) | Software tool for Altera FPGA Development|
-| Operating System | [Red Hat Linux](https://access.redhat.com/downloads/content/479/ver=/rhel---9/9.4/x86_64/product-software) ${{env.N6001_HOST_OS_S}} |  Operating system on which this script has been tested |
+| FPGA Platform | [Silicom N6011 SmartNIC Platform](https://www.altera.com/partners/offering/po-2750/silicom-fpga-smartnic-n60106011-n6001-pln6000-pl-arrow-creek), [Agilex® 7 FPGA F-Series Development Kit (2x F-Tile)](https://www.altera.com/products/devkit/po-3004/agilex-7-fpga-f-series-development-kit-2x-f-tile-agf023), [Agilex® 7 FPGA I-Series Development Kit (2x R-Tile and 1xF-Tile)](https://www.altera.com/products/devkit/po-3247/agilex-7-fpga-i-series-development-kit-2x-r-tile-and-1x-f-tile-rev-b), | Agilex® platform you can use for your custom board development |
+| OFS FIM Source Code| [Branch: https://github.com/OFS/ofs-agx7-pcie-attach](https://github.com/OFS/ofs-agx7-pcie-attach), [Tag: ofs-2026.1-1](https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1) | OFS Shell RTL for Agilex® FPGA (targeting Silicom N6011 SmartNIC Platform) |
+| AFU Examples| [Branch: examples-afu](https://github.com/OFS/examples-afu) , [Tag:ofs-2026.1-1](https://github.com/OFS/examples-afu/releases/tag/ofs-2026.1-1) | Tutorials and simple examples for the Accelerator Functional Unit region (workload region)|
+| OPAE SDK | [Branch: 2.14.0-3](https://github.com/OFS/opae-sdk/tree/2.14.0-3), [Tag: 2.14.0-3](https://github.com/OFS/opae-sdk/releases/tag/2.14.0-3) | Open Programmable Acceleration Engine Software Development Kit |
+| Kernel Drivers | [Branch: intel-1.12.0-3](https://github.com/OFS/linux-dfl-backport/tree/intel-1.12.0-3), [Tag: intel-1.12.0-3](https://github.com/OFS/linux-dfl-backport/releases/tag/intel-1.12.0-3) | OFS specific kernel drivers|
+| OPAE Simulation| [Branch: opae-sim](https://github.com/OFS/opae-sim), [Tag: 2.14.0-1](https://github.com/OFS/opae-sim/releases/tag/2.14.0-1) | Accelerator Simulation Environment for hardware/software co-simulation of your AFU (workload)|
+| Quartus Prime Pro Edition Design Software | [Quartus® Prime Pro Edition Linux 26.1](https://www.altera.com/downloads) | Software tool for Altera FPGA Development|
+| Operating System | [Red Hat Linux](https://access.redhat.com/downloads/content/479/ver=/rhel---9/9.4/x86_64/product-software) RHEL 9.4 |  Operating system on which this script has been tested |
 
 <br>
 
-A download page containing the release and already-compiled FIM binary artifacts that you can use for immediate evaluation on the ${{env.N6001_BOARD}} can be found on the [OFS ${{env.N6001_OFS_FIM_RELEASE}}](https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/${{env.N6001_OFS_FIM_TAG}}) official release drop on GitHub.
+A download page containing the release and already-compiled FIM binary artifacts that you can use for immediate evaluation on the Silicom N6011 SmartNIC Platform can be found on the [OFS ofs-2026.1-1](https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1) official release drop on GitHub.
 
 <br>
 
@@ -44,14 +44,14 @@ Two scripts have been developed to allow the user to clone, build, compile and t
 
 > **_NOTE:_**  
 >
->**This guide uses the ${{env.N6001_BOARD}} as the platform for all example steps. Additionally, this guide and the example steps can be used with other platforms, such as the ${{env.FTILE_DK_BOARD}} and ${{env.ISERIES_DK_BOARD}}.**
+>**This guide uses the Silicom N6011 SmartNIC Platform as the platform for all example steps. Additionally, this guide and the example steps can be used with other platforms, such as the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) and Agilex® 7 FPGA I-Series Development Kit (2x R-Tile and 1xF-Tile).**
 >
 
 ### **2.1 Pre-Requisites**
 
 This script uses the following set of software tools which should be installed using the directory structure below. Tool versions can vary.
 
-* Quartus<sup>&reg;</sup> Prime Pro Software : The software can be downloaded here: [Quartus Pro Prime Download](http://www.altera.com/download). For details on installation of required patches and quartus installation, refer to section 1.3.4 of the [Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (P-tile, E-tile) FPGAs](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/). 
+* Quartus<sup>&reg;</sup> Prime Pro Software : The software can be downloaded here: [Quartus Pro Prime Download](http://www.altera.com/download). For details on installation of required patches and quartus installation, refer to section 1.3.4 of the [Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (P-tile, E-tile) FPGAs](https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/). 
 * Synopsys<sup>&reg;</sup> VCS Simulator : This simulator can be downloaded from the Synopsys web page [here](https://www.synopsys.com/verification/simulation/vcs.html)
 * Siemens<sup>&reg;</sup> Questa<sup>&reg;</sup> Simulator : This simulator can be downloaded from the Siemens web page [here](https://eda.sw.siemens.com/en-US/ic/questa/simulation/advanced-simulator/)
 
@@ -61,7 +61,7 @@ This script uses the following set of software tools which should be installed u
 
 ### **2.2 Agilex® 7 PCIe Attach Clone and Evaluation Script download and modification**
 
-1. Download the tar file `scripts_ofs-${{env.COMMON_OFS_RELEASE}}_external.tar.gz` from the assets tab of the [OFS ${{env.COMMON_OFS_RELEASE}} Release Page](${{env.N6001_OFS_FIM_RELEASE_PAGE_URL}})
+1. Download the tar file `scripts_ofs-2026.1-1_external.tar.gz` from the assets tab of the [OFS 2026.1-1 Release Page](https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1)
 
 2. Untar to a user folder using the following command
 
@@ -102,7 +102,7 @@ This script uses the following set of software tools which should be installed u
 7. Add the name of the directory where you want the platform repositories to be cloned (line 19)
 
     ```
-    export OFS_RELEASE=${{env.N6001_OFS_FIM_TAG}}
+    export OFS_RELEASE=ofs-2026.1-1
     ```
 
 8. After setting the required variables, source the clone script with the following command
@@ -111,7 +111,7 @@ This script uses the following set of software tools which should be installed u
     source ofs-clone_repositories.sh
     ```
 
-9. The ofs-clone_repositories.sh script has different platforms to choose from the menu as shown below in Figure 2-3. For the ${{env.N6001_BOARD}} the user will choose option 3
+9. The ofs-clone_repositories.sh script has different platforms to choose from the menu as shown below in Figure 2-3. For the Silicom N6011 SmartNIC Platform the user will choose option 3
         
     **Figure 2-3 Directory Structure for OFS Project**
     
@@ -119,7 +119,7 @@ This script uses the following set of software tools which should be installed u
     
     1.  Once the repositories are cloned, the user can navigate to the following directory
     ```
-    cd ${{env.N6001_OFS_FIM_TAG}}
+    cd ofs-2026.1-1
     ```
     
 10. After cloning, the OFS repositories will be shown below in Figure 2-4.
@@ -128,7 +128,7 @@ This script uses the following set of software tools which should be installed u
     **Figure 2-4 Directory Structure for OFS Project**
     
     ```sh
-    ## ${{env.N6001_OFS_FIM_TAG}}
+    ## ofs-2026.1-1
     ##  N6001(OFS platform)
     ##   -> examples-afu
     ##   -> ofs-agx7-pcie-attach
@@ -262,14 +262,14 @@ By selecting "Check Versions of Operating System and Quartus Premier Design Suit
                 SNPSLMD_LICENSE_FILE is set to port@socket number:port@socket number<br>
                 <br>
                 Checking Tool versions<br>
-                QUARTUS_HOME is set to /home/altera_pro/${{env.N6001_QUARTUS_PRO_VER_S}}/quartus<br>
-                QUARTUS_ROOTDIR is set to /home/altera_pro/${{env.N6001_QUARTUS_PRO_VER_S}}/quartus<br>
-                IMPORT_IP_ROOTDIR is set to /home/altera_pro/${{env.N6001_QUARTUS_PRO_VER_S}}/quartus/../ip<br>
-                QSYS_ROOTDIR is set to /home/altera_pro/${{env.N6001_QUARTUS_PRO_VER_S}}/quartus/../qsys/bin<br>
+                QUARTUS_HOME is set to /home/altera_pro/26.1/quartus<br>
+                QUARTUS_ROOTDIR is set to /home/altera_pro/26.1/quartus<br>
+                IMPORT_IP_ROOTDIR is set to /home/altera_pro/26.1/quartus/../ip<br>
+                QSYS_ROOTDIR is set to /home/altera_pro/26.1/quartus/../qsys/bin<br>
                 <br>
                 Checking QPDS Patches<br>
                 Quartus Prime Shell<br>
-                Version ${{env.N6001_QUARTUS_PRO_VER_S}} Build XXX XX/XX/XXXX Patches X.XX SC Pro Edition<br>
+                Version 26.1 Build XXX XX/XX/XXXX Patches X.XX SC Pro Edition<br>
                 Copyright (C) XXXX  Altera Corporation. All rights reserved.<br>
                 <br>
                </td>
@@ -950,11 +950,11 @@ Builds, compiles and runs full chip simulation tests.  The user should execute t
     <tbody>
         <tr>
             <td>57 - Check UVM software versions for Project</td>
-            <td>DESIGNWARE_HOME is set to /home/synopsys/vip_common/${{env.N6001_DESIGNWARE_VER}}<br>
-                UVM_HOME  is set to /home/synopsys/vcsmx/${{env.N6001_SIM_VCS_VER_S}}/linux64/rhel/etc/uvm<br>
-                VCS_HOME is set to /home/synopsys/vcsmx/${{env.N6001_SIM_VCS_VER_S}}/linux64/rhel<br>
-                VERDIR is set to /home/user_area/ofs-${{env.COMMON_OFS_RELEASE}}/ofs-agx7-pcie-attach/verification<br>
-                VIPDIR is set to /home/user_area/ofs-${{env.COMMON_OFS_RELEASE}}/ofs-agx7-pcie-attach/verification<br>
+            <td>DESIGNWARE_HOME is set to /home/synopsys/vip_common/vip_V-2024.03D<br>
+                UVM_HOME  is set to /home/synopsys/vcsmx/U-2023.03-SP2-1/linux64/rhel/etc/uvm<br>
+                VCS_HOME is set to /home/synopsys/vcsmx/U-2023.03-SP2-1/linux64/rhel<br>
+                VERDIR is set to /home/user_area/ofs-2026.1-1/ofs-agx7-pcie-attach/verification<br>
+                VIPDIR is set to /home/user_area/ofs-2026.1-1/ofs-agx7-pcie-attach/verification<br>
             <br>
 </td>        
         <tr>
@@ -1004,7 +1004,7 @@ A user can run a sequence of tests and execute them sequentially. In the example
         <tr>
             <td>62 - Build and Simulate Complete Project</td>
             <td>Generating Log File with date and timestamp<br>
-                Log file written to /home/guest/ofs-${{env.COMMON_OFS_RELEASE}}/log_files/ofs-agx7-pcie-attach_log_2022_11_10-093649/ofs-agx7-pcie-attach_eval.log<br>
+                Log file written to /home/guest/ofs-2026.1-1/log_files/ofs-agx7-pcie-attach_log_2022_11_10-093649/ofs-agx7-pcie-attach_eval.log<br>
             <br>
 </tr>
      </tbody>
@@ -1166,73 +1166,73 @@ Altera® Corporation technologies may require enabled hardware, software or serv
 OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of the Khronos Group™.
 
 
-[Open FPGA Stack (OFS) Collateral Site]: https://ofs.github.io/${{env.OFS_mkdocs_release}}
-[OFS Welcome Page]: https://ofs.github.io/${{env.OFS_mkdocs_release}}
-[OFS Collateral for Agilex® 7 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_agx7_pcie_attach
-[OFS Collateral for Stratix® 10 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_s10_pcie_attach
-[OFS Collateral for Agilex® SoC Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_agx7_soc_attach
+[Open FPGA Stack (OFS) Collateral Site]: https://ofs.github.io/ofs-2026.1-1
+[OFS Welcome Page]: https://ofs.github.io/ofs-2026.1-1
+[OFS Collateral for Agilex® 7 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/ofs-2026.1-1/hw/doc_modules/contents_agx7_pcie_attach
+[OFS Collateral for Stratix® 10 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/ofs-2026.1-1/hw/doc_modules/contents_s10_pcie_attach
+[OFS Collateral for Agilex® SoC Attach Reference FIM]: https://ofs.github.io/ofs-2026.1-1/hw/doc_modules/contents_agx7_soc_attach
 
 
-[Automated Evaluation User Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_eval_script_ofs_agx7_pcie_attach/ug_eval_script_ofs_agx7_pcie_attach/
-[Automated Evaluation User Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_eval_ofs_d5005/ug_eval_script_ofs_d5005/
-[Automated Evaluation User Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_eval_ofs/ug_eval_script_ofs_f2000x/
+[Automated Evaluation User Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_eval_script_ofs_agx7_pcie_attach/ug_eval_script_ofs_agx7_pcie_attach/
+[Automated Evaluation User Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/user_guides/ug_eval_ofs_d5005/ug_eval_script_ofs_d5005/
+[Automated Evaluation User Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/user_guides/ug_eval_ofs/ug_eval_script_ofs_f2000x/
 
 
-[Board Installation Guide: OFS for Acceleration Development Platforms]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines
-[Board Installation Guide: OFS for Agilex® 7 PCIe Attach Development Kits]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
-[Board Installation Guide: OFS for Agilex® 5 PCIe Attach Development Kits]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
-[Board Installation Guide: OFS For Agilex® 7 SoC Attach IPU F2000X-PL]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/f2000x_board_installation/f2000x_board_installation
+[Board Installation Guide: OFS for Acceleration Development Platforms]: https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines
+[Board Installation Guide: OFS for Agilex® 7 PCIe Attach Development Kits]: https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
+[Board Installation Guide: OFS for Agilex® 5 PCIe Attach Development Kits]: https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
+[Board Installation Guide: OFS For Agilex® 7 SoC Attach IPU F2000X-PL]: https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/f2000x_board_installation/f2000x_board_installation
 
 
-[Software Installation Guide: OFS on Red Hat Enterprise Linux]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach
-[Software Installation Guide: OFS on Ubuntu]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/soc_attach/sw_install_soc_attach
-[Software Installation Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/soc_attach/sw_install_soc_attach
+[Software Installation Guide: OFS on Red Hat Enterprise Linux]: https://ofs.github.io/ofs-2026.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach
+[Software Installation Guide: OFS on Ubuntu]: https://ofs.github.io/ofs-2026.1-1/hw/common/sw_installation/soc_attach/sw_install_soc_attach
+[Software Installation Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/common/sw_installation/soc_attach/sw_install_soc_attach
 
 
-[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (I-Series Development Kit (2xR-Tile, 1xF-Tile))]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/iseries_devkit/user_guides/ug_qs_ofs_iseries/ug_qs_ofs_iseries/
-[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/ug_qs_ofs_ftile/
-[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (Silicom FPGA SmartNIC N6010/N6011)]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/
-[Getting Started Guide: OFS for Stratix 10® FPGA PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_qs_ofs_d5005/ug_qs_ofs_d5005/
-[Getting Started Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (I-Series Development Kit (2xR-Tile, 1xF-Tile))]: https://ofs.github.io/ofs-2026.1-1/hw/iseries_devkit/user_guides/ug_qs_ofs_iseries/ug_qs_ofs_iseries/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))]: https://ofs.github.io/ofs-2026.1-1/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/ug_qs_ofs_ftile/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (Silicom FPGA SmartNIC N6010/N6011)]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/
+[Getting Started Guide: OFS for Stratix 10® FPGA PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/user_guides/ug_qs_ofs_d5005/ug_qs_ofs_d5005/
+[Getting Started Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/
 
 
-[Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/
-[Shell Technical Reference Manual: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/
-[Shell Technical Reference Manual: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/reference_manuals/ofs_fim/mnl_fim_ofs/
+[Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/
+[Shell Technical Reference Manual: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/
+[Shell Technical Reference Manual: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/reference_manuals/ofs_fim/mnl_fim_ofs/
 
 
-[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xR-tile, F-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/iseries_devkit/dev_guides/fim_dev/ug_ofs_iseries_dk_fim_dev/
-[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xF-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/ug_ofs_ftile_dk_fim_dev/
-[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (P-tile, E-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
-[Shell Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
-[Shell Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/
-[Shell Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xR-tile, F-tile) FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/iseries_devkit/dev_guides/fim_dev/ug_ofs_iseries_dk_fim_dev/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xF-tile) FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/ftile_devkit/dev_guides/fim_dev/ug_ofs_ftile_dk_fim_dev/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (P-tile, E-tile) FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
+[Shell Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
+[Shell Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/
+[Shell Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/
 
 
-[Workload Developer Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/
-[Workload Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/ug_dev_afu_ofs_agx5/
-[Workload Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/dev_guides/afu_dev/ug_dev_afu_d5005/
-[Workload Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/dev_guides/afu_dev/ug_dev_afu_ofs_f2000x/
+[Workload Developer Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/
+[Workload Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/agx5/dev_guides/afu_dev/ug_dev_afu_ofs_agx5/
+[Workload Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/dev_guides/afu_dev/ug_dev_afu_d5005/
+[Workload Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/dev_guides/afu_dev/ug_dev_afu_ofs_f2000x/
 
 
-[oneAPI Accelerator Support Package (ASP): Getting Started User Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/oneapi_asp/ug_oneapi_asp/
-[oneAPI Accelerator Support Package(ASP) Reference Manual: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/reference_manual/oneapi_asp/oneapi_asp_ref_mnl/
+[oneAPI Accelerator Support Package (ASP): Getting Started User Guide]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/oneapi_asp/ug_oneapi_asp/
+[oneAPI Accelerator Support Package(ASP) Reference Manual: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/reference_manual/oneapi_asp/oneapi_asp_ref_mnl/
 
 
-[UVM Simulation User Guide: OFS for Agilex® 7 PCIe Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_sim_ofs_agx7_pcie_attach/ug_sim_ofs_agx7_pcie_attach/
-[UVM Simulation User Guide: OFS for Stratix® 10 PCIe Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_sim_ofs_d5005/ug_sim_ofs_d5005/
-[UVM Simulation User Guide: OFS for Agilex® 7 SoC Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_sim_ofs/ug_sim_ofs/
+[UVM Simulation User Guide: OFS for Agilex® 7 PCIe Attach]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_sim_ofs_agx7_pcie_attach/ug_sim_ofs_agx7_pcie_attach/
+[UVM Simulation User Guide: OFS for Stratix® 10 PCIe Attach]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/user_guides/ug_sim_ofs_d5005/ug_sim_ofs_d5005/
+[UVM Simulation User Guide: OFS for Agilex® 7 SoC Attach]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/user_guides/ug_sim_ofs/ug_sim_ofs/
 
 
-[FPGA Developer Journey Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_fpga_developer/ug_fpga_developer/ 
-[PIM Based AFU Developer Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/
-[AFU Simulation Environment User Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/ug_dev_afu_sim_env/
-[AFU Host Software Developer Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_host_software/ug_dev_afu_host_software/
-[Docker User Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_docker/ug_docker/
-[KVM User Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_kvm/ug_kvm/
-[Hard Processor System Software Developer Guide: OFS for Agilex® FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/hps_dev/hps_developer_ug/
-[Software Reference Manual: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/reference_manual/ofs_sw/mnl_sw_ofs/
-[Troubleshooting Guide for OFS Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_troubleshoot/ug_agx7_troubleshoot/
+[FPGA Developer Journey Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_fpga_developer/ug_fpga_developer/ 
+[PIM Based AFU Developer Guide]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/
+[AFU Simulation Environment User Guide]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/ug_dev_afu_sim_env/
+[AFU Host Software Developer Guide]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_host_software/ug_dev_afu_host_software/
+[Docker User Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_docker/ug_docker/
+[KVM User Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_kvm/ug_kvm/
+[Hard Processor System Software Developer Guide: OFS for Agilex® FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/hps_dev/hps_developer_ug/
+[Software Reference Manual: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/reference_manual/ofs_sw/mnl_sw_ofs/
+[Troubleshooting Guide for OFS Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_troubleshoot/ug_agx7_troubleshoot/
 
 
 [OFS repository - linux-dfl]: https://github.com/OFS/linux-dfl
@@ -1242,8 +1242,8 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 [examples-afu]: https://github.com/OFS/examples-afu.git
 
 
-[OPAE SDK]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/quick_start/readme/
-[OFS DFL kernel driver]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/quick_start/readme/#build-the-opae-linux-device-drivers-from-the-source
+[OPAE SDK]: https://ofs.github.io/ofs-2026.1-1/sw/fpga_api/quick_start/readme/
+[OFS DFL kernel driver]: https://ofs.github.io/ofs-2026.1-1/sw/fpga_api/quick_start/readme/#build-the-opae-linux-device-drivers-from-the-source
 
 
 [Connecting an AFU to a Platform using PIM]: https://github.com/OPAE/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_AFU_interface.md
@@ -1265,8 +1265,8 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 
 
 [Token authentication requirements for Git operations]: https://github.blog/2020-12-15-token-authentication-requirements-for-git-operations
-[4.0 OPAE Software Development Kit]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
-[6.2 Installing the OPAE SDK On the Host]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/#62-installing-the-opae-sdk-on-the-host
+[4.0 OPAE Software Development Kit]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
+[6.2 Installing the OPAE SDK On the Host]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/#62-installing-the-opae-sdk-on-the-host
 
 [Pin-Out Files for Altera FPGAs]: https://www.altera.com/developers/device-resources/pinouts
 
@@ -1280,7 +1280,7 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 
 [Device Feature List Feature IDs]: https://github.com/OFS/dfl-feature-id/blob/main/dfl-feature-ids.rst
 
-[OFS 2024.1 F2000X-PL Release Notes]: https://github.com/OFS/ofs-f2000x-pl/releases/tag/${{env.OFS_mkdocs_release}}
+[OFS 2024.1 F2000X-PL Release Notes]: https://github.com/OFS/ofs-f2000x-pl/releases/tag/ofs-2026.1-1
 
 [AXI Streaming IP for PCI Express User Guide]: https://docs.altera.com/r/docs/790711/26.1/axi-streaming-ip-for-pci-express-user-guide/introduction
 
@@ -1297,7 +1297,7 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 [AFU types]: https://github.com/OFS/examples-afu/tree/main/tutorial/afu_types
 [Host Channel]: https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_host_channel.md
 [Local Memory]: https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_local_mem.md
-[OPAE C API]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/prog_guide/readme/#opae-c-api-programming-guide
+[OPAE C API]: https://ofs.github.io/ofs-2026.1-1/sw/fpga_api/prog_guide/readme/#opae-c-api-programming-guide
 [example AFUs]: https://github.com/OFS/examples-afu.git
 [examples AFU]: https://github.com/OFS/examples-afu.git
 [PIM Tutorial]: https://github.com/OFS/examples-afu/tree/main/tutorial
@@ -1313,23 +1313,23 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 
 [README_ofs_n6001_eval.txt]: https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2024.3-1
 
-[FIM MMIO Regions]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/#6-mmio-regions
+[FIM MMIO Regions]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/#6-mmio-regions
 
 
 [evaluation script]: https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2024.3-1
 [OFS]: https://github.com/OFS
 [OFS GitHub page]: https://ofs.github.io
 [DFL Wiki]: https://github.com/OPAE/linux-dfl/wiki
-[release notes]: ${{env.N6001_OFS_FIM_RELEASE_PAGE_URL}}
+[release notes]: https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1
 
-[Setting Up Required Environment Variables]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#431-setting-up-required-environment-variables
+[Setting Up Required Environment Variables]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#431-setting-up-required-environment-variables
 
-[4.0 OPAE Software Development Kit]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
+[4.0 OPAE Software Development Kit]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
 
 [Signal Tap Logic Analyzer: Introduction & Getting Started]: https://docs.altera.com/r/docs/683819/26.1/quartus-prime-pro-edition-user-guide/signal-tap-logic-analyzer-introduction
 [Quartus Pro Prime Download]: http://www.altera.com/download
 
-[PCIe Subsystem Altera IP User Guide for Agilex® OFS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_qs_pcie_ss.pdf
+[PCIe Subsystem Altera IP User Guide for Agilex® OFS]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_qs_pcie_ss.pdf
 
 [Memory Subsystem Altera IP User Guide for Agilex® OFS]: https://docs.altera.com/r/docs/789389/24.1/agilextm-7-f-series-and-i-series-fpga-memory-subsystem-ip-user-guide/device-feature-list
 
@@ -1345,95 +1345,95 @@ OpenCL* and the OpenCL* logo are trademarks of Apple Inc. used by permission of 
 
 [E-Tile Channel Placement Tool]: https://docs.altera.com/r/docs/683723/current/e-tile-transceiver-phy-user-guide/e-tile-channel-placement-tool
 
-[Introduction]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1-introduction
-[About This Document]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#11-about-this-document
-[Knowledge Pre-Requisites]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#111-knowledge-pre-requisites
-[FIM Development Theory]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#12-fim-development-theory
-[Default FIM Features]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#121-default-fim-features
-[Top Level]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1211-top-level
-[Interfaces]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1212-interfaces
-[Subsystems]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1213-subsystems
-[Host Exercisers]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1214-host-exercisers
-[Module Access via APF/BPF]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1215-module-access-via-apf-bpf
-[Customization Options]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#122-customization-options
-[Development Environment]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#13-development-environment
-[Development Tools]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#131-development-tools
-[Install Quartus Prime Pro Software]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1311-walkthrough-install-quartus-prime-pro-software
-[Install Git Large File Storage Extension]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1312-walkthrough-install-git-large-file-storage-extension
-[FIM Source Files]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#132-fim-source-files
-[Clone FIM Repository]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1321-walkthrough-clone-fim-repository
-[Environment Variables]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#133-environment-variables
-[Set Development Environment Variables]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1331-walkthrough-set-development-environment-variables
-[Set Up Development Environment]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#134-walkthrough-set-up-development-environment
-[FIM Compilation]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2-fim-compilation
-[Compilation Theory]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#21-compilation-theory
-[FIM Build Script]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#211-fim-build-script
-[OFSS File Usage]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#212-ofss-file-usage
-[Platform OFSS File]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2121-platform-ofss-file
-[OFS IP OFSS File]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2122-ofs-ip-ofss-file
-[PCIe IP OFSS File]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2123-pcie-ip-ofss-file
-[IP OPLL IOFSS File]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2124-ip-opll-iofss-file
-[Memory IP OFSS File]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2125-memory-ip-ofss-file
-[HSSI IP OFSS File]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2126-hssi-ip-ofss-file
-[OFS Build Script Outputs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#213-ofs-build-script-outputs
-[Compilation Flows]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#22-compilation-flows
-[Flat FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#221-flat-fim
-[In-Tree PR FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#222-in-tree-pr-fim
-[Out-of-Tree PR FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#223-out-of-tree-pr-fim
-[HE_NULL FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#223-he_null-fim
-[Compile OFS FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#225-walkthrough-compile-ofs-fim
-[Manually Generate OFS Out-Of-Tree PR FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#226-walkthrough-manually-generate-ofs-out-of-tree-pr-fim
-[Compilation Seed]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#227-compilation-seed
-[Change the Compilation Seed]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2271-walkthrough-change-the-compilation-seed
-[FIM Simulation]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#3-fim-simulation
-[Simulation File Generation]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#31-simulation-file-generation
-[Individual Unit Tests]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#32-individual-unit-tests
-[Run Individual Unit Level Simulation]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#321-walkthrough-run-individual-unit-level-simulation
-[Regression Unit Tests]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#33-regression-unit-tests
-[Run Regression Unit Level Simulation]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#331-walkthrough-run-regression-unit-level-simulation
-[FIM Customization]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4-fim-customization
-[Adding a new module to the FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#41-adding-a-new-module-to-the-fim
-[Hello FIM Theory of Operation]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#411-hello-fim-theory-of-operation
-[Hello FIM Board Peripheral Fabric (BPF)]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4111-hello-fim-board-peripheral-fabric-bpf
-[Hello FIM CSR]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4112-hello-fim-csr
-[Add a new module to the OFS FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#412-walkthrough-add-a-new-module-to-the-ofs-fim
-[Modify and run unit tests for a FIM that has a new module]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#413-walkthrough-modify-and-run-unit-tests-for-a-fim-that-has-a-new-module
-[Modify and run UVM tests for a FIM that has a new module]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#414-walkthrough-modify-and-run-uvm-tests-for-a-fim-that-has-a-new-module
-[Hardware test a FIM that has a new module]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#415-walkthrough-hardware-test-a-fim-that-has-a-new-module
-[Debug the FIM with Signal Tap]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#416-walkthrough-debug-the-fim-with-signal-tap
-[Preparing FIM for AFU Development]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#42-preparing-fim-for-afu-development
-[Compile the FIM in preparation for designing your AFU]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#421-walkthrough-compile-the-fim-in-preparation-for-designing-your-afu
-[Partial Reconfiguration Region]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#43-partial-reconfiguration-region
-[Resize the Partial Reconfiguration Region]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#431-walkthrough-resize-the-partial-reconfiguration-region
-[PCIe Configuration]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#44-pcie-configuration
-[PF/VF MUX Configuration]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#441-pfvf-mux-configuration
-[PCIe-SS Configuration Registers]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#442-pcie-ss-configuration-registers
-[PCIe Configuration Using OFSS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#443-pcie-configuration-using-ofss
-[Modify the PCIe Sub-System and PF/VF MUX Configuration Using OFSS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4431-walkthrough-modify-the-pcie-sub-system-and-pfvf-mux-configuration-using-ofss
-[PCIe Sub-System configuration Using IP Presets]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#444-pcie-sub-system-configuration-using-ip-presets
-[Modify PCIe Sub-System and PF/VF MUX Configuration Using IP Presets]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4441-walkthrough-modify-pcie-sub-system-and-pfvf-mux-configuration-using-ip-presets
-[PCIe Sub-System Target IP]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#445-pcie-sub-system-target-ip
-[Minimal FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#45-minimal-fim
-[Create a Minimal FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#451-walkthrough-create-a-minimal-fim
-[Migrate to a Different Agilex® Device Number]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#46-migrate-to-a-different-agilex-device-number
-[Migrate to a Different Agilex® Device Number]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#461-walkthrough-migrate-to-a-different-agilex-device-number
-[Modify the Memory Sub-System]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#47-modify-the-memory-sub-system
-[Modify the Memory Sub-System Using IP Presets With OFSS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#471-walkthrough-modify-the-memory-sub-system-using-ip-presets-with-ofss
-[Add or remove the Memory Sub-System]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#472-walkthrough-add-or-remove-the-memory-sub-system
-[Modify the Ethernet Sub-System]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#48-modify-the-ethernet-sub-system
-[Modify the Ethernet Sub-System Channels With Pre-Made HSSI OFSS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#481-walkthrough-modify-the-ethernet-sub-system-channels-with-pre-made-hssi-ofss
-[Add Channels to the Ethernet Sub-System Channels With Custom HSSI OFSS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#482-walkthrough-add-channels-to-the-ethernet-sub-system-channels-with-custom-hssi-ofss
-[Modify the Ethernet Sub-System With Pre-Made HSSI OFSS Plus Additional Modifications]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#483-walkthrough-modify-the-ethernet-sub-system-with-pre-made-hssi-ofss-plus-additional-modifications
-[Modify the Ethernet Sub-System Without HSSI OFSS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#484-walkthrough-modify-the-ethernet-sub-system-without-hssi-ofss
-[Modifying the HPS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#49-modifying-the-hps
-[Remove the HPS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#491-walkthrough-remove-the-hps
-[FPGA Configuration]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#5-fpga-configuration
-[Set up JTAG]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#51-walkthrough-set-up-jtag
-[Program the FPGA via JTAG]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#52-walkthrough-program-the-fpga-via-jtag
-[Remote System Update]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#53-remote-system-update
-[Program the FPGA via RSU]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#531-walkthrough-program-the-fpga-via-rsu
-[Appendix]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#appendix
-[Appendix A: Resource Utilization Tables]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#appendix-a-resource-utilization-tables
-[Appendix B: Glossary]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#appendix-b-glossary
+[Introduction]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1-introduction
+[About This Document]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#11-about-this-document
+[Knowledge Pre-Requisites]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#111-knowledge-pre-requisites
+[FIM Development Theory]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#12-fim-development-theory
+[Default FIM Features]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#121-default-fim-features
+[Top Level]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1211-top-level
+[Interfaces]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1212-interfaces
+[Subsystems]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1213-subsystems
+[Host Exercisers]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1214-host-exercisers
+[Module Access via APF/BPF]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1215-module-access-via-apf-bpf
+[Customization Options]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#122-customization-options
+[Development Environment]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#13-development-environment
+[Development Tools]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#131-development-tools
+[Install Quartus Prime Pro Software]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1311-walkthrough-install-quartus-prime-pro-software
+[Install Git Large File Storage Extension]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1312-walkthrough-install-git-large-file-storage-extension
+[FIM Source Files]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#132-fim-source-files
+[Clone FIM Repository]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1321-walkthrough-clone-fim-repository
+[Environment Variables]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#133-environment-variables
+[Set Development Environment Variables]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1331-walkthrough-set-development-environment-variables
+[Set Up Development Environment]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#134-walkthrough-set-up-development-environment
+[FIM Compilation]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2-fim-compilation
+[Compilation Theory]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#21-compilation-theory
+[FIM Build Script]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#211-fim-build-script
+[OFSS File Usage]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#212-ofss-file-usage
+[Platform OFSS File]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2121-platform-ofss-file
+[OFS IP OFSS File]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2122-ofs-ip-ofss-file
+[PCIe IP OFSS File]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2123-pcie-ip-ofss-file
+[IP OPLL IOFSS File]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2124-ip-opll-iofss-file
+[Memory IP OFSS File]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2125-memory-ip-ofss-file
+[HSSI IP OFSS File]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2126-hssi-ip-ofss-file
+[OFS Build Script Outputs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#213-ofs-build-script-outputs
+[Compilation Flows]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#22-compilation-flows
+[Flat FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#221-flat-fim
+[In-Tree PR FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#222-in-tree-pr-fim
+[Out-of-Tree PR FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#223-out-of-tree-pr-fim
+[HE_NULL FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#223-he_null-fim
+[Compile OFS FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#225-walkthrough-compile-ofs-fim
+[Manually Generate OFS Out-Of-Tree PR FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#226-walkthrough-manually-generate-ofs-out-of-tree-pr-fim
+[Compilation Seed]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#227-compilation-seed
+[Change the Compilation Seed]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2271-walkthrough-change-the-compilation-seed
+[FIM Simulation]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#3-fim-simulation
+[Simulation File Generation]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#31-simulation-file-generation
+[Individual Unit Tests]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#32-individual-unit-tests
+[Run Individual Unit Level Simulation]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#321-walkthrough-run-individual-unit-level-simulation
+[Regression Unit Tests]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#33-regression-unit-tests
+[Run Regression Unit Level Simulation]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#331-walkthrough-run-regression-unit-level-simulation
+[FIM Customization]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4-fim-customization
+[Adding a new module to the FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#41-adding-a-new-module-to-the-fim
+[Hello FIM Theory of Operation]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#411-hello-fim-theory-of-operation
+[Hello FIM Board Peripheral Fabric (BPF)]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4111-hello-fim-board-peripheral-fabric-bpf
+[Hello FIM CSR]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4112-hello-fim-csr
+[Add a new module to the OFS FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#412-walkthrough-add-a-new-module-to-the-ofs-fim
+[Modify and run unit tests for a FIM that has a new module]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#413-walkthrough-modify-and-run-unit-tests-for-a-fim-that-has-a-new-module
+[Modify and run UVM tests for a FIM that has a new module]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#414-walkthrough-modify-and-run-uvm-tests-for-a-fim-that-has-a-new-module
+[Hardware test a FIM that has a new module]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#415-walkthrough-hardware-test-a-fim-that-has-a-new-module
+[Debug the FIM with Signal Tap]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#416-walkthrough-debug-the-fim-with-signal-tap
+[Preparing FIM for AFU Development]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#42-preparing-fim-for-afu-development
+[Compile the FIM in preparation for designing your AFU]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#421-walkthrough-compile-the-fim-in-preparation-for-designing-your-afu
+[Partial Reconfiguration Region]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#43-partial-reconfiguration-region
+[Resize the Partial Reconfiguration Region]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#431-walkthrough-resize-the-partial-reconfiguration-region
+[PCIe Configuration]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#44-pcie-configuration
+[PF/VF MUX Configuration]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#441-pfvf-mux-configuration
+[PCIe-SS Configuration Registers]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#442-pcie-ss-configuration-registers
+[PCIe Configuration Using OFSS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#443-pcie-configuration-using-ofss
+[Modify the PCIe Sub-System and PF/VF MUX Configuration Using OFSS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4431-walkthrough-modify-the-pcie-sub-system-and-pfvf-mux-configuration-using-ofss
+[PCIe Sub-System configuration Using IP Presets]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#444-pcie-sub-system-configuration-using-ip-presets
+[Modify PCIe Sub-System and PF/VF MUX Configuration Using IP Presets]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4441-walkthrough-modify-pcie-sub-system-and-pfvf-mux-configuration-using-ip-presets
+[PCIe Sub-System Target IP]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#445-pcie-sub-system-target-ip
+[Minimal FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#45-minimal-fim
+[Create a Minimal FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#451-walkthrough-create-a-minimal-fim
+[Migrate to a Different Agilex® Device Number]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#46-migrate-to-a-different-agilex-device-number
+[Migrate to a Different Agilex® Device Number]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#461-walkthrough-migrate-to-a-different-agilex-device-number
+[Modify the Memory Sub-System]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#47-modify-the-memory-sub-system
+[Modify the Memory Sub-System Using IP Presets With OFSS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#471-walkthrough-modify-the-memory-sub-system-using-ip-presets-with-ofss
+[Add or remove the Memory Sub-System]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#472-walkthrough-add-or-remove-the-memory-sub-system
+[Modify the Ethernet Sub-System]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#48-modify-the-ethernet-sub-system
+[Modify the Ethernet Sub-System Channels With Pre-Made HSSI OFSS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#481-walkthrough-modify-the-ethernet-sub-system-channels-with-pre-made-hssi-ofss
+[Add Channels to the Ethernet Sub-System Channels With Custom HSSI OFSS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#482-walkthrough-add-channels-to-the-ethernet-sub-system-channels-with-custom-hssi-ofss
+[Modify the Ethernet Sub-System With Pre-Made HSSI OFSS Plus Additional Modifications]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#483-walkthrough-modify-the-ethernet-sub-system-with-pre-made-hssi-ofss-plus-additional-modifications
+[Modify the Ethernet Sub-System Without HSSI OFSS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#484-walkthrough-modify-the-ethernet-sub-system-without-hssi-ofss
+[Modifying the HPS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#49-modifying-the-hps
+[Remove the HPS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#491-walkthrough-remove-the-hps
+[FPGA Configuration]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#5-fpga-configuration
+[Set up JTAG]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#51-walkthrough-set-up-jtag
+[Program the FPGA via JTAG]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#52-walkthrough-program-the-fpga-via-jtag
+[Remote System Update]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#53-remote-system-update
+[Program the FPGA via RSU]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#531-walkthrough-program-the-fpga-via-rsu
+[Appendix]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#appendix
+[Appendix A: Resource Utilization Tables]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#appendix-a-resource-utilization-tables
+[Appendix B: Glossary]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#appendix-b-glossary
  
 

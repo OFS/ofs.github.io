@@ -1,6 +1,6 @@
 # BKMs for AGX5 Modular Devkit Setup with OFS
 
-The following instructions are intended to enable users in using an Agilex® 5 Modular Development Kit with the OFS ${{env.COMMON_OFS_RELEASE}} release. 
+The following instructions are intended to enable users in using an Agilex® 5 Modular Development Kit with the OFS 2026.1-1 release. 
 
 ## 1.0 Host Machine  Settings
 
@@ -41,7 +41,7 @@ The following BIOS settings will need to be changed to support the Agilex® 5 Mo
 ## 3.0 How to Program the FIM USING JTAG
 
 
-1. Download the latest OFS ${{env.COMMON_OFS_RELEASE}} FIM from https://github.com/OFS/ofs-agx5-pcie-attach/releases. 
+1. Download the latest OFS 2026.1-1 FIM from https://github.com/OFS/ofs-agx5-pcie-attach/releases. 
 2. If you haven't already, add the Quartus Programmer binaries to PATH. 
 
     ```bash session

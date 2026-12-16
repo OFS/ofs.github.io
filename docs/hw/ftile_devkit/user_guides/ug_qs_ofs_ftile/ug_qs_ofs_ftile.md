@@ -1,13 +1,13 @@
-# Getting Started Guide: Open FPGA Stack for Agilex® 7 FPGAs Targeting the ${{env.FTILE_DK_BOARD}}
+# Getting Started Guide: Open FPGA Stack for Agilex® 7 FPGAs Targeting the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile)
 
-Last updated: **December 11, 2026** 
+Last updated: **December 16, 2026** 
 
 ## 1.0 About This Document
 
-The purpose of this document is to help users get started in evaluating the ${{env.FTILE_DK_OFS_VER}} version of the PCIe Attach release targeting the ${{env.FTILE_DK_MODEL_L}}. This document will **not** cover [Board Installation Guidelines](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines/) or [OFS Software Installation](/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach). Instead it will recommend you use a software installer to allow for fast evaluation. After reviewing this document, a user shall be able to:
+The purpose of this document is to help users get started in evaluating the 2026.1-1 version of the PCIe Attach release targeting the F-Series Development Kit. This document will **not** cover [Board Installation Guidelines](https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines/) or [OFS Software Installation](/ofs-2026.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach). Instead it will recommend you use a software installer to allow for fast evaluation. After reviewing this document, a user shall be able to:
 
 - Set up a server environment according to the Best Known Configuration (BKC)
-- Load and verify firmware targeting the FIM and AFU regions of the ${{env.FTILE_DK_MPN}} FPGA
+- Load and verify firmware targeting the FIM and AFU regions of the AGFB027R24C2E2VR2 FPGA
 - Verify full stack functionality offered by the PCIe Attach OFS solution
 - Learn where to find additional information on other PCIe Attach ingredients
 
@@ -42,7 +42,7 @@ flowchart TB
 
 ### 1.1 Audience
 
-The information in this document is intended for customers evaluating the PCIe Attach shell targeting the ${{env.FTILE_DK_BOARD}}. This platform is a Development Kit  intended to be used as a starting point for evaluation and development of the Agilex® 7 FPGA F-Series with two F-Tiles.
+The information in this document is intended for customers evaluating the PCIe Attach shell targeting the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile). This platform is a Development Kit  intended to be used as a starting point for evaluation and development of the Agilex® 7 FPGA F-Series with two F-Tiles.
 
 *Note: Code command blocks are used throughout the document. Commands that are intended for you to run are preceded with the symbol '$', and comments with '#'. Full command output may not be shown.*
 
@@ -85,29 +85,29 @@ The information in this document is intended for customers evaluating the PCIe A
 
 ### 1.3 References and Versions
 
-#### Table 2: Software and Component Version Summary for OFS PCIe Attach targeting the ${{env.FTILE_DK_MODEL_L}}
+#### Table 2: Software and Component Version Summary for OFS PCIe Attach targeting the F-Series Development Kit
 
-The OFS ${{env.FTILE_DK_OFS_VER}} PCIe Attach release targeting the ${{env.FTILE_DK_MODEL_L}} is built upon tightly coupled software and Operating System version(s). The repositories listed below are used to manually build the Shell and the AFU portion of any potential workloads. Use this section as a general reference for the versions which compose this release. Specific instructions on building the FIM or AFU are discussed in their respective documents, but are shown here for the sake of completion.
+The OFS 2026.1-1 PCIe Attach release targeting the F-Series Development Kit is built upon tightly coupled software and Operating System version(s). The repositories listed below are used to manually build the Shell and the AFU portion of any potential workloads. Use this section as a general reference for the versions which compose this release. Specific instructions on building the FIM or AFU are discussed in their respective documents, but are shown here for the sake of completion.
 
 | Component | Version | Download Link |
 | ----- | ----- | ----- |
-| Quartus | ${{env.FTILE_DK_QUARTUS_PRO_VER_L}} | ${{env.FTILE_DK_QUARTUS_URL}}, patches: ${{env.FTILE_DK_QUARTUS_PATCHES}} |
-| Host Operating System |  ${{env.FTILE_DK_HOST_OS_L}} | ${{env.FTILE_DK_HOST_OS_DL_URL}}|
-| OFS Platform AFU BBB| ${{env.FTILE_DK_OFS_FIM_TAG}} | ${{env.FTILE_DK_OFS_PLATFORM_AFU_BBB_TAG_URL}} |
-| OFS FIM Common Resources| ${{env.FTILE_DK_OFS_VER}}| ${{env.FTILE_DK_OFS_COMMON_RELEASE_URL}} |
-| AFU Examples| tag: ${{env.FTILE_DK_OFS_FIM_TAG}}| ${{env.FTILE_DK_EXAMPLES_AFU_TAG_URL}}|
-| OPAE-SIM | tag: ${{env.FTILE_DK_OPAE_SIM_TAG}} | https://github.com/OPAE/opae-sim |
-| OFS SW Installer | [OFS ${{env.FTILE_DK_OFS_VER}} Release Page](${{env.FTILE_DK_OFS_FIM_RELEASE_PAGE_URL}}) |
+| Quartus | Quartus Prime Pro Version 26.1 | https://www.altera.com/downloads, patches: No patches for this release |
+| Host Operating System |  RedHat® Enterprise Linux® (RHEL) 9.4 | https://access.redhat.com/downloads/content/479/ver=/rhel---9/9.4/x86_64/product-software|
+| OFS Platform AFU BBB| ofs-2026.1-1 | https://github.com/OFS/ofs-platform-afu-bbb/releases/tag/ofs-2026.1-1 |
+| OFS FIM Common Resources| 2026.1-1| https://github.com/OFS/ofs-fim-common/releases/tag/ofs-2026.1-1 |
+| AFU Examples| tag: ofs-2026.1-1| https://github.com/OFS/examples-afu/releases/tag/ofs-2026.1-1|
+| OPAE-SIM | tag: 2.14.0-1 | https://github.com/OPAE/opae-sim |
+| OFS SW Installer | [OFS 2026.1-1 Release Page](https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1) |
 
-#### Table 3: Hardware BKC for OFS PCIe Attach targeting the ${{env.FTILE_DK_MODEL_L}}
+#### Table 3: Hardware BKC for OFS PCIe Attach targeting the F-Series Development Kit
 
-The following table highlights the hardware which composes the Best Known Configuration (BKC) for the OFS ${{env.FTILE_DK_OFS_VER}} PCIe Attach release targeting ${{env.FTILE_DK_MODEL_L}}.
+The following table highlights the hardware which composes the Best Known Configuration (BKC) for the OFS 2026.1-1 PCIe Attach release targeting F-Series Development Kit.
 
 *Note: The Dell R750 server product line is known not to work with this release.*
 
 | Component | Link |
 | ----- | ----- |
-| ${{env.FTILE_DK_BOARD}} | https://www.altera.com/products/devkit/po-3004/agilex-7-fpga-f-series-development-kit-2x-f-tile-agf023 |
+| Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) | https://www.altera.com/products/devkit/po-3004/agilex-7-fpga-f-series-development-kit-2x-f-tile-agf023 |
 | Altera FPGA Download Cable II| https://docs.altera.com/r/docs/683719/current/intel-fpga-download-cable-ii-user-guid|
 | SuperMicro SYS-220HE-FTNR| https://www.supermicro.com/en/products/system/hyper/2u/sys-220he-ftnr |
 
@@ -119,13 +119,13 @@ Documentation is collected on [https://ofs.github.io/ofs-2024.1-1/](https://ofs.
 
 ### 2.1 Hardware Components
 
-The OFS hardware architecture decomposes all designs into a standard set of modules, interfaces, and capabilities. Although the OFS infrastructure provides a standard set of functionality and capability, the user is responsible for making the customizations to their specific design in compliance with the specifications outlined in the [Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/).
+The OFS hardware architecture decomposes all designs into a standard set of modules, interfaces, and capabilities. Although the OFS infrastructure provides a standard set of functionality and capability, the user is responsible for making the customizations to their specific design in compliance with the specifications outlined in the [Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs](https://ofs.github.io/ofs-2026.1-1/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/).
 
 OFS is a hardware and software infrastructure that provides an efficient approach to developing a customer FPGA-based platform or workload using an Altera, 3rd party, or custom board.
 
 #### 2.1.1 FPGA Interface Manager
 
-![F-tile-PCIe-Attach](/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/images/F-tile-PCIe-Attach.png)
+![F-tile-PCIe-Attach](images/F-tile-PCIe-Attach.png)
 
 The FPGA Interface Manager (FIM), or shell of the FPGA provides platform management functionality, clocks, resets, and interface access to the host and peripheral features on the acceleration platform. The OFS architecture for Agilex® 7 FPGA provides modularity, configurability, and scalability. The primary components of the FPGA Interface Manager or shell of the reference design are:
 
@@ -141,7 +141,7 @@ The FPGA Interface Manager (FIM), or shell of the FPGA provides platform managem
 
 The FPGA Management Engine (FME) provides management features for the platform and the loading/unloading of accelerators through partial reconfiguration. Each feature of the FME exposes itself to the kernel-level OFS drivers on the host through a Device Feature Header (DFH) register that is placed at the beginning of Control Status Register (CSR) space. Only one PCIe link can access the FME register space in a multi-host channel design architecture at a time.
 
-> Note: For more information on the FIM and its external connections, refer to the [Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/).
+> Note: For more information on the FIM and its external connections, refer to the [Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs](https://ofs.github.io/ofs-2026.1-1/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/).
 
 #### 2.1.2 AFU
 
@@ -167,13 +167,13 @@ In this design, the AFU region is comprised of:
 
 The AFU has the option to consume native packets from the host or interface channels or to instantiate a shim provided by the Platform Interface Manager (PIM) to translate between protocols.
 
-*Note: For more information on the Platform Interface Manager and AFU development and testing, refer to the [Workload Developer Guide: OFS for Agilex® 7 PCIe Attach FPGAs](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/).*
+*Note: For more information on the Platform Interface Manager and AFU development and testing, refer to the [Workload Developer Guide: OFS for Agilex® 7 PCIe Attach FPGAs](https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/).*
 
 ## 3.0 Board Installation and Server Requirements
 
-Instructions detailing the board installation guidelines for an F-Tile Dev Kit including server BIOS settings and regulatory information can be found in the [Board Installation Guidelines: Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) and Agilex® 7 FPGA I-Series Development Kit (2x R-Tile and 1xF-Tile)](/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines/). This document also covers the installation of a JTAG cable, which is required for shell programming.
+Instructions detailing the board installation guidelines for an F-Tile Dev Kit including server BIOS settings and regulatory information can be found in the [Board Installation Guidelines: Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) and Agilex® 7 FPGA I-Series Development Kit (2x R-Tile and 1xF-Tile)](/ofs-2026.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines/). This document also covers the installation of a JTAG cable, which is required for shell programming.
 
-## 4.0 ${{env.FTILE_DK_MODEL_L}} JTAG Driver Setup
+## 4.0 F-Series Development Kit JTAG Driver Setup
 
 A specific JTAG driver needs to be installed on the host OS. Follow the instructions under the driver setup for Red Hat 5+ on [Altera FPGA Download Cable (formerly USB-Blaster) Driver for Linux*](https://docs.altera.com/r/docs/683719/current/intel-fpga-download-cable-ii-user-guide).
 
@@ -201,27 +201,27 @@ jtagconfig -D
   JTAG clock speed 24 MHz
 ```
 
-## 4.1 Upgrading the ${{env.FTILE_DK_MODEL_L}} FIM via JTAG
+## 4.1 Upgrading the F-Series Development Kit FIM via JTAG
 
-Altera provides a pre-built FIM that can be used out-of-box for platform bring-up. This shell design is available on the [OFS ${{env.FTILE_DK_OFS_VER}} Release Page](${{env.FTILE_DK_OFS_FIM_RELEASE_PAGE_URL}}). After programming the shell and installing both the OPAE SDK and Backport Linux DFL kernel drivers as shown in the [Software Installation Guide: Open FPGA Stack for PCIe Attach](/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach.md), you can confirm the correct FIM has been configured by checking the output of `fpgainfo fme` against the following table:
+Altera provides a pre-built FIM that can be used out-of-box for platform bring-up. This shell design is available on the [OFS 2026.1-1 Release Page](https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1). After programming the shell and installing both the OPAE SDK and Backport Linux DFL kernel drivers as shown in the [Software Installation Guide: Open FPGA Stack for PCIe Attach](/ofs-2026.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach.md), you can confirm the correct FIM has been configured by checking the output of `fpgainfo fme` against the following table:
 
 #### Table 4: FIM Version
 
 |Identifier|Value|
 |-----|-----|
-|Pr Interface ID|${{env.FTILE_DK_PR_ID}}|
-|Bitstream ID|${{env.FTILE_DK_BITSTREAM_ID}}|
+|Pr Interface ID|5a2d5e39-7ef2-58f8-b0b9-a737303ab4ab|
+|Bitstream ID|360571656009101231|
 
-You will need to download and unpack the artifact images for this release before upgrading your device. You also need to set up the ${{env.FTILE_DK_MODEL_L}} as outlined in the [Board Installation Guidelines: Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) and Agilex® 7 FPGA I-Series Development Kit (2x R-Tile and 1xF-Tile)](/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines/). The file `ofs_top_hps.sof` is the base OFS FIM file. This file is loaded into the FPGA using the development kit built in USB Blaster. Please be aware this FPGA is not loaded into non-volatile storage. If the server is power cycled you will need to reload the FPGA .sof file.
+You will need to download and unpack the artifact images for this release before upgrading your device. You also need to set up the F-Series Development Kit as outlined in the [Board Installation Guidelines: Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) and Agilex® 7 FPGA I-Series Development Kit (2x R-Tile and 1xF-Tile)](/ofs-2026.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines/). The file `ofs_top_hps.sof` is the base OFS FIM file. This file is loaded into the FPGA using the development kit built in USB Blaster. Please be aware this FPGA is not loaded into non-volatile storage. If the server is power cycled you will need to reload the FPGA .sof file.
 
 ```bash
-wget ${{env.FTILE_DK_ARTIFACTS_DOWNLOAD_URL}}
+wget https://github.com/OFS/ofs-agx7-pcie-attach/releases/download/ofs-2025.1-1/fseries-dk-images_ofs-2025-1-1.tar.gz
 tar xf fseries-dk-images.tar.gz
 cd fseries-dk-images/
 
 ```
 
-This walkthrough describes the steps to program the Agilex® FPGA on the ${{env.FTILE_DK_BOARD}} with a `SOF` image via JTAG.
+This walkthrough describes the steps to program the Agilex® FPGA on the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) with a `SOF` image via JTAG.
 
 Pre-Requisites:
 
@@ -229,9 +229,9 @@ Pre-Requisites:
 
 * This walkthrough requires a `SOF` image which will be programmed to the Agilex® FPGA. Refer to the [Compile OFS FIM] Section for step-by-step instructions for generating a `SOF` image.
 
-* This walkthrough requires a JTAG connection to the ${{env.FTILE_DK_MODEL}}. Refer to the [Set up JTAG] section for step-by-step instructions.
+* This walkthrough requires a JTAG connection to the fseries-dk. Refer to the [Set up JTAG] section for step-by-step instructions.
 
-* This walkthrough requires a Full Quartus Installation or Standalone Quartus Prime Programmer & Tools running on the machine where the ${{env.FTILE_DK_BOARD}} is connected via JTAG.
+* This walkthrough requires a Full Quartus Installation or Standalone Quartus Prime Programmer & Tools running on the machine where the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) is connected via JTAG.
 
 Steps:
 
@@ -269,7 +269,7 @@ Steps:
   Boot Page                        : N/A
   ```
 
-  >**Note:** The errors related to the BMC are the result of the OFS BMC not being present on the ${{env.FTILE_DK_MODEL}} design. These will be removed in a future release.
+  >**Note:** The errors related to the BMC are the result of the OFS BMC not being present on the fseries-dk design. These will be removed in a future release.
 
 3. Remove the card from PCIe prior to programming. This will disable AER for the PCIe root port to prevent a surprise link-down event during programming.
 
@@ -277,7 +277,7 @@ Steps:
   sudo pci_device b1:00.0 unplug
   ```
 
-4. Switch to the machine with JTAG connection to the ${{env.FTILE_DK_MODEL}}, if different than your deployment machine.
+4. Switch to the machine with JTAG connection to the fseries-dk, if different than your deployment machine.
 
 5. Open the Quartus programmer GUI
 
@@ -285,33 +285,33 @@ Steps:
   quartus_pgmw
   ```
 
-  ![quartus_pgmw](/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw.png)
+  ![quartus_pgmw](../../dev_guides/fim_dev/images/quartus_pgmw.png)
 
 1. Click **Hardware Setup** to open the Hardware Setup dialog window.
 
-  1. In the **Currently selected hardware** field select the ${{env.FTILE_DK_MODEL}}.
+  1. In the **Currently selected hardware** field select the fseries-dk.
 
   2. In the **Hardware frequency** field enter `16000000` Hz
 
-      ![quartus_pgmw_hardware_setup](/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw_hardware_setup.png)
+      ![quartus_pgmw_hardware_setup](../../dev_guides/fim_dev/images/quartus_pgmw_hardware_setup.png)
 
   3. Click **Close**
 
 2. In the **Quartus Prime Programmer** window, click **Auto Detect**.
 
-3. If prompted, select the ${{env.FTILE_DK_MPN}} device. The JTAG chain should show the device.
+3. If prompted, select the AGFB027R24C2E2VR2 device. The JTAG chain should show the device.
 
-  ![quartus_pgmw_device_chain](/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw_device_chain.png)
+  ![quartus_pgmw_device_chain](../../dev_guides/fim_dev/images/quartus_pgmw_device_chain.png)
 
-9. Right click the ${{env.FTILE_DK_MPN}} row and selct **Change File**.
+9. Right click the AGFB027R24C2E2VR2 row and selct **Change File**.
 
-  ![quartus_pgmw_change_file](/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw_change_file.png)
+  ![quartus_pgmw_change_file](../../dev_guides/fim_dev/images/quartus_pgmw_change_file.png)
 
 1.  In the **Select New Programming File** window that opens, select  `ofs_top_hps.sof` and click **Open**.
 
-2.  Check the **Program/Configure** box for the ${{env.FTILE_DK_MPN}} row, then click **Start**. Wait for the **Progress** bar to show `100% (Success)`.
+2.  Check the **Program/Configure** box for the AGFB027R24C2E2VR2 row, then click **Start**. Wait for the **Progress** bar to show `100% (Success)`.
 
-  ![quartus_pgmw_success](/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/images/quartus_pgmw_success.png)
+  ![quartus_pgmw_success](../../dev_guides/fim_dev/images/quartus_pgmw_success.png)
 
 12. Close the Quartus Programmer GUI.
 
@@ -343,31 +343,31 @@ Steps:
   SubDevice Id                     : 0x1771
   Socket Id                        : 0x00
   Ports Num                        : 01
-  Bitstream Id                     : ${{env.FTILE_DK_BITSTREAM_ID}}
+  Bitstream Id                     : 360571656009101231
   Bitstream Version                : 5.0.1
-  Pr Interface Id                  : ${{env.FTILE_DK_PR_ID}}
+  Pr Interface Id                  : 5a2d5e39-7ef2-58f8-b0b9-a737303ab4ab
   Boot Page                        : N/A
   ```
 
-  >**Note:** The errors related to the BMC are the result of the OFS BMC not being present on the ${{env.FTILE_DK_MODEL}} design. These will be removed in a future release.
+  >**Note:** The errors related to the BMC are the result of the OFS BMC not being present on the fseries-dk design. These will be removed in a future release.
 
 ### 5.0 OFS Software Installation from Script
 
-An overview of the OFS software stack responsibilities and components can be found in the [Software Installation Guide: Open FPGA Stack for PCIe Attach](/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach.md). In this document, we will instead use the provided PCIe Attach software installation script to quickly bring up the platform.
+An overview of the OFS software stack responsibilities and components can be found in the [Software Installation Guide: Open FPGA Stack for PCIe Attach](/ofs-2026.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach.md). In this document, we will instead use the provided PCIe Attach software installation script to quickly bring up the platform.
 
-Before running the software installer, it is recommended you perform the following steps to lock your OS version to ${{env.FTILE_DK_REDHAT_MAJOR_VERSION}}.${{env.FTILE_DK_REDHAT_MINOR_VERSION}} and enable related repositories:
+Before running the software installer, it is recommended you perform the following steps to lock your OS version to 9.4 and enable related repositories:
 
 ```bash
-subscription-manager release --set=${{env.FTILE_DK_REDHAT_MAJOR_VERSION}}.${{env.FTILE_DK_REDHAT_MINOR_VERSION}}
+subscription-manager release --set=9.4
 sudo dnf update
-subscription-manager repos --enable codeready-builder-for-rhel-${{env.FTILE_DK_REDHAT_MAJOR_VERSION}}-x86_64-rpms
-sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-${{env.FTILE_DK_REDHAT_MAJOR_VERSION}}.noarch.rpm
+subscription-manager repos --enable codeready-builder-for-rhel-9-x86_64-rpms
+sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
 ```
 
-Download the OFS PCIe Attach installation script from the [OFS ${{env.FTILE_DK_OFS_VER}} Release Page](${{env.FTILE_DK_OFS_FIM_RELEASE_PAGE_URL}}). Unpack the files:
+Download the OFS PCIe Attach installation script from the [OFS 2026.1-1 Release Page](https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1). Unpack the files:
 
 ```bash
-wget https://github.com/OFS/ofs-agx7-pcie-attach/releases/download/${{env.FTILE_DK_OFS_FIM_TAG}}/pcieattach_sw_installer_2024.3.zip
+wget https://github.com/OFS/ofs-agx7-pcie-attach/releases/download/ofs-2026.1-1/pcieattach_sw_installer_2024.3.zip
 
 unzip pcieattach_sw_installer_2024.3.zip
 ```
@@ -382,13 +382,13 @@ You can check that all OPAE packages have been installed and match expectation:
     
 ```bash
 rpm -qa | grep opae
-opae-${{env.FTILE_DK_OPAE_TAG}}.el8.x86_64.rpm
-opae-debuginfo-${{env.FTILE_DK_OPAE_TAG}}.el8.x86_64.rpm
-opae-debugsource-${{env.FTILE_DK_OPAE_TAG}}.el8.x86_64.rpm
-opae-devel-${{env.FTILE_DK_OPAE_TAG}}.el8.x86_64.rpm
-opae-devel-debuginfo-${{env.FTILE_DK_OPAE_TAG}}.el8.x86_64.rpm
-opae-extra-tools-${{env.FTILE_DK_OPAE_TAG}}.el8.x86_64.rpm
-opae-extra-tools-debuginfo-${{env.FTILE_DK_OPAE_TAG}}.el8.x86_64.rpm
+opae-2.14.0-3.el8.x86_64.rpm
+opae-debuginfo-2.14.0-3.el8.x86_64.rpm
+opae-debugsource-2.14.0-3.el8.x86_64.rpm
+opae-devel-2.14.0-3.el8.x86_64.rpm
+opae-devel-debuginfo-2.14.0-3.el8.x86_64.rpm
+opae-extra-tools-2.14.0-3.el8.x86_64.rpm
+opae-extra-tools-debuginfo-2.14.0-3.el8.x86_64.rpm
 ```
 
 To verify the Backport DFL kernel and driver stack have been installed, perform a warm reboot and check with `uname`.
@@ -455,7 +455,7 @@ LimitMEMLOCK=infinity
 
 ### 6.0 OPAE Tools Overview
 
-The following section offers a brief introduction including expected output values for the utilities included with OPAE. A full explanation of each command with a description of its syntax is available in the [opae-sdk GitHub repo](https://github.com/OPAE/opae-sdk/blob/${{env.FTILE_DK_OPAE_TAG}}/doc/src/fpga_tools/readme.md).
+The following section offers a brief introduction including expected output values for the utilities included with OPAE. A full explanation of each command with a description of its syntax is available in the [opae-sdk GitHub repo](https://github.com/OPAE/opae-sdk/blob/2.14.0-3/doc/src/fpga_tools/readme.md).
 
 A list of all tools included in the OPAE SDK release can be found on the [OPAE FPGA Tools](https://ofs.github.io/latest/sw/fpga_tools/fpgadiag/) tab of ofs.github.io.
 
@@ -469,7 +469,7 @@ For systems with multiple FPGA devices, you can specify the BDF to limit the out
 
 *Note: Your Bitstream ID and PR Interface Id may not match the below examples.*
 
-The following examples walk through sample outputs generated by `fpgainfo`. As the ${{env.FTILE_DK_MODEL_L}} does not contain a traditional BMC as used by other OFS products, those lines in `fpgainfo`'s output will not return valid objects. The subcommand `fpgainfo bmc` will likewise fail to report telemetry data.
+The following examples walk through sample outputs generated by `fpgainfo`. As the F-Series Development Kit does not contain a traditional BMC as used by other OFS products, those lines in `fpgainfo`'s output will not return valid objects. The subcommand `fpgainfo bmc` will likewise fail to report telemetry data.
 
 ```bash
 Altera Acceleration JTAG PCI Development Kit
@@ -493,9 +493,9 @@ Boot Page                        : N/A
 
 The **fpgasupdate** tool is used to program AFU workloads into an open slot in a FIM. The **fpgasupdate** tool only accepts images that have been formatted using PACsign.
 
-As the ${{env.FTILE_DK_MODEL_L}} does not contain a traditional BMC, you do not have access to a factory, user1, and user2 programmed image for both the FIM and BMC FW and RTL. Only the programming of a GBS workload is supported for this release.
+As the F-Series Development Kit does not contain a traditional BMC, you do not have access to a factory, user1, and user2 programmed image for both the FIM and BMC FW and RTL. Only the programming of a GBS workload is supported for this release.
 
-The process of programming a SOF with a new FIM version is shown in section [4.0 Upgrading the ${{env.FTILE_DK_MODEL_L}} FIM via JTAG](#40-upgrading-the--envftile_dk_model_l--fim-via-jtag)
+The process of programming a SOF with a new FIM version is shown in section [4.0 Upgrading the F-Series Development Kit FIM via JTAG](#40-upgrading-the--envftile_dk_model_l--fim-via-jtag)
 
 ```bash
 sudo fpgasupdate ofs_pr_afu.gbs   <PCI ADDRESS>
@@ -532,7 +532,7 @@ clearing error
 The reference FIM and unchanged FIM compilations contain Host Exerciser Modules (HEMs). These are used to exercise and characterize the various host-FPGA interactions, including Memory Mapped Input/Output (MMIO), data transfer from host to FPGA, PR, host to FPGA memory, etc. There are three HEMs present in the Altera OFS Reference FIM - HE-LPBK, HE-MEM, and HE-HSSI. These exercisers are tied to three different VFs that must be enabled before they can be used.
 Execution of these exercisers requires you bind specific VF endpoint to **vfio-pci**. The host-side software looks for these endpoints to grab the correct FPGA resource.
 
-Refer to the Altera [Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/) for a full description of these modules.
+Refer to the Altera [Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs](https://ofs.github.io/ofs-2026.1-1/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/) for a full description of these modules.
 
 #### Table 5: Module PF/VF Mappings
 
@@ -559,7 +559,7 @@ HE-LBK supports:
 
 The Host Exerciser Loopback Memory (HE-MEM) AFU is used to exercise use of FPGA connected DDR, data read from the host is written to DDR, and the same data is read from DDR before sending it back to the host.
 
-**HE-LB** is responsible for generating traffic with the intention of exercising the path from the AFU to the Host at full bandwidth. **HE-MEM** is used to exercise use of FPGA connected DDR; data read from the host is written to DDR, and the same data is read from DDR before sending it back to the host. **HE-MEM** uses external DDR memory (i.e. EMIF) to store data. It has a customized version of the AVMM interface to communicate with the EMIF memory controller. Both exercisers rely on the user-space tool host_exerciser. When using the ${{env.FTILE_DK_MODEL_L}} SmartNIC Platform, optimal performance requires the exercisers be run at 400 MHz.
+**HE-LB** is responsible for generating traffic with the intention of exercising the path from the AFU to the Host at full bandwidth. **HE-MEM** is used to exercise use of FPGA connected DDR; data read from the host is written to DDR, and the same data is read from DDR before sending it back to the host. **HE-MEM** uses external DDR memory (i.e. EMIF) to store data. It has a customized version of the AVMM interface to communicate with the EMIF memory controller. Both exercisers rely on the user-space tool host_exerciser. When using the F-Series Development Kit SmartNIC Platform, optimal performance requires the exercisers be run at 400 MHz.
 
 Execution of these exercisers requires you to bind specific VF endpoint to **vfio-pci**. The following commands will bind the correct endpoint for a device with B/D/F 0000:b1:00.0 and run through a basic loopback test.
 
@@ -1113,73 +1113,73 @@ The `hssistats` tool provides the MAC statistics.
 
 
 
-[Open FPGA Stack (OFS) Collateral Site]: https://ofs.github.io/${{env.OFS_mkdocs_release}}
-[OFS Welcome Page]: https://ofs.github.io/${{env.OFS_mkdocs_release}}
-[OFS Collateral for Agilex® 7 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_agx7_pcie_attach
-[OFS Collateral for Stratix® 10 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_s10_pcie_attach
-[OFS Collateral for Agilex® SoC Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_agx7_soc_attach
+[Open FPGA Stack (OFS) Collateral Site]: https://ofs.github.io/ofs-2026.1-1
+[OFS Welcome Page]: https://ofs.github.io/ofs-2026.1-1
+[OFS Collateral for Agilex® 7 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/ofs-2026.1-1/hw/doc_modules/contents_agx7_pcie_attach
+[OFS Collateral for Stratix® 10 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/ofs-2026.1-1/hw/doc_modules/contents_s10_pcie_attach
+[OFS Collateral for Agilex® SoC Attach Reference FIM]: https://ofs.github.io/ofs-2026.1-1/hw/doc_modules/contents_agx7_soc_attach
 
 
-[Automated Evaluation User Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_eval_script_ofs_agx7_pcie_attach/ug_eval_script_ofs_agx7_pcie_attach/
-[Automated Evaluation User Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_eval_ofs_d5005/ug_eval_script_ofs_d5005/
-[Automated Evaluation User Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_eval_ofs/ug_eval_script_ofs_f2000x/
+[Automated Evaluation User Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_eval_script_ofs_agx7_pcie_attach/ug_eval_script_ofs_agx7_pcie_attach/
+[Automated Evaluation User Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/user_guides/ug_eval_ofs_d5005/ug_eval_script_ofs_d5005/
+[Automated Evaluation User Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/user_guides/ug_eval_ofs/ug_eval_script_ofs_f2000x/
 
 
-[Board Installation Guide: OFS for Acceleration Development Platforms]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines
-[Board Installation Guide: OFS for Agilex® 7 PCIe Attach Development Kits]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
-[Board Installation Guide: OFS for Agilex® 5 PCIe Attach Development Kits]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
-[Board Installation Guide: OFS For Agilex® 7 SoC Attach IPU F2000X-PL]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/f2000x_board_installation/f2000x_board_installation
+[Board Installation Guide: OFS for Acceleration Development Platforms]: https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines
+[Board Installation Guide: OFS for Agilex® 7 PCIe Attach Development Kits]: https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
+[Board Installation Guide: OFS for Agilex® 5 PCIe Attach Development Kits]: https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
+[Board Installation Guide: OFS For Agilex® 7 SoC Attach IPU F2000X-PL]: https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/f2000x_board_installation/f2000x_board_installation
 
 
-[Software Installation Guide: OFS on Red Hat Enterprise Linux]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach
-[Software Installation Guide: OFS on Ubuntu]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/soc_attach/sw_install_soc_attach
-[Software Installation Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/soc_attach/sw_install_soc_attach
+[Software Installation Guide: OFS on Red Hat Enterprise Linux]: https://ofs.github.io/ofs-2026.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach
+[Software Installation Guide: OFS on Ubuntu]: https://ofs.github.io/ofs-2026.1-1/hw/common/sw_installation/soc_attach/sw_install_soc_attach
+[Software Installation Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/common/sw_installation/soc_attach/sw_install_soc_attach
 
 
-[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (I-Series Development Kit (2xR-Tile, 1xF-Tile))]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/iseries_devkit/user_guides/ug_qs_ofs_iseries/ug_qs_ofs_iseries/
-[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/ug_qs_ofs_ftile/
-[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (Silicom FPGA SmartNIC N6010/N6011)]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/
-[Getting Started Guide: OFS for Stratix 10® FPGA PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_qs_ofs_d5005/ug_qs_ofs_d5005/
-[Getting Started Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (I-Series Development Kit (2xR-Tile, 1xF-Tile))]: https://ofs.github.io/ofs-2026.1-1/hw/iseries_devkit/user_guides/ug_qs_ofs_iseries/ug_qs_ofs_iseries/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))]: https://ofs.github.io/ofs-2026.1-1/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/ug_qs_ofs_ftile/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (Silicom FPGA SmartNIC N6010/N6011)]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/
+[Getting Started Guide: OFS for Stratix 10® FPGA PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/user_guides/ug_qs_ofs_d5005/ug_qs_ofs_d5005/
+[Getting Started Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/
 
 
-[Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/
-[Shell Technical Reference Manual: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/
-[Shell Technical Reference Manual: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/reference_manuals/ofs_fim/mnl_fim_ofs/
+[Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/
+[Shell Technical Reference Manual: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/
+[Shell Technical Reference Manual: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/reference_manuals/ofs_fim/mnl_fim_ofs/
 
 
-[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xR-tile, F-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/iseries_devkit/dev_guides/fim_dev/ug_ofs_iseries_dk_fim_dev/
-[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xF-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/ug_ofs_ftile_dk_fim_dev/
-[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (P-tile, E-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
-[Shell Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
-[Shell Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/
-[Shell Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xR-tile, F-tile) FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/iseries_devkit/dev_guides/fim_dev/ug_ofs_iseries_dk_fim_dev/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xF-tile) FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/ftile_devkit/dev_guides/fim_dev/ug_ofs_ftile_dk_fim_dev/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (P-tile, E-tile) FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
+[Shell Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
+[Shell Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/
+[Shell Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/
 
 
-[Workload Developer Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/
-[Workload Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/ug_dev_afu_ofs_agx5/
-[Workload Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/dev_guides/afu_dev/ug_dev_afu_d5005/
-[Workload Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/dev_guides/afu_dev/ug_dev_afu_ofs_f2000x/
+[Workload Developer Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/
+[Workload Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/agx5/dev_guides/afu_dev/ug_dev_afu_ofs_agx5/
+[Workload Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/dev_guides/afu_dev/ug_dev_afu_d5005/
+[Workload Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/dev_guides/afu_dev/ug_dev_afu_ofs_f2000x/
 
 
-[oneAPI Accelerator Support Package (ASP): Getting Started User Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/oneapi_asp/ug_oneapi_asp/
-[oneAPI Accelerator Support Package(ASP) Reference Manual: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/reference_manual/oneapi_asp/oneapi_asp_ref_mnl/
+[oneAPI Accelerator Support Package (ASP): Getting Started User Guide]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/oneapi_asp/ug_oneapi_asp/
+[oneAPI Accelerator Support Package(ASP) Reference Manual: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/reference_manual/oneapi_asp/oneapi_asp_ref_mnl/
 
 
-[UVM Simulation User Guide: OFS for Agilex® 7 PCIe Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_sim_ofs_agx7_pcie_attach/ug_sim_ofs_agx7_pcie_attach/
-[UVM Simulation User Guide: OFS for Stratix® 10 PCIe Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_sim_ofs_d5005/ug_sim_ofs_d5005/
-[UVM Simulation User Guide: OFS for Agilex® 7 SoC Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_sim_ofs/ug_sim_ofs/
+[UVM Simulation User Guide: OFS for Agilex® 7 PCIe Attach]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_sim_ofs_agx7_pcie_attach/ug_sim_ofs_agx7_pcie_attach/
+[UVM Simulation User Guide: OFS for Stratix® 10 PCIe Attach]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/user_guides/ug_sim_ofs_d5005/ug_sim_ofs_d5005/
+[UVM Simulation User Guide: OFS for Agilex® 7 SoC Attach]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/user_guides/ug_sim_ofs/ug_sim_ofs/
 
 
-[FPGA Developer Journey Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_fpga_developer/ug_fpga_developer/ 
-[PIM Based AFU Developer Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/
-[AFU Simulation Environment User Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/ug_dev_afu_sim_env/
-[AFU Host Software Developer Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_host_software/ug_dev_afu_host_software/
-[Docker User Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_docker/ug_docker/
-[KVM User Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_kvm/ug_kvm/
-[Hard Processor System Software Developer Guide: OFS for Agilex® FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/hps_dev/hps_developer_ug/
-[Software Reference Manual: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/reference_manual/ofs_sw/mnl_sw_ofs/
-[Troubleshooting Guide for OFS Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_troubleshoot/ug_agx7_troubleshoot/
+[FPGA Developer Journey Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_fpga_developer/ug_fpga_developer/ 
+[PIM Based AFU Developer Guide]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/
+[AFU Simulation Environment User Guide]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/ug_dev_afu_sim_env/
+[AFU Host Software Developer Guide]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_host_software/ug_dev_afu_host_software/
+[Docker User Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_docker/ug_docker/
+[KVM User Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_kvm/ug_kvm/
+[Hard Processor System Software Developer Guide: OFS for Agilex® FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/hps_dev/hps_developer_ug/
+[Software Reference Manual: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/reference_manual/ofs_sw/mnl_sw_ofs/
+[Troubleshooting Guide for OFS Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_troubleshoot/ug_agx7_troubleshoot/
 
 
 [OFS repository - linux-dfl]: https://github.com/OFS/linux-dfl
@@ -1189,8 +1189,8 @@ The `hssistats` tool provides the MAC statistics.
 [examples-afu]: https://github.com/OFS/examples-afu.git
 
 
-[OPAE SDK]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/quick_start/readme/
-[OFS DFL kernel driver]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/quick_start/readme/#build-the-opae-linux-device-drivers-from-the-source
+[OPAE SDK]: https://ofs.github.io/ofs-2026.1-1/sw/fpga_api/quick_start/readme/
+[OFS DFL kernel driver]: https://ofs.github.io/ofs-2026.1-1/sw/fpga_api/quick_start/readme/#build-the-opae-linux-device-drivers-from-the-source
 
 
 [Connecting an AFU to a Platform using PIM]: https://github.com/OPAE/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_AFU_interface.md
@@ -1212,8 +1212,8 @@ The `hssistats` tool provides the MAC statistics.
 
 
 [Token authentication requirements for Git operations]: https://github.blog/2020-12-15-token-authentication-requirements-for-git-operations
-[4.0 OPAE Software Development Kit]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
-[6.2 Installing the OPAE SDK On the Host]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/#62-installing-the-opae-sdk-on-the-host
+[4.0 OPAE Software Development Kit]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
+[6.2 Installing the OPAE SDK On the Host]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/#62-installing-the-opae-sdk-on-the-host
 
 [Pin-Out Files for Altera FPGAs]: https://www.altera.com/developers/device-resources/pinouts
 
@@ -1227,7 +1227,7 @@ The `hssistats` tool provides the MAC statistics.
 
 [Device Feature List Feature IDs]: https://github.com/OFS/dfl-feature-id/blob/main/dfl-feature-ids.rst
 
-[OFS 2024.1 F2000X-PL Release Notes]: https://github.com/OFS/ofs-f2000x-pl/releases/tag/${{env.OFS_mkdocs_release}}
+[OFS 2024.1 F2000X-PL Release Notes]: https://github.com/OFS/ofs-f2000x-pl/releases/tag/ofs-2026.1-1
 
 [AXI Streaming IP for PCI Express User Guide]: https://docs.altera.com/r/docs/790711/26.1/axi-streaming-ip-for-pci-express-user-guide/introduction
 

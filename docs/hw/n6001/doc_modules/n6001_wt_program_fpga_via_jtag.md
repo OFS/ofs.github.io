@@ -1,4 +1,4 @@
-This walkthrough describes the steps to program the Agilex® FPGA on the ${{env.N6001_BOARD}} with a `SOF` image via JTAG.
+This walkthrough describes the steps to program the Agilex® FPGA on the Silicom N6011 SmartNIC Platform with a `SOF` image via JTAG.
 
 Pre-Requisites:
 
@@ -6,9 +6,9 @@ Pre-Requisites:
 
 * This walkthrough requires a `SOF` image which will be programmed to the Agilex® FPGA. Refer to the [Compile OFS FIM] Section for step-by-step instructions for generating a `SOF` image.
 
-* This walkthrough requires a JTAG connection to the ${{env.N6001_MODEL}}. Refer to the [Set up JTAG] section for step-by-step instructions.
+* This walkthrough requires a JTAG connection to the n6010. Refer to the [Set up JTAG] section for step-by-step instructions.
 
-* This walkthrough requires a Full Quartus Installation or Standalone Quartus Prime Programmer & Tools running on the machine where the ${{env.N6001_BOARD}} is connected via JTAG.
+* This walkthrough requires a Full Quartus Installation or Standalone Quartus Prime Programmer & Tools running on the machine where the Silicom N6011 SmartNIC Platform is connected via JTAG.
 
 Steps:
 
@@ -39,9 +39,9 @@ Steps:
   SubDevice Id                     : 0x1771
   Socket Id                        : 0x00
   Ports Num                        : 01
-  Bitstream Id                     : ${{env.N6001_BITSTREAM_ID}}
+  Bitstream Id                     : 360571656009101231
   Bitstream Version                : 5.0.1
-  Pr Interface Id                  : ${{env.N6001_PR_ID}}
+  Pr Interface Id                  : e376f074-6a22-55b1-a162-f734ff17e253
   Boot Page                        : user1
   Factory Image Info               : 9035190d637c383453173deb5de25fdd
   User1 Image Info                 : 893e691edfccfd0aecb1c332ad69551b
@@ -54,7 +54,7 @@ Steps:
   sudo pci_device b1:00.0 unplug
   ```
 
-4. Switch to the machine with JTAG connection to the ${{env.N6001_MODEL}}, if different than your deployment machine.
+4. Switch to the machine with JTAG connection to the n6010, if different than your deployment machine.
 
 5. Open the Quartus programmer GUI
 
@@ -66,27 +66,27 @@ Steps:
 
 6. Click **Hardware Setup** to open the Hardware Setup dialog window.
 
-  1. In the **Currently selected hardware** field select the ${{env.N6001_MODEL}}.
+  1. In the **Currently selected hardware** field select the n6010.
 
   2. In the **Hardware frequency** field enter `16000000` Hz
 
-      ![quartus_pgmw_hardware_setup](images/stp_hardware_setup.png)
+      ![quartus_pgmw_hardware_setup](../dev_guides/fim_dev/images/stp_hardware_setup.png)
 
   3. Click **Close**
 
 7. In the **Quartus Prime Programmer** window, click **Auto Detect**.
 
-8. If prompted, select the ${{env.N6001_MPN}} device. The JTAG chain should show the divice.
+8. If prompted, select the AGFB014R24A2E2V device. The JTAG chain should show the divice.
 
-  ![quartus_pgmw_device_chain](images/stp_autodetect_agilex.png)
+  ![quartus_pgmw_device_chain](../dev_guides/fim_dev/images/stp_autodetect_agilex.png)
 
-9. Right click the ${{env.N6001_MPN}} row and selct **Change File**.
+9. Right click the AGFB014R24A2E2V row and selct **Change File**.
 
-  ![quartus_pgmw_change_file](images/stp_change_file_hello_fim.png)
+  ![quartus_pgmw_change_file](../dev_guides/fim_dev/images/stp_change_file_hello_fim.png)
 
 10. In the **Select New Programming File** window that opens, select the `.sof` image you wish to program and click **Open**.
 
-11. Check the **Program/Configure** box for the ${{env.N6001_MPN}} row, then click **Start**. Wait for the **Progress** bar to show `100% (Success)`.
+11. Check the **Program/Configure** box for the AGFB014R24A2E2V row, then click **Start**. Wait for the **Progress** bar to show `100% (Success)`.
 
 12. Close the Quartus Programmer GUI. You can answer 'No' if a dialog pops up asking to save the **'Chain.cdf'** file
 
@@ -117,9 +117,9 @@ Steps:
   SubDevice Id                     : 0x1771
   Socket Id                        : 0x00
   Ports Num                        : 01
-  Bitstream Id                     : ${{env.N6001_BITSTREAM_ID}}
+  Bitstream Id                     : 360571656009101231
   Bitstream Version                : 5.0.1
-  Pr Interface Id                  : ${{env.N6001_PR_ID}}
+  Pr Interface Id                  : e376f074-6a22-55b1-a162-f734ff17e253
   Boot Page                        : user1
   Factory Image Info               : 9035190d637c383453173deb5de25fdd
   User1 Image Info                 : 893e691edfccfd0aecb1c332ad69551b

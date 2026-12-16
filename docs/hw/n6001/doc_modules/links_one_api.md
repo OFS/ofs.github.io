@@ -9,7 +9,7 @@
 [AFU types]: https://github.com/OFS/examples-afu/tree/main/tutorial/afu_types
 [Host Channel]: https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_host_channel.md
 [Local Memory]: https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_local_mem.md
-[OPAE C API]: https://ofs.github.io/${{env.OFS_mkdocs_release_2024_2_1}}/sw/fpga_api/prog_guide/readme/#opae-c-api-programming-guide
+[OPAE C API]: https://ofs.github.io/ofs-2024.2-1/sw/fpga_api/prog_guide/readme/#opae-c-api-programming-guide
 [example AFUs]: https://github.com/OFS/examples-afu.git
 [examples AFU]: https://github.com/OFS/examples-afu.git
 [PIM Tutorial]: https://github.com/OFS/examples-afu/tree/main/tutorial
@@ -25,23 +25,23 @@
 
 [README_ofs_n6001_eval.txt]: https://github.com/OFS/ofs-n6001/releases/tag/ofs-2024.1
 
-[FIM MMIO Regions]: https://ofs.github.io/${{env.OFS_mkdocs_release_2024_2_1}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/#6-mmio-regions
+[FIM MMIO Regions]: https://ofs.github.io/ofs-2024.2-1/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/#6-mmio-regions
 
 
 [evaluation script]: https://github.com/OFS/ofs-n6001/releases/tag/ofs-2024.1
 [OFS]: https://github.com/OFS
 [OFS GitHub page]: https://ofs.github.io
 [DFL Wiki]: https://github.com/OPAE/linux-dfl/wiki
-[release notes]: ${{env.N6001_OFS_FIM_RELEASE_PAGE_URL}}
+[release notes]: https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1
 
-[Setting Up Required Environment Variables]: https://ofs.github.io/${{env.OFS_mkdocs_release_2024_2_1}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#431-setting-up-required-environment-variables
+[Setting Up Required Environment Variables]: https://ofs.github.io/ofs-2024.2-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#431-setting-up-required-environment-variables
 
-[4.0 OPAE Software Development Kit]: https://ofs.github.io/${{env.OFS_mkdocs_release_2024_2_1}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
+[4.0 OPAE Software Development Kit]: https://ofs.github.io/ofs-2024.2-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
 
 [Signal Tap Logic Analyzer: Introduction & Getting Started]: https://docs.altera.com/r/docs/683819/26.1/quartus-prime-pro-edition-user-guide/signal-tap-logic-analyzer-introduction
 [Quartus Pro Prime Download]: https://www.altera.com/downloads
 
-[Altera PCIe Subsystem IP User Guide for Agilex® OFS]:  https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_qs_pcie_ss.pdf
+[Altera PCIe Subsystem IP User Guide for Agilex® OFS]:  https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_qs_pcie_ss.pdf
 
 [Altera Memory Subsystem IP User Guide for Agilex® OFS]: https://docs.altera.com/r/docs/789389/23.4-1.0.1/intel-agilextm-7-f-series-and-i-series-fpga-memory-subsystem-ip-user-guide/download-document
 

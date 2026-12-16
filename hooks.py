@@ -1168,6 +1168,33 @@ def on_files(files, config):
     return Files(kept)
 
 
+def _switch_off_revision_dates(config):
+    """Flow A shows no "last updated" / "created" dates under a page.
+
+    An author's mkdocs.yml may list `git-revision-date-localized` (the image has it
+    installed); Material then prints two dates under every page. They are the dates of
+    the checkout's git history, not of the document, so the preview does not show them.
+    The plugin tests its own `enabled` option before it touches a page, so turning it off
+    here, after its own on_config and before the first page, leaves the page without the
+    `git_*_date_localized` fields Material draws the dates from, and spares the build one
+    `git log` per page. Only this build changes: the author's mkdocs.yml is not edited.
+    """
+    try:
+        plugins = config['plugins']
+        names = [n for n in plugins if 'git-revision-date' in str(n)]
+    except (KeyError, TypeError):
+        return
+    off = 0
+    for name in names:
+        try:
+            plugins[name].config['enabled'] = False
+            off += 1
+        except (AttributeError, KeyError, TypeError):
+            continue
+    if off:
+        print("✓ Last-updated and created dates are switched off in the preview")
+
+
 def on_config(config):
     """Report a broken in-page link as a WARNING, not as INFO.
 
@@ -1191,6 +1218,7 @@ def on_config(config):
     level is above DEBUG), so a verbose build reports none of this. The app
     does not pass -v.
     """
+    _switch_off_revision_dates(config)
     try:
         links = config['validation']['links']
         current = links['anchors']

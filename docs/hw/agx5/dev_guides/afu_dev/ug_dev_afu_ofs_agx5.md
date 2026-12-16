@@ -1,15 +1,15 @@
-# AFU Developer Guide: OFS for ${{env.AGX5_MODULAR_DESIGN}} 
+# AFU Developer Guide: OFS for Agilex® 5 PCIe Attach 
 
-Last updated: **December 11, 2026** 
+Last updated: **December 16, 2026** 
 
 ## **1. Introduction**
 
 
-This document is a design guide for the creation of an Accelerator Functional Unit (AFU) using Open FPGA Stack (OFS) for ${{env.AGX5_MODULAR_DESIGN}}. The AFU concept consists of separating out the FPGA design development process into two parts, the construction of the foundational FPGA Interface Manager (FIM), and the development of the Acceleration Function Unit (AFU), as shown in the diagram below.
+This document is a design guide for the creation of an Accelerator Functional Unit (AFU) using Open FPGA Stack (OFS) for Agilex® 5 PCIe Attach. The AFU concept consists of separating out the FPGA design development process into two parts, the construction of the foundational FPGA Interface Manager (FIM), and the development of the Acceleration Function Unit (AFU), as shown in the diagram below.
 
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/FIM_top_intro.png)
+![](images/FIM_top_intro.png)
 
-This diagram shows the separation of FPGA board interface development from the internal FPGA workload creation.  This separation starts with the FPGA Interface Manager (FIM) which consists of the external interfaces and board management functions.  The FIM is the base system layer and is typically provided by board vendors. The FIM interface is specific to a particular physical platform.  The AFU makes use of the external interfaces with user defined logic to perform a specific application.  By separating out the lengthy and complicated process of developing and integrating external interfaces for an FPGA into a board allows the AFU developer to focus on the needs of their workload.  OFS for ${{env.AGX5_MODULAR_DEVICE}}s PCIe Attach provides the following tools for rapid AFU development:
+This diagram shows the separation of FPGA board interface development from the internal FPGA workload creation.  This separation starts with the FPGA Interface Manager (FIM) which consists of the external interfaces and board management functions.  The FIM is the base system layer and is typically provided by board vendors. The FIM interface is specific to a particular physical platform.  The AFU makes use of the external interfaces with user defined logic to perform a specific application.  By separating out the lengthy and complicated process of developing and integrating external interfaces for an FPGA into a board allows the AFU developer to focus on the needs of their workload.  OFS for Agilex® 5 FPGAs PCIe Attach provides the following tools for rapid AFU development:
 
 - Scripts for both compilation and simulation setup
 - Optional Platform Interface Manager (PIM) which is a set of SystemVerilog shims and scripts for flexible FIM to AFU interfacing
@@ -25,10 +25,10 @@ Please notice in the above block diagram that the AFU region consists of static 
 This document is organized as follows:
 
 - Description of design flow
-- Interfaces and functionality provided in the ${{env.AGX5_MODULAR_DEVICE}}s PCIe Attach FIM
+- Interfaces and functionality provided in the Agilex® 5 FPGAs PCIe Attach FIM
 - Setup of the AFU Development environment
 - Synthesize the AFU example
-- Testing the AFU example on the ${{env.AGX5_MODULAR}}
+- Testing the AFU example on the Agilex® 5 FPGA E-Series 065B Modular Development Kit
 - Hardware/Software co-simulation using ASE
 - Debugging an AFU with Remote Signal Tap
 
@@ -37,12 +37,12 @@ This guide provides theory followed by tutorial steps to solidify your AFU devel
 
 > **_NOTE:_**  
 >
->**This guide uses the ${{env.AGX5_MODULAR}} as the platform for all tutorial steps. Additionally, this guide and the tutorial steps can be used with other platforms.**
+>**This guide uses the Agilex® 5 FPGA E-Series 065B Modular Development Kit as the platform for all tutorial steps. Additionally, this guide and the tutorial steps can be used with other platforms.**
 >
->**Some of the document links in this guide are specific to the ${{env.AGX5_MODULAR}}.   If using a different platform, please use the associated documentation for your platform as there could be differences in building the FIM and downloading FIM images.**  
+>**Some of the document links in this guide are specific to the Agilex® 5 FPGA E-Series 065B Modular Development Kit.   If using a different platform, please use the associated documentation for your platform as there could be differences in building the FIM and downloading FIM images.**  
 >
 
-If you have worked with previous Altera® Programmable Acceleration products, you will find out that OFS for ${{env.AGX5_MODULAR_DESIGN}} is similar. However, there are differences and you are advised to carefully read and follow the tutorial steps to fully understand the design tools and flow.
+If you have worked with previous Altera® Programmable Acceleration products, you will find out that OFS for Agilex® 5 PCIe Attach is similar. However, there are differences and you are advised to carefully read and follow the tutorial steps to fully understand the design tools and flow.
 
 
 ### **1.2. Prerequisite**
@@ -63,14 +63,14 @@ You are strongly encouraged to review the Shell Developer Guide for the associat
 
 
 The AFU development flow is shown below:
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/AFU_Dev_Flow.png)
+![](images/AFU_Dev_Flow.png)
 
 #### **1.3.1. Understanding Platform Capabilities**
 
 
 The block diagram of the Agilex® 5 Modular DK is shown below:
 
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/Agx5ModDK.png)
+![](images/Agx5ModDK.png)
 
 The Agilex® 5 Modular DK FIM provided with this release provides the following features:
 
@@ -96,20 +96,20 @@ The Agilex® 5 Modular DK FIM provided with this release provides the following 
 
 The OFS high level data flow is shown below:
 
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/OFS_DataFlow.png)
+![](images/OFS_DataFlow.png)
 
 #### **1.3.3. Considerations for PIM Usage**
 
 
 When creating an AFU, a designer needs to decide what type of interfaces the platform (FIM) should provide to the AFU.  The FIM can provide the native interfaces (i.e. PCIe TLP commands) or standard memory mapped interfaces (i.e. AXI-MM or AVMM) by using the PIM.  The PIM is an abstraction layer consisting of a collection of SystemVerilog interfaces and shims to enable partial AFU portability across hardware despite variations in hardware topology and native interfaces. The PIM adds a level of logic between the AFU and the FIM converting the native interfaces from the FIM to match the interfaces provided by the AFU.
 
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/pim_based_afu.png)
+![](images/pim_based_afu.png)
 
 The following resources are available to assist in creating an AFU:
 
 [PIM Core Concepts](https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_core_concepts.md) provides details on using the PIM and its capabilities. 
 
-[PIM Based AFU Developer Guide](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/) provides details on interfacing your AFU to the FIM using the PIM. 
+[PIM Based AFU Developer Guide](https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/) provides details on interfacing your AFU to the FIM using the PIM. 
 
 [Multi-PCIe Link AFUs](https://github.com/OFS/examples-afu/tree/main/tutorial/afu_types/04_multi_link) provides details on encapsulation of multiple FPGA device connections as a single OPAE handle. 
 
@@ -132,11 +132,11 @@ These examples can be run with the current OFS FIM package.  There are three [AF
     * Host memory, providing a DMA interface.
     * MMIO, providing a CSR interface.  
   * [Local Memory](https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_local_mem.md)
-* Host software example interfacing to the CSR interface and host memory interface, using the [OPAE C API](https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/prog_guide/readme/#opae-c-api-programming-guide).
+* Host software example interfacing to the CSR interface and host memory interface, using the [OPAE C API](https://ofs.github.io/ofs-2026.1-1/sw/fpga_api/prog_guide/readme/#opae-c-api-programming-guide).
 * Accelerator Description File .json file
 * Source file list
 
-#### **1.3.4. AFU Interfaces Included with ${{env.AGX5_MODULAR_DESIGN}}**
+#### **1.3.4. AFU Interfaces Included with Agilex® 5 PCIe Attach**
 
 
 The figure below shows the interfaces available to the AFU in this architecture. It also shows the design hierarchy with module names from the fim (top.sv) to the PR region AFU (afu_main.sv).
@@ -146,7 +146,7 @@ As shown in the figure below, here are the interfaces connected to the AFU (high
 1. AXI Streaming (AXI-S) interface to the Host via PCIe Gen4 x4
 2. AXI Memory Mapped Channels to the DDR4 EMIF interface
 
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/Agx5MD_AFU_IF.png)
+![](images/Agx5MD_AFU_IF.png)
 
 ## **2. Set Up AFU Development Environment**
 
@@ -159,15 +159,15 @@ This section covers the setup of the AFU development environment.
 
 A typical development and hardware test environment consists of a development server or workstation with FPGA development tools installed and a separate server with the target OFS compatible FPGA PCIe card installed.  The typical usage and flow of data between these two servers is shown below:
 
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/AFU_Dev_Deploy.png)
+![](images/AFU_Dev_Deploy.png)
 
 Note: both development and hardware testing can be performed on the same server if desired.
 
-This guide uses ${{env.AGX5_MODULAR}} as the target OFS compatible FPGA PCIe card for demonstration steps.  The ${{env.AGX5_MODULAR}} must be fully installed following the [Agilex® 5 Modular Development Kit Installation Guide](../../../common/board_installation/agx5_devkit_installation/agx5_devkit_install.md). If using a different OFS FPGA PCIe card, contact your supplier for instructions on how to install and operate user developed AFUs.
+This guide uses Agilex® 5 FPGA E-Series 065B Modular Development Kit as the target OFS compatible FPGA PCIe card for demonstration steps.  The Agilex® 5 FPGA E-Series 065B Modular Development Kit must be fully installed following the [Agilex® 5 Modular Development Kit Installation Guide](../../../common/board_installation/agx5_devkit_installation/agx5_devkit_install.md). If using a different OFS FPGA PCIe card, contact your supplier for instructions on how to install and operate user developed AFUs.
 
 The following is a summary of the steps to set up for AFU development:
 
-1. Install ${{env.AGX5_MOD_DK_QUARTUS_PRO_VER_L}} for Linux with Agilex® device support and required Quartus patches.
+1. Install Quartus Prime Pro Version 26.1 for Linux with Agilex® device support and required Quartus patches.
 2. Make sure support tools are installed and meet version requirements.
 3. Install OPAE SDK.
 4. Download the Basic Building Blocks repository.
@@ -191,20 +191,20 @@ The OFS provided Quartus build scripts require the following tools. Verify these
 
 | Item              |  Version            |
 | ----              |  ----               |
-| Python            | ${{env.AGX5_MOD_DK_PYTHON_VER}}        |
-| GCC               | ${{env.AGX5_MOD_DK_GCC_VER}}         |
-| cmake             | ${{env.AGX5_MOD_DK_CMAKE_VER}}      |
-| git               | ${{env.AGX5_MOD_DK_GIT_VER}}     |
-| perl              | ${{env.AGX5_MOD_DK_PERL_VER}}                |
+| Python            | 3.8.10        |
+| GCC               | 11.5.0         |
+| cmake             | 3.26.5      |
+| git               | 2.43.0     |
+| perl              | 5.32.1                |
 
 
 ### **2.4. Installation of OPAE SDK**
 
 
-Working with the ${{env.AGX5_MOD_DK_MODEL_L}} requires **opae-${{env.AGX5_MOD_DK_OPAE_TAG}}**. Follow the instructions in the [Software Installation Guide: OFS on Red Hat Enterprise Linux](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach) to build and install the required OPAE SDK for the ${{env.AGX5_MOD_DK_MODEL_L}}. Make sure to check out the cloned repository to tag **${{env.AGX5_MOD_DK_OPAE_TAG}}** and branch **${{env.AGX5_MOD_DK_OPAE_BRANCH}}**.
+Working with the Agilex® 5 Modular Development Kit requires **opae-2.14.0-3**. Follow the instructions in the [Software Installation Guide: OFS on Red Hat Enterprise Linux](https://ofs.github.io/ofs-2026.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach) to build and install the required OPAE SDK for the Agilex® 5 Modular Development Kit. Make sure to check out the cloned repository to tag **2.14.0-3** and branch **release/2.14.0**.
 
 ```sh
-$ git checkout tags/${{env.AGX5_MOD_DK_OPAE_TAG}} -b ${{env.AGX5_MOD_DK_OPAE_BRANCH}}
+$ git checkout tags/2.14.0-3 -b release/2.14.0
 ```
 
 > Note: The tutorial steps provided in the next sections assume the OPAE SDK is installed in default system locations, under the directory, ```/usr```. In most system configurations, this will allow the OS and tools to automatically locate the OPAE binaries, scripts, libraries and include files required for the compilation and simulation of the FIM and AFUs.
@@ -213,7 +213,7 @@ $ git checkout tags/${{env.AGX5_MOD_DK_OPAE_TAG}} -b ${{env.AGX5_MOD_DK_OPAE_BRA
 ### **2.5. Download the Basic Building Blocks repositories**
 
 
-The ```ofs-platform-afu-bbb``` repository contains the PIM files as well as example PIM-based AFUs that can be used for testing and demonstration purposes. This guide will use the ```host_chan_mmio``` AFU example in the [ofs-platform-afu-bbb](https://github.com/OFS/ofs-platform-afu-bbb) repository and the ```hello_world``` sample accompanying the [examples-afu](https://github.com/OFS/examples-afu.git) repository to demonstrate how to synthesize, load, simulate, and test a PIM-based AFU using the ${{env.AGX5_MOD_DK_MODEL_L}} with the PCIe Attach FIM.
+The ```ofs-platform-afu-bbb``` repository contains the PIM files as well as example PIM-based AFUs that can be used for testing and demonstration purposes. This guide will use the ```host_chan_mmio``` AFU example in the [ofs-platform-afu-bbb](https://github.com/OFS/ofs-platform-afu-bbb) repository and the ```hello_world``` sample accompanying the [examples-afu](https://github.com/OFS/examples-afu.git) repository to demonstrate how to synthesize, load, simulate, and test a PIM-based AFU using the Agilex® 5 Modular Development Kit with the PCIe Attach FIM.
 
 Execute the next commands to clone the BBB repository.
 
@@ -225,9 +225,9 @@ $ export OFS_BUILD_ROOT=$PWD
   
   # Clone the ofs-platform-afu-bbb repository.
 $ cd $OFS_BUILD_ROOT
-$ git clone ${{env.COMMON_OFS_PLATFORM_AFU_BBB_REPO_URL}}
+$ git clone https://github.com/OFS/ofs-platform-afu-bbb.git
 $ cd ofs-platform-afu-bbb
-$ git checkout tags/${{env.AGX5_MOD_DK_OFS_FIM_TAG}}
+$ git checkout tags/ofs-2026.1-1
 $ export OFS_PLATFORM_AFU_BBB=$PWD
   
   # Verify retrieval
@@ -248,7 +248,7 @@ The documentation in the [ofs-platform-afu-bbb](https://github.com/OFS/ofs-platf
 
 A relocatable PR build tree is needed to build the AFU partial reconfiguration area for the intended FIM. The tree is relocatable and may be copied to a new location. It does not depend on files in the original FIM build.
 
-You can use the ${{env.AGX5_MOD_DK_MODEL_L}} release package and download the PR build tree and FIM images, to develop your AFU.  These are located at ${{env.AGX5_MOD_DK_OFS_FIM_RELEASE_PAGE_URL}}  
+You can use the Agilex® 5 Modular Development Kit release package and download the PR build tree and FIM images, to develop your AFU.  These are located at https://github.com/OFS/ofs-agx5-pcie-attach/releases/tag/ofs-2026.1-1  
 
 Or you can build your own FIM and generate the PR build tree during the process.
 
@@ -256,30 +256,30 @@ To download and untar the pr_build_template:
 
 ```sh
 $ cd $OFS_BUILD_ROOT
-$ wget https://github.com/OFS/${{env.AGX5_MOD_DK_OFS_FIM_REPO}}/releases/download/${{env.AGX5_MOD_DK_OFS_FIM_TAG}}/${{env.AGX5_MOD_DK_MODEL}}-images_ofs-${{env.AGX5_MOD_DK_OFS_RELEASE_TAR}}.tar.gz
-$ tar -zxvf ${{env.AGX5_MOD_DK_MODEL}}-images_ofs-${{env.AGX5_MOD_DK_OFS_RELEASE_TAR}}.tar.gz
-$ cd ${{env.AGX5_MOD_DK_MODEL}}-images_ofs-${{env.AGX5_MOD_DK_OFS_RELEASE_TAR}}/
+$ wget https://github.com/OFS/ofs-agx5-pcie-attach/releases/download/ofs-2026.1-1/eseries-mdk-images_ofs-2026-1-1.tar.gz
+$ tar -zxvf eseries-mdk-images_ofs-2026-1-1.tar.gz
+$ cd eseries-mdk-images_ofs-2026-1-1/
 $ cd pr_build_template
 $ export OPAE_PLATFORM_ROOT=$PWD
 
 ```
 
-To build your own FIM and generate the PR build tree for the ${{env.AGX5_MOD_DK_MODEL_L}}, follow the build instructions in the [OFS Agilex® 5 PCIe Attach FIM repository](${{env.AGX5_MOD_DK_OFS_FIM_REPO_URL}}/tree/${{env.AGX5_MOD_DK_OFS_FIM_TAG}}). If you are using a different platform, refer to the Shell Developer Guide for your platform and follow the Out-of-Tree PR FIM build flow.
+To build your own FIM and generate the PR build tree for the Agilex® 5 Modular Development Kit, follow the build instructions in the [OFS Agilex® 5 PCIe Attach FIM repository](https://github.com/OFS/ofs-agx5-pcie-attach/tree/ofs-2026.1-1). If you are using a different platform, refer to the Shell Developer Guide for your platform and follow the Out-of-Tree PR FIM build flow.
 
 ### **2.7. Download FIM to FPGA**
 
 
 The AFU requires that the FIM, ofs_top.sof, from which the AFU is derived be loaded onto the FPGA.   
 
-If you are using the ${{env.AGX5_MOD_DK_MODEL_L}} release package downloaded in the previous section:
+If you are using the Agilex® 5 Modular Development Kit release package downloaded in the previous section:
 ```sh
-$ cd $OFS_BUILD_ROOT/${{env.AGX5_MOD_DK_MODEL}}-images_ofs-${{env.AGX5_MOD_DK_OFS_RELEASE_TAR}}/
+$ cd $OFS_BUILD_ROOT/eseries-mdk-images_ofs-2026-1-1/
 
 ```
 
 If you are generating your own FIM, use the programming file from your FIM build.
 
-Download the FIM to the ${{env.AGX5_MOD_DK_MODEL_L}} by following [section 1.7 of the Agilex® 5 Getting Started Guide](../../user_guides/ug_qs_ofs_agx5/ug_qs_ofs_agx5.md). The procedure identifies the USB-Blaster and FPGA in the JTAG chain and programs `ofs_top.sof` with Quartus Programmer.
+Download the FIM to the Agilex® 5 Modular Development Kit by following [section 1.7 of the Agilex® 5 Getting Started Guide](../../user_guides/ug_qs_ofs_agx5/ug_qs_ofs_agx5.md). The procedure identifies the USB-Blaster and FPGA in the JTAG chain and programs `ofs_top.sof` with Quartus Programmer.
 
 If you are using a different platform, refer to the documentation for your platform to download the FIM images onto your Agilex® 5 PCIe Attach Platform.
 
@@ -307,7 +307,7 @@ $ export OFS_PLATFORM_AFU_BBB=<path to ofs-platform-afu-bbb>
  
 # Quartus Tools
 # Note, QUARTUS_HOME is your Quartus installation directory, e.g. $QUARTUS_HOME/bin contains Quartus executable.
-$ export QUARTUS_HOME=<user_path>/altera_pro/${{env.AGX5_MOD_DK_QUARTUS_PRO_VER_S}}/quartus
+$ export QUARTUS_HOME=<user_path>/altera_pro/26.1/quartus
 $ export QUARTUS_ROOTDIR=$QUARTUS_HOME
 $ export QUARTUS_INSTALL_DIR=$QUARTUS_ROOTDIR
 $ export QUARTUS_ROOTDIR_OVERRIDE=$QUARTUS_ROOTDIR
@@ -317,7 +317,7 @@ $ export QSYS_ROOTDIR=$QUARTUS_ROOTDIR/../qsys
 $ export PATH=$QUARTUS_HOME/bin:$QSYS_ROOTDIR/bin:$QUARTUS_HOME/../sopc_builder/bin/:$PATH
 
 # OPAE SDK release
-$ export OPAE_SDK_REPO_BRANCH=${{env.AGX5_MOD_DK_OPAE_BRANCH}}
+$ export OPAE_SDK_REPO_BRANCH=release/2.14.0
 
 # OPAE and MPF libraries must either be on the default linker search paths or on both LIBRARY_PATH and LD_LIBRARY_PATH.  
 $ export OPAE_LOC=/usr
@@ -427,12 +427,12 @@ Generating host_chan_mmio.gbs
 
 The previous output indicates the successful compilation of the AFU and the compliance with the timing requirements. Analyze the reports generated in case the design does not meet timing. The timing reports are stored in the directory, ```$OFS_PLATFORM_AFU_BBB/plat_if_tests/host_chan_mmio/afu_dev/build/syn/board/eseries-mdk/syn_top/output_files/timing_report```.
 
-Once the compilation finishes successfully, load the new ```host_chan_mmio.gbs``` bitstream file into the partial reconfiguration region of the target ${{env.AGX5_MOD_DK_MODEL_L}} board. The AFU image is volatile and is not stored in flash. A warm reboot preserves the programmed FPGA. A server power cycle erases the entire FIM, which must then be programmed again before loading an AFU.
+Once the compilation finishes successfully, load the new ```host_chan_mmio.gbs``` bitstream file into the partial reconfiguration region of the target Agilex® 5 Modular Development Kit board. The AFU image is volatile and is not stored in flash. A warm reboot preserves the programmed FPGA. A server power cycle erases the entire FIM, which must then be programmed again before loading an AFU.
 
 #### **3.2.2. Download the host_chan_mmio example AFU**
 
-To test the AFU in actual hardware, load the ```host_chan_mmio.gbs``` to the ${{env.AGX5_MOD_DK_MODEL_L}} card. For this step to be successful, the PCIe Attach FIM must have already been loaded to the ${{env.AGX5_MOD_DK_MODEL_L}} card following the steps described in Section 2 of this document.
-If you are running on a Virtual Machine, refer to the [KVM User Guide: Open FPGA Stack](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_kvm/ug_kvm/) for passing the devices to the VM.
+To test the AFU in actual hardware, load the ```host_chan_mmio.gbs``` to the Agilex® 5 Modular Development Kit card. For this step to be successful, the PCIe Attach FIM must have already been loaded to the Agilex® 5 Modular Development Kit card following the steps described in Section 2 of this document.
+If you are running on a Virtual Machine, refer to the [KVM User Guide: Open FPGA Stack](https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_kvm/ug_kvm/) for passing the devices to the VM.
 
 Verify Board and PCIe b.d.f. For the following example, the Agilex® 5 Modular Dev Kit PCIe b:d.f is CA:00.0, however this may be different in your system.
 
@@ -628,9 +628,9 @@ The following instructions can be used to compile other AFU samples accompanying
 If not done already, download and clone the [examples-afu](https://github.com/OFS/examples-afu.git) repository.
 ```sh
 $ cd $OFS_BUILD_ROOT 
-$ git clone ${{env.COMMON_EXAMPLES_AFU_REPO_URL}}
+$ git clone https://github.com/OFS/examples-afu.git
 $ cd examples-afu
-$ git checkout tags/${{env.AGX5_MOD_DK_OFS_FIM_TAG}}
+$ git checkout tags/ofs-2026.1-1
 ```
 
 #### **3.3.1. Build the hello_world example AFU**
@@ -657,8 +657,8 @@ Generating hello_world.gbs
 
 #### **3.3.2. Download the hello_world example AFU**
 
-To test the AFU in actual hardware, load the ```hello_world.gbs``` to the ${{env.AGX5_MOD_DK_MODEL_L}}. For this step to be successful, the PCIe Attach FIM must have already been loaded to the ${{env.AGX5_MOD_DK_MODEL_L}} following the steps described in Section 2 of this document.
-If you are running on a Virtual Machine, refer to the [KVM User Guide: Open FPGA Stack](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_kvm/ug_kvm/) for passing the devices to the VM.
+To test the AFU in actual hardware, load the ```hello_world.gbs``` to the Agilex® 5 Modular Development Kit. For this step to be successful, the PCIe Attach FIM must have already been loaded to the Agilex® 5 Modular Development Kit following the steps described in Section 2 of this document.
+If you are running on a Virtual Machine, refer to the [KVM User Guide: Open FPGA Stack](https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_kvm/ug_kvm/) for passing the devices to the VM.
 
 Verify Board and PCIe b.d.f. For the following example, the Agilex® 5 Modular Dev Kit PCIe b:d.f is CA:00.0, however this may be different in your system.
 ```sh
@@ -688,7 +688,7 @@ Partial Reconfiguration OK
 
 #### **3.3.3. Set up host to interface with example AFU**
 
-Set up your ${{env.AGX5_MOD_DK_MODEL_L}} to work with the newly loaded ```hello_world.gbs``` file. 
+Set up your Agilex® 5 Modular Development Kit to work with the newly loaded ```hello_world.gbs``` file. 
 ```sh
 # List the PF's available, the default Agilex® 5 FIM has 1 PF
 $ lspci -s CA:00
@@ -836,9 +836,9 @@ Save the changes to ```host_chan_mmio.json``` file, then execute the ```afu_synt
 $ cd $OFS_PLATFORM_AFU_BBB/plat_if_tests/host_chan_mmio
 $ afu_synth_setup -s ./hw/rtl/test_mmio_axi1.txt afu_clks
 
-Copying build from /home/<user_area>/${{env.AGX5_MOD_DK_OFS_FIM_REPO}}/work_pr/pr_build_template/hw/lib/build...
+Copying build from /home/<user_area>/ofs-agx5-pcie-attach/work_pr/pr_build_template/hw/lib/build...
 Configuring Quartus build directory: afu_clks/build
-Loading platform database: /home/<user_area>/${{env.AGX5_MOD_DK_OFS_FIM_REPO}}/work_pr/pr_build_template/hw/lib/platform/platform_db/ofs_agilex.json
+Loading platform database: /home/<user_area>/ofs-agx5-pcie-attach/work_pr/pr_build_template/hw/lib/platform/platform_db/ofs_agilex.json
 Loading platform-params database: /usr/lib/python3.9/site-packages/platmgr/db/platform_db/platform_defaults.json
 Loading AFU database: /usr/lib/python3.9/site-packages/platmgr/db/afu_top_ifc_db/ofs_plat_afu.json
 Writing platform/platform_afu_top_config.vh
@@ -903,7 +903,7 @@ clocks.rpt  clocks.sta.fail.summary  clocks.sta.pass.summary
 
 The Application Simulation Environment (ASE) is a hardware/software co-simulation environment for your AFU. See diagram below illustrating ASE operation:
 
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/ASE_HighLevel.png)
+![](images/ASE_HighLevel.png)
 
 ASE uses the simulator Direct Programming Interface (DPI) to provide HW/SW connectivity.  The PCIe connection to the AFU under testing is emulated with a transactional model.
 
@@ -933,10 +933,10 @@ In this section you will set up your server to support ASE by independently down
 
 #### **4.1.1. Install OPAE SDK**
 
-The Agilex® 5 Modular Dev Kit card requires **${{env.AGX5_MOD_DK_OPAE_TAG}}**. Follow the instructions in the [Software Installation Guide: OFS on Red Hat Enterprise Linux](https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach) to build and install the required OPAE SDK for the ${{env.AGX5_MOD_DK_MODEL_L}}. Make sure to check out the cloned repository to tag **${{env.AGX5_MOD_DK_OPAE_TAG}}** and branch **${{env.AGX5_MOD_DK_OPAE_BRANCH}}**.
+The Agilex® 5 Modular Dev Kit card requires **2.14.0-3**. Follow the instructions in the [Software Installation Guide: OFS on Red Hat Enterprise Linux](https://ofs.github.io/ofs-2026.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach) to build and install the required OPAE SDK for the Agilex® 5 Modular Development Kit. Make sure to check out the cloned repository to tag **2.14.0-3** and branch **release/2.14.0**.
 
 ```sh
-$ git checkout tags/${{env.AGX5_MOD_DK_OPAE_TAG}} -b ${{env.AGX5_MOD_DK_OPAE_BRANCH}}
+$ git checkout tags/2.14.0-3 -b release/2.14.0
 ```
 
 #### **4.1.2 Install ASE Tools**
@@ -952,9 +952,9 @@ ASE must be installed separately from the OPAE SDK. However, the recommendation 
 ```sh
 
 $ cd $OFS_BUILD_ROOT
-$ git clone ${{env.COMMON_OPAE_SIM_REPO_URL}}
+$ git clone https://github.com/OFS/opae-sim.git
 $ cd opae-sim  
-$ git checkout tags/${{env.AGX5_MOD_DK_OPAE_SIM_TAG}} -b ${{env.AGX5_MOD_DK_OPAE_SIM_BRANCH}}
+$ git checkout tags/2.14.0-1 -b release/2.14.0
 ```
 
 3. Create a build directory and build ASE to be installed under the default system directories along with OPAE SDK.
@@ -1112,7 +1112,7 @@ Copying ASE from /opae-sdk/install-opae-sdk/share/opae/ase...
 #################################################################
 
 Tool Brand: VCS
-Loading platform database: /${{env.AGX5_MOD_DK_OFS_FIM_REPO}}/work_pr/pr_build_template/hw/lib/platform/platform_db/ofs_agilex.json
+Loading platform database: /ofs-agx5-pcie-attach/work_pr/pr_build_template/hw/lib/platform/platform_db/ofs_agilex.json
 Loading platform-params database: /usr/lib/python3.9/site-packages/platmgr/db/platform_db/platform_defaults.json
 Loading AFU database: /usr/lib/python3.9/site-packages/platmgr/db/afu_top_ifc_db/ofs_plat_afu.json
 Writing rtl/platform_afu_top_config.vh
@@ -1133,7 +1133,7 @@ $ make sim
 
 This process launches the AFU hardware simulator. Before moving to the next section, pay attention to the simulator output highlighted in the image below.
 
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/ASE_HW.png)
+![](images/ASE_HW.png)
 
 The simulation artifacts are stored in `afu_sim/work` and consist of:
 
@@ -1213,11 +1213,11 @@ $ make wave
 
 This brings up the VCS® simulator GUI and loads the simulation waveform files. Use the Hierarchy window to navigate to the **afu** instance located under, ```ase_top | ase_top_plat | ase_afu_main_pcie_ss | ase_afu_main_emul | afu_main | port_afu_instances | ofs_plat_afu | afu``` , as shown below.
 
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/ASE_VCS_hier.png)
+![](images/ASE_VCS_hier.png)
 
 Right click on the ```afu (afu)``` entry to display the drop-down menu. Then, click on ```Add to Waves | New Wave View``` to display the following waveforms window.
 
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/ASE_VCS_AFU_Waveforms.png)
+![](images/ASE_VCS_AFU_Waveforms.png)
 
 </br></br>
 
@@ -1247,7 +1247,7 @@ Copying ASE from /usr/local/share/opae/ase...
 #################################################################
 
 Tool Brand: VCS
-Loading platform database: /home/<user_area>/${{env.AGX5_MOD_DK_OFS_FIM_REPO}}/work_pr/pr_build_template/hw/lib/platform/platform_db/ofs_agilex.json
+Loading platform database: /home/<user_area>/ofs-agx5-pcie-attach/work_pr/pr_build_template/hw/lib/platform/platform_db/ofs_agilex.json
 Loading platform-params database: /usr/lib/python3.9/site-packages/platmgr/db/platform_db/platform_defaults.json
 Loading AFU database: /usr/lib/python3.9/site-packages/platmgr/db/afu_top_ifc_db/ofs_plat_afu.json
 Writing rtl/platform_afu_top_config.vh
@@ -1258,7 +1258,7 @@ Writing rtl/ase_platform_config.mk and rtl/ase_platform_config.cmake
 ASE Platform: discrete (FPGA_PLATFORM_DISCRETE)
 ```
 
-The ```afu_sim_setup``` script constructs an ASE environment in the ```afu_sim``` subdirectory. If the command fails, confirm that the path to `afu_sim_setup` is on your `PATH` environment variable (in the OPAE SDK bin directory) and that Python ${{env.AGX5_MOD_DK_PYTHON_VER}} is available.
+The ```afu_sim_setup``` script constructs an ASE environment in the ```afu_sim``` subdirectory. If the command fails, confirm that the path to `afu_sim_setup` is on your `PATH` environment variable (in the OPAE SDK bin directory) and that Python 3.8.10 is available.
 
 3. Build and execute the AFU RTL simulator.
 
@@ -1309,11 +1309,11 @@ make wave
 
 This brings up the DVE GUI and loads the simulation waveform files. Use the Hierarchy window to navigate to the **afu** instance located under, ```ase_top | ase_top_plat | ase_afu_main_pcie_ss | ase_afu_main_emul | afu_main | port_afu_instances | ofs_plat_afu | hello_afu```, as shown below.
 
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/ASE_VCS_hier_hello_world.png)
+![](images/ASE_VCS_hier_hello_world.png)
 
 Right click on the ```hello_afu``` entry to display the drop-down menu. Then, click on ```Add to Waves | New Wave View``` to display the following waveforms window.
 
-![](/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/images/ASE_VCS_AFU_Hello_World_Waveforms.png)
+![](images/ASE_VCS_AFU_Hello_World_Waveforms.png)
 
 </br></br>
 
@@ -1384,77 +1384,77 @@ if __name__ == "__main__":
 ## **6. How to modify the PF/VF MUX configuration**
 
 
-For information on how to modify the PF/VF mapping for your own design, refer to the [OFS Agilex® 5 PCIe configuration guide](${{env.AGX5_MOD_DK_OFS_FIM_REPO_URL}}/blob/${{env.AGX5_MOD_DK_OFS_FIM_TAG}}/tools/ofss_config/pcie/README.md).
+For information on how to modify the PF/VF mapping for your own design, refer to the [OFS Agilex® 5 PCIe configuration guide](https://github.com/OFS/ofs-agx5-pcie-attach/blob/ofs-2026.1-1/tools/ofss_config/pcie/README.md).
 
 
 
-[Open FPGA Stack (OFS) Collateral Site]: https://ofs.github.io/${{env.OFS_mkdocs_release}}
-[OFS Welcome Page]: https://ofs.github.io/${{env.OFS_mkdocs_release}}
-[OFS Collateral for Agilex® 7 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_agx7_pcie_attach
-[OFS Collateral for Stratix® 10 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_s10_pcie_attach
-[OFS Collateral for Agilex® SoC Attach Reference FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/doc_modules/contents_agx7_soc_attach
+[Open FPGA Stack (OFS) Collateral Site]: https://ofs.github.io/ofs-2026.1-1
+[OFS Welcome Page]: https://ofs.github.io/ofs-2026.1-1
+[OFS Collateral for Agilex® 7 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/ofs-2026.1-1/hw/doc_modules/contents_agx7_pcie_attach
+[OFS Collateral for Stratix® 10 FPGA PCIe Attach Reference FIM]: https://ofs.github.io/ofs-2026.1-1/hw/doc_modules/contents_s10_pcie_attach
+[OFS Collateral for Agilex® SoC Attach Reference FIM]: https://ofs.github.io/ofs-2026.1-1/hw/doc_modules/contents_agx7_soc_attach
 
 
-[Automated Evaluation User Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_eval_script_ofs_agx7_pcie_attach/ug_eval_script_ofs_agx7_pcie_attach/
-[Automated Evaluation User Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_eval_ofs_d5005/ug_eval_script_ofs_d5005/
-[Automated Evaluation User Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_eval_ofs/ug_eval_script_ofs_f2000x/
+[Automated Evaluation User Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_eval_script_ofs_agx7_pcie_attach/ug_eval_script_ofs_agx7_pcie_attach/
+[Automated Evaluation User Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/user_guides/ug_eval_ofs_d5005/ug_eval_script_ofs_d5005/
+[Automated Evaluation User Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/user_guides/ug_eval_ofs/ug_eval_script_ofs_f2000x/
 
 
-[Board Installation Guide: OFS for Acceleration Development Platforms]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines
-[Board Installation Guide: OFS for Agilex® 7 PCIe Attach Development Kits]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
-[Board Installation Guide: OFS for Agilex® 5 PCIe Attach Development Kits]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
-[Board Installation Guide: OFS For Agilex® 7 SoC Attach IPU F2000X-PL]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/board_installation/f2000x_board_installation/f2000x_board_installation
+[Board Installation Guide: OFS for Acceleration Development Platforms]: https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/adp_board_installation/adp_board_installation_guidelines
+[Board Installation Guide: OFS for Agilex® 7 PCIe Attach Development Kits]: https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
+[Board Installation Guide: OFS for Agilex® 5 PCIe Attach Development Kits]: https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/devkit_board_installation/devkit_board_installation_guidelines
+[Board Installation Guide: OFS For Agilex® 7 SoC Attach IPU F2000X-PL]: https://ofs.github.io/ofs-2026.1-1/hw/common/board_installation/f2000x_board_installation/f2000x_board_installation
 
 
-[Software Installation Guide: OFS on Red Hat Enterprise Linux]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach
-[Software Installation Guide: OFS on Ubuntu]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/soc_attach/sw_install_soc_attach
-[Software Installation Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/soc_attach/sw_install_soc_attach
+[Software Installation Guide: OFS on Red Hat Enterprise Linux]: https://ofs.github.io/ofs-2026.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach
+[Software Installation Guide: OFS on Ubuntu]: https://ofs.github.io/ofs-2026.1-1/hw/common/sw_installation/soc_attach/sw_install_soc_attach
+[Software Installation Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/common/sw_installation/soc_attach/sw_install_soc_attach
 
 
-[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (I-Series Development Kit (2xR-Tile, 1xF-Tile))]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/iseries_devkit/user_guides/ug_qs_ofs_iseries/ug_qs_ofs_iseries/
-[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/ug_qs_ofs_ftile/
-[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (Silicom FPGA SmartNIC N6010/N6011)]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/
-[Getting Started Guide: OFS for Stratix 10® FPGA PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_qs_ofs_d5005/ug_qs_ofs_d5005/
-[Getting Started Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (I-Series Development Kit (2xR-Tile, 1xF-Tile))]: https://ofs.github.io/ofs-2026.1-1/hw/iseries_devkit/user_guides/ug_qs_ofs_iseries/ug_qs_ofs_iseries/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))]: https://ofs.github.io/ofs-2026.1-1/hw/ftile_devkit/user_guides/ug_qs_ofs_ftile/ug_qs_ofs_ftile/
+[Getting Started Guide: OFS for Agilex® 7 PCIe Attach FPGAs (Silicom FPGA SmartNIC N6010/N6011)]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/
+[Getting Started Guide: OFS for Stratix 10® FPGA PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/user_guides/ug_qs_ofs_d5005/ug_qs_ofs_d5005/
+[Getting Started Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/
 
 
-[Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/
-[Shell Technical Reference Manual: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/
-[Shell Technical Reference Manual: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/reference_manuals/ofs_fim/mnl_fim_ofs/
+[Shell Technical Reference Manual: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/
+[Shell Technical Reference Manual: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/reference_manuals/ofs_fim/mnl_fim_ofs_d5005/
+[Shell Technical Reference Manual: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/reference_manuals/ofs_fim/mnl_fim_ofs/
 
 
-[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xR-tile, F-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/iseries_devkit/dev_guides/fim_dev/ug_ofs_iseries_dk_fim_dev/
-[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xF-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/ftile_devkit/dev_guides/fim_dev/ug_ofs_ftile_dk_fim_dev/
-[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (P-tile, E-tile) FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
-[Shell Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
-[Shell Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/
-[Shell Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xR-tile, F-tile) FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/iseries_devkit/dev_guides/fim_dev/ug_ofs_iseries_dk_fim_dev/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (2xF-tile) FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/ftile_devkit/dev_guides/fim_dev/ug_ofs_ftile_dk_fim_dev/
+[Shell Developer Guide: OFS for Agilex® 7 PCIe Attach (P-tile, E-tile) FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
+[Shell Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/
+[Shell Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/
+[Shell Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/
 
 
-[Workload Developer Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/
-[Workload Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/agx5/dev_guides/afu_dev/ug_dev_afu_ofs_agx5/
-[Workload Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/dev_guides/afu_dev/ug_dev_afu_d5005/
-[Workload Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/dev_guides/afu_dev/ug_dev_afu_ofs_f2000x/
+[Workload Developer Guide: OFS for Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_ofs_agx7_pcie_attach/ug_dev_afu_ofs_agx7_pcie_attach/
+[Workload Developer Guide: OFS for Agilex® 5 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/agx5/dev_guides/afu_dev/ug_dev_afu_ofs_agx5/
+[Workload Developer Guide: OFS for Stratix® 10 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/dev_guides/afu_dev/ug_dev_afu_d5005/
+[Workload Developer Guide: OFS for Agilex® 7 SoC Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/dev_guides/afu_dev/ug_dev_afu_ofs_f2000x/
 
 
-[oneAPI Accelerator Support Package (ASP): Getting Started User Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/oneapi_asp/ug_oneapi_asp/
-[oneAPI Accelerator Support Package(ASP) Reference Manual: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/reference_manual/oneapi_asp/oneapi_asp_ref_mnl/
+[oneAPI Accelerator Support Package (ASP): Getting Started User Guide]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/oneapi_asp/ug_oneapi_asp/
+[oneAPI Accelerator Support Package(ASP) Reference Manual: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/reference_manual/oneapi_asp/oneapi_asp_ref_mnl/
 
 
-[UVM Simulation User Guide: OFS for Agilex® 7 PCIe Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_sim_ofs_agx7_pcie_attach/ug_sim_ofs_agx7_pcie_attach/
-[UVM Simulation User Guide: OFS for Stratix® 10 PCIe Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/user_guides/ug_sim_ofs_d5005/ug_sim_ofs_d5005/
-[UVM Simulation User Guide: OFS for Agilex® 7 SoC Attach]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_sim_ofs/ug_sim_ofs/
+[UVM Simulation User Guide: OFS for Agilex® 7 PCIe Attach]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_sim_ofs_agx7_pcie_attach/ug_sim_ofs_agx7_pcie_attach/
+[UVM Simulation User Guide: OFS for Stratix® 10 PCIe Attach]: https://ofs.github.io/ofs-2026.1-1/hw/d5005/user_guides/ug_sim_ofs_d5005/ug_sim_ofs_d5005/
+[UVM Simulation User Guide: OFS for Agilex® 7 SoC Attach]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/user_guides/ug_sim_ofs/ug_sim_ofs/
 
 
-[FPGA Developer Journey Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_fpga_developer/ug_fpga_developer/ 
-[PIM Based AFU Developer Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/
-[AFU Simulation Environment User Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/ug_dev_afu_sim_env/
-[AFU Host Software Developer Guide]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_host_software/ug_dev_afu_host_software/
-[Docker User Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_docker/ug_docker/
-[KVM User Guide: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_kvm/ug_kvm/
-[Hard Processor System Software Developer Guide: OFS for Agilex® FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/hps_dev/hps_developer_ug/
-[Software Reference Manual: Open FPGA Stack]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/reference_manual/ofs_sw/mnl_sw_ofs/
-[Troubleshooting Guide for OFS Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_troubleshoot/ug_agx7_troubleshoot/
+[FPGA Developer Journey Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_fpga_developer/ug_fpga_developer/ 
+[PIM Based AFU Developer Guide]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_pim_based_afu/ug_dev_pim_based_afu/
+[AFU Simulation Environment User Guide]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/ug_dev_afu_sim_env/
+[AFU Host Software Developer Guide]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/afu_dev/ug_dev_afu_host_software/ug_dev_afu_host_software/
+[Docker User Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_docker/ug_docker/
+[KVM User Guide: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_kvm/ug_kvm/
+[Hard Processor System Software Developer Guide: OFS for Agilex® FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/hps_dev/hps_developer_ug/
+[Software Reference Manual: Open FPGA Stack]: https://ofs.github.io/ofs-2026.1-1/hw/common/reference_manual/ofs_sw/mnl_sw_ofs/
+[Troubleshooting Guide for OFS Agilex® 7 PCIe Attach FPGAs]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_troubleshoot/ug_agx7_troubleshoot/
 
 
 [OFS repository - linux-dfl]: https://github.com/OFS/linux-dfl
@@ -1464,8 +1464,8 @@ For information on how to modify the PF/VF mapping for your own design, refer to
 [examples-afu]: https://github.com/OFS/examples-afu.git
 
 
-[OPAE SDK]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/quick_start/readme/
-[OFS DFL kernel driver]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/quick_start/readme/#build-the-opae-linux-device-drivers-from-the-source
+[OPAE SDK]: https://ofs.github.io/ofs-2026.1-1/sw/fpga_api/quick_start/readme/
+[OFS DFL kernel driver]: https://ofs.github.io/ofs-2026.1-1/sw/fpga_api/quick_start/readme/#build-the-opae-linux-device-drivers-from-the-source
 
 
 [Connecting an AFU to a Platform using PIM]: https://github.com/OPAE/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_AFU_interface.md
@@ -1487,8 +1487,8 @@ For information on how to modify the PF/VF mapping for your own design, refer to
 
 
 [Token authentication requirements for Git operations]: https://github.blog/2020-12-15-token-authentication-requirements-for-git-operations
-[4.0 OPAE Software Development Kit]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
-[6.2 Installing the OPAE SDK On the Host]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/#62-installing-the-opae-sdk-on-the-host
+[4.0 OPAE Software Development Kit]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
+[6.2 Installing the OPAE SDK On the Host]: https://ofs.github.io/ofs-2026.1-1/hw/f2000x/user_guides/ug_qs_ofs_f2000x/ug_qs_ofs_f2000x/#62-installing-the-opae-sdk-on-the-host
 
 [Pin-Out Files for Altera FPGAs]: https://www.altera.com/developers/device-resources/pinouts
 
@@ -1502,7 +1502,7 @@ For information on how to modify the PF/VF mapping for your own design, refer to
 
 [Device Feature List Feature IDs]: https://github.com/OFS/dfl-feature-id/blob/main/dfl-feature-ids.rst
 
-[OFS 2024.1 F2000X-PL Release Notes]: https://github.com/OFS/ofs-f2000x-pl/releases/tag/${{env.OFS_mkdocs_release}}
+[OFS 2024.1 F2000X-PL Release Notes]: https://github.com/OFS/ofs-f2000x-pl/releases/tag/ofs-2026.1-1
 
 [AXI Streaming IP for PCI Express User Guide]: https://docs.altera.com/r/docs/790711/26.1/axi-streaming-ip-for-pci-express-user-guide/introduction
 
@@ -1520,7 +1520,7 @@ For information on how to modify the PF/VF mapping for your own design, refer to
 [AFU types]: https://github.com/OFS/examples-afu/tree/main/tutorial/afu_types
 [Host Channel]: https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_host_channel.md
 [Local Memory]: https://github.com/OFS/ofs-platform-afu-bbb/blob/master/plat_if_develop/ofs_plat_if/docs/PIM_ifc_local_mem.md
-[OPAE C API]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/sw/fpga_api/prog_guide/readme/#opae-c-api-programming-guide
+[OPAE C API]: https://ofs.github.io/ofs-2026.1-1/sw/fpga_api/prog_guide/readme/#opae-c-api-programming-guide
 [example AFUs]: https://github.com/OFS/examples-afu.git
 [examples AFU]: https://github.com/OFS/examples-afu.git
 [PIM Tutorial]: https://github.com/OFS/examples-afu/tree/main/tutorial
@@ -1536,23 +1536,23 @@ For information on how to modify the PF/VF mapping for your own design, refer to
 
 [README_ofs_n6001_eval.txt]: https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2024.3-1
 
-[FIM MMIO Regions]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/#6-mmio-regions
+[FIM MMIO Regions]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/reference_manuals/ofs_fim/mnl_fim_ofs_n6001/#6-mmio-regions
 
 
 [evaluation script]: https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2024.3-1
 [OFS]: https://github.com/OFS
 [OFS GitHub page]: https://ofs.github.io
 [DFL Wiki]: https://github.com/OPAE/linux-dfl/wiki
-[release notes]: ${{env.N6001_OFS_FIM_RELEASE_PAGE_URL}}
+[release notes]: https://github.com/OFS/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1
 
-[Setting Up Required Environment Variables]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#431-setting-up-required-environment-variables
+[Setting Up Required Environment Variables]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#431-setting-up-required-environment-variables
 
-[4.0 OPAE Software Development Kit]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
+[4.0 OPAE Software Development Kit]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/user_guides/ug_qs_ofs_n6001/ug_qs_ofs_n6001/#40-opae-software-development-kit
 
 [Signal Tap Logic Analyzer: Introduction & Getting Started]: https://docs.altera.com/r/docs/683819/26.1/quartus-prime-pro-edition-user-guide/signal-tap-logic-analyzer-introduction
 [Quartus Pro Prime Download]: http://www.altera.com/download
 
-[PCIe Subsystem Altera IP User Guide for Agilex® OFS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/user_guides/ug_qs_pcie_ss.pdf
+[PCIe Subsystem Altera IP User Guide for Agilex® OFS]: https://ofs.github.io/ofs-2026.1-1/hw/common/user_guides/ug_qs_pcie_ss.pdf
 
 [Memory Subsystem Altera IP User Guide for Agilex® OFS]: https://docs.altera.com/r/docs/789389/24.1/agilextm-7-f-series-and-i-series-fpga-memory-subsystem-ip-user-guide/device-feature-list
 
@@ -1568,96 +1568,96 @@ For information on how to modify the PF/VF mapping for your own design, refer to
 
 [E-Tile Channel Placement Tool]: https://docs.altera.com/r/docs/683723/current/e-tile-transceiver-phy-user-guide/e-tile-channel-placement-tool
 
-[Introduction]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1-introduction
-[About This Document]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#11-about-this-document
-[Knowledge Pre-Requisites]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#111-knowledge-pre-requisites
-[FIM Development Theory]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#12-fim-development-theory
-[Default FIM Features]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#121-default-fim-features
-[Top Level]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1211-top-level
-[Interfaces]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1212-interfaces
-[Subsystems]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1213-subsystems
-[Host Exercisers]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1214-host-exercisers
-[Module Access via APF/BPF]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1215-module-access-via-apf-bpf
-[Customization Options]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#122-customization-options
-[Development Environment]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#13-development-environment
-[Development Tools]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#131-development-tools
-[Install Quartus Prime Pro Software]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1311-walkthrough-install-quartus-prime-pro-software
-[Install Git Large File Storage Extension]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1312-walkthrough-install-git-large-file-storage-extension
-[FIM Source Files]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#132-fim-source-files
-[Clone FIM Repository]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1321-walkthrough-clone-fim-repository
-[Environment Variables]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#133-environment-variables
-[Set Development Environment Variables]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1331-walkthrough-set-development-environment-variables
-[Set Up Development Environment]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#134-walkthrough-set-up-development-environment
-[FIM Compilation]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2-fim-compilation
-[Compilation Theory]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#21-compilation-theory
-[FIM Build Script]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#211-fim-build-script
-[OFSS File Usage]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#212-ofss-file-usage
-[Platform OFSS File]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2121-platform-ofss-file
-[OFS IP OFSS File]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2122-ofs-ip-ofss-file
-[PCIe IP OFSS File]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2123-pcie-ip-ofss-file
-[IP OPLL IOFSS File]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2124-ip-opll-iofss-file
-[Memory IP OFSS File]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2125-memory-ip-ofss-file
-[HSSI IP OFSS File]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2126-hssi-ip-ofss-file
-[OFS Build Script Outputs]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#213-ofs-build-script-outputs
-[Compilation Flows]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#22-compilation-flows
-[Flat FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#221-flat-fim
-[In-Tree PR FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#222-in-tree-pr-fim
-[Out-of-Tree PR FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#223-out-of-tree-pr-fim
-[HE_NULL FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#223-he_null-fim
-[Compile OFS FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#225-walkthrough-compile-ofs-fim
-[Manually Generate OFS Out-Of-Tree PR FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#226-walkthrough-manually-generate-ofs-out-of-tree-pr-fim
-[Compilation Seed]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#227-compilation-seed
-[Change the Compilation Seed]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2271-walkthrough-change-the-compilation-seed
-[FIM Simulation]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#3-fim-simulation
-[Simulation File Generation]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#31-simulation-file-generation
-[Individual Unit Tests]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#32-individual-unit-tests
-[Run Individual Unit Level Simulation]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#321-walkthrough-run-individual-unit-level-simulation
-[Regression Unit Tests]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#33-regression-unit-tests
-[Run Regression Unit Level Simulation]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#331-walkthrough-run-regression-unit-level-simulation
-[FIM Customization]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4-fim-customization
-[Adding a new module to the FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#41-adding-a-new-module-to-the-fim
-[Hello FIM Theory of Operation]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#411-hello-fim-theory-of-operation
-[Hello FIM Board Peripheral Fabric (BPF)]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4111-hello-fim-board-peripheral-fabric-bpf
-[Hello FIM CSR]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4112-hello-fim-csr
-[Add a new module to the OFS FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#412-walkthrough-add-a-new-module-to-the-ofs-fim
-[Modify and run unit tests for a FIM that has a new module]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#413-walkthrough-modify-and-run-unit-tests-for-a-fim-that-has-a-new-module
-[Modify and run UVM tests for a FIM that has a new module]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#414-walkthrough-modify-and-run-uvm-tests-for-a-fim-that-has-a-new-module
-[Hardware test a FIM that has a new module]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#415-walkthrough-hardware-test-a-fim-that-has-a-new-module
-[Debug the FIM with Signal Tap]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#416-walkthrough-debug-the-fim-with-signal-tap
-[Preparing FIM for AFU Development]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#42-preparing-fim-for-afu-development
-[Compile the FIM in preparation for designing your AFU]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#421-walkthrough-compile-the-fim-in-preparation-for-designing-your-afu
-[Partial Reconfiguration Region]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#43-partial-reconfiguration-region
-[Resize the Partial Reconfiguration Region]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#431-walkthrough-resize-the-partial-reconfiguration-region
-[PCIe Configuration]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#44-pcie-configuration
-[PF/VF MUX Configuration]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#441-pfvf-mux-configuration
-[PCIe-SS Configuration Registers]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#442-pcie-ss-configuration-registers
-[PCIe Configuration Using OFSS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#443-pcie-configuration-using-ofss
-[Modify the PCIe Sub-System and PF/VF MUX Configuration Using OFSS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4431-walkthrough-modify-the-pcie-sub-system-and-pfvf-mux-configuration-using-ofss
-[PCIe Sub-System configuration Using IP Presets]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#444-pcie-sub-system-configuration-using-ip-presets
-[Modify PCIe Sub-System and PF/VF MUX Configuration Using IP Presets]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4441-walkthrough-modify-pcie-sub-system-and-pfvf-mux-configuration-using-ip-presets
-[PCIe Sub-System Target IP]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#445-pcie-sub-system-target-ip
-[Minimal FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#45-minimal-fim
-[Create a Minimal FIM]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#451-walkthrough-create-a-minimal-fim
-[Migrate to a Different Agilex® Device Number]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#46-migrate-to-a-different-agilex-device-number
-[Migrate to a Different Agilex® Device Number]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#461-walkthrough-migrate-to-a-different-agilex-device-number
-[Modify the Memory Sub-System]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#47-modify-the-memory-sub-system
-[Modify the Memory Sub-System Using IP Presets With OFSS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#471-walkthrough-modify-the-memory-sub-system-using-ip-presets-with-ofss
-[Add or remove the Memory Sub-System]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#472-walkthrough-add-or-remove-the-memory-sub-system
-[Modify the Ethernet Sub-System]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#48-modify-the-ethernet-sub-system
-[Modify the Ethernet Sub-System Channels With Pre-Made HSSI OFSS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#481-walkthrough-modify-the-ethernet-sub-system-channels-with-pre-made-hssi-ofss
-[Add Channels to the Ethernet Sub-System Channels With Custom HSSI OFSS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#482-walkthrough-add-channels-to-the-ethernet-sub-system-channels-with-custom-hssi-ofss
-[Modify the Ethernet Sub-System With Pre-Made HSSI OFSS Plus Additional Modifications]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#483-walkthrough-modify-the-ethernet-sub-system-with-pre-made-hssi-ofss-plus-additional-modifications
-[Modify the Ethernet Sub-System Without HSSI OFSS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#484-walkthrough-modify-the-ethernet-sub-system-without-hssi-ofss
-[Modifying the HPS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#49-modifying-the-hps
-[Remove the HPS]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#491-walkthrough-remove-the-hps
-[FPGA Configuration]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#5-fpga-configuration
-[Set up JTAG]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#51-walkthrough-set-up-jtag
-[Program the FPGA via JTAG]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#52-walkthrough-program-the-fpga-via-jtag
-[Remote System Update]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#53-remote-system-update
-[Program the FPGA via RSU]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#531-walkthrough-program-the-fpga-via-rsu
-[Appendix]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#appendix
-[Appendix A: Resource Utilization Tables]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#appendix-a-resource-utilization-tables
-[Appendix B: Glossary]: https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#appendix-b-glossary
+[Introduction]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1-introduction
+[About This Document]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#11-about-this-document
+[Knowledge Pre-Requisites]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#111-knowledge-pre-requisites
+[FIM Development Theory]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#12-fim-development-theory
+[Default FIM Features]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#121-default-fim-features
+[Top Level]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1211-top-level
+[Interfaces]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1212-interfaces
+[Subsystems]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1213-subsystems
+[Host Exercisers]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1214-host-exercisers
+[Module Access via APF/BPF]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1215-module-access-via-apf-bpf
+[Customization Options]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#122-customization-options
+[Development Environment]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#13-development-environment
+[Development Tools]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#131-development-tools
+[Install Quartus Prime Pro Software]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1311-walkthrough-install-quartus-prime-pro-software
+[Install Git Large File Storage Extension]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1312-walkthrough-install-git-large-file-storage-extension
+[FIM Source Files]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#132-fim-source-files
+[Clone FIM Repository]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1321-walkthrough-clone-fim-repository
+[Environment Variables]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#133-environment-variables
+[Set Development Environment Variables]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#1331-walkthrough-set-development-environment-variables
+[Set Up Development Environment]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#134-walkthrough-set-up-development-environment
+[FIM Compilation]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2-fim-compilation
+[Compilation Theory]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#21-compilation-theory
+[FIM Build Script]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#211-fim-build-script
+[OFSS File Usage]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#212-ofss-file-usage
+[Platform OFSS File]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2121-platform-ofss-file
+[OFS IP OFSS File]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2122-ofs-ip-ofss-file
+[PCIe IP OFSS File]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2123-pcie-ip-ofss-file
+[IP OPLL IOFSS File]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2124-ip-opll-iofss-file
+[Memory IP OFSS File]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2125-memory-ip-ofss-file
+[HSSI IP OFSS File]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2126-hssi-ip-ofss-file
+[OFS Build Script Outputs]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#213-ofs-build-script-outputs
+[Compilation Flows]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#22-compilation-flows
+[Flat FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#221-flat-fim
+[In-Tree PR FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#222-in-tree-pr-fim
+[Out-of-Tree PR FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#223-out-of-tree-pr-fim
+[HE_NULL FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#223-he_null-fim
+[Compile OFS FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#225-walkthrough-compile-ofs-fim
+[Manually Generate OFS Out-Of-Tree PR FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#226-walkthrough-manually-generate-ofs-out-of-tree-pr-fim
+[Compilation Seed]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#227-compilation-seed
+[Change the Compilation Seed]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#2271-walkthrough-change-the-compilation-seed
+[FIM Simulation]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#3-fim-simulation
+[Simulation File Generation]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#31-simulation-file-generation
+[Individual Unit Tests]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#32-individual-unit-tests
+[Run Individual Unit Level Simulation]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#321-walkthrough-run-individual-unit-level-simulation
+[Regression Unit Tests]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#33-regression-unit-tests
+[Run Regression Unit Level Simulation]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#331-walkthrough-run-regression-unit-level-simulation
+[FIM Customization]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4-fim-customization
+[Adding a new module to the FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#41-adding-a-new-module-to-the-fim
+[Hello FIM Theory of Operation]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#411-hello-fim-theory-of-operation
+[Hello FIM Board Peripheral Fabric (BPF)]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4111-hello-fim-board-peripheral-fabric-bpf
+[Hello FIM CSR]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4112-hello-fim-csr
+[Add a new module to the OFS FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#412-walkthrough-add-a-new-module-to-the-ofs-fim
+[Modify and run unit tests for a FIM that has a new module]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#413-walkthrough-modify-and-run-unit-tests-for-a-fim-that-has-a-new-module
+[Modify and run UVM tests for a FIM that has a new module]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#414-walkthrough-modify-and-run-uvm-tests-for-a-fim-that-has-a-new-module
+[Hardware test a FIM that has a new module]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#415-walkthrough-hardware-test-a-fim-that-has-a-new-module
+[Debug the FIM with Signal Tap]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#416-walkthrough-debug-the-fim-with-signal-tap
+[Preparing FIM for AFU Development]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#42-preparing-fim-for-afu-development
+[Compile the FIM in preparation for designing your AFU]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#421-walkthrough-compile-the-fim-in-preparation-for-designing-your-afu
+[Partial Reconfiguration Region]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#43-partial-reconfiguration-region
+[Resize the Partial Reconfiguration Region]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#431-walkthrough-resize-the-partial-reconfiguration-region
+[PCIe Configuration]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#44-pcie-configuration
+[PF/VF MUX Configuration]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#441-pfvf-mux-configuration
+[PCIe-SS Configuration Registers]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#442-pcie-ss-configuration-registers
+[PCIe Configuration Using OFSS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#443-pcie-configuration-using-ofss
+[Modify the PCIe Sub-System and PF/VF MUX Configuration Using OFSS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4431-walkthrough-modify-the-pcie-sub-system-and-pfvf-mux-configuration-using-ofss
+[PCIe Sub-System configuration Using IP Presets]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#444-pcie-sub-system-configuration-using-ip-presets
+[Modify PCIe Sub-System and PF/VF MUX Configuration Using IP Presets]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#4441-walkthrough-modify-pcie-sub-system-and-pfvf-mux-configuration-using-ip-presets
+[PCIe Sub-System Target IP]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#445-pcie-sub-system-target-ip
+[Minimal FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#45-minimal-fim
+[Create a Minimal FIM]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#451-walkthrough-create-a-minimal-fim
+[Migrate to a Different Agilex® Device Number]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#46-migrate-to-a-different-agilex-device-number
+[Migrate to a Different Agilex® Device Number]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#461-walkthrough-migrate-to-a-different-agilex-device-number
+[Modify the Memory Sub-System]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#47-modify-the-memory-sub-system
+[Modify the Memory Sub-System Using IP Presets With OFSS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#471-walkthrough-modify-the-memory-sub-system-using-ip-presets-with-ofss
+[Add or remove the Memory Sub-System]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#472-walkthrough-add-or-remove-the-memory-sub-system
+[Modify the Ethernet Sub-System]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#48-modify-the-ethernet-sub-system
+[Modify the Ethernet Sub-System Channels With Pre-Made HSSI OFSS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#481-walkthrough-modify-the-ethernet-sub-system-channels-with-pre-made-hssi-ofss
+[Add Channels to the Ethernet Sub-System Channels With Custom HSSI OFSS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#482-walkthrough-add-channels-to-the-ethernet-sub-system-channels-with-custom-hssi-ofss
+[Modify the Ethernet Sub-System With Pre-Made HSSI OFSS Plus Additional Modifications]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#483-walkthrough-modify-the-ethernet-sub-system-with-pre-made-hssi-ofss-plus-additional-modifications
+[Modify the Ethernet Sub-System Without HSSI OFSS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#484-walkthrough-modify-the-ethernet-sub-system-without-hssi-ofss
+[Modifying the HPS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#49-modifying-the-hps
+[Remove the HPS]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#491-walkthrough-remove-the-hps
+[FPGA Configuration]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#5-fpga-configuration
+[Set up JTAG]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#51-walkthrough-set-up-jtag
+[Program the FPGA via JTAG]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#52-walkthrough-program-the-fpga-via-jtag
+[Remote System Update]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#53-remote-system-update
+[Program the FPGA via RSU]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#531-walkthrough-program-the-fpga-via-rsu
+[Appendix]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#appendix
+[Appendix A: Resource Utilization Tables]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#appendix-a-resource-utilization-tables
+[Appendix B: Glossary]: https://ofs.github.io/ofs-2026.1-1/hw/n6001/dev_guides/fim_dev/ug_dev_fim_ofs_n6001/#appendix-b-glossary
 
 
 ## Notices & Disclaimers

@@ -10,12 +10,12 @@ Steps:
 
 2. Set development environment variables. Refer to the [Set Development Environment Variables] section for step-by-step instructions.
 
-3. Generate the simulation files for the ${{env.MODEL}}
+3. Generate the simulation files for the n6010
 
   ```bash
   cd $OFS_ROOTDIR/ofs-common/scripts/common/sim
 
-  ./gen_sim_files.sh --ofss=$OFS_ROOTDIR/tools/ofss_config/${{env.MODEL}}.ofss ${{env.MODEL}}
+  ./gen_sim_files.sh --ofss=$OFS_ROOTDIR/tools/ofss_config/n6010.ofss n6010
   ```
 
 4. Navigate to the common simulation directory
@@ -59,7 +59,7 @@ Steps:
      test_dfh_walking (id=0) - pass
   Test passed!
   Assertion count: 0
-  $finish called from file "/home/${{env.OFS_FIM_REPO}}/sim/unit_test/scripts/../../bfm/rp_bfm_simple/tester.sv", line 210.
+  $finish called from file "/home/ofs-agx7-pcie-attach/sim/unit_test/scripts/../../bfm/rp_bfm_simple/tester.sv", line 210.
   $finish at simulation time         356233750000
              V C S   S i m u l a t i o n   R e p o r t
   Time: 356233750000 fs

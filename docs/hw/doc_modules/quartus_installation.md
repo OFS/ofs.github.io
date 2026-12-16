@@ -1,6 +1,6 @@
-**Intel ${{env.QUARTUS_PRO_VER_L}}** is verified to work with the latest OFS release ${{env.OFS_FIM_RELEASE}}.  However, you have the option to port and verify the release on newer versions of Intel Quartus Prime Pro software.
+**Altera Quartus Prime Pro Version 26.1** is verified to work with the latest OFS release ofs-2026.1-1.  However, you have the option to port and verify the release on newer versions of Intel Quartus Prime Pro software.
 
-Use ${{env.HOST_OS_L}} for compatibility with your development flow and also testing your FIM design in your platform. 
+Use RedHat® Enterprise Linux® (RHEL) 9.4 for compatibility with your development flow and also testing your FIM design in your platform. 
 
 Prior to installing Quartus:
 
@@ -44,17 +44,17 @@ Prior to installing Quartus:
   export PATH=<Quartus install directory>/qsys/bin:$PATH
   ```
 
-  For example, if the Quartus install directory is /home/intelFPGA_pro/${{env.QUARTUS_PRO_VER_S}} then the new line is:
+  For example, if the Quartus install directory is /home/intelFPGA_pro/26.1 then the new line is:
 
   ```bash
-  export PATH=/home/intelFPGA_pro/${{env.QUARTUS_PRO_VER_S}}/quartus/bin:$PATH
-  export PATH=/home/intelFPGA_pro/${{env.QUARTUS_PRO_VER_S}}/qsys/bin:$PATH
+  export PATH=/home/intelFPGA_pro/26.1/quartus/bin:$PATH
+  export PATH=/home/intelFPGA_pro/26.1/qsys/bin:$PATH
   ```
 
 7. Verify, Quartus is discoverable by opening a new shell:
 
   ```
   $ which quartus
-  /home/intelFPGA_pro/${{env.QUARTUS_PRO_VER_S}}/quartus/bin/quartus
+  /home/intelFPGA_pro/26.1/quartus/bin/quartus
   ```
 

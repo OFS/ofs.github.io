@@ -4,13 +4,13 @@ Currently supported configuration options for an OFSS file with IP type `ofs` ar
 
 *Table: OFS IP OFSS File Options*
 
-| Section | Parameter | ${{env.N6001_MODEL}} Default Value | ${{env.N6000_MODEL}} Default Value | ${{env.FTILE_DK_MODEL}} Default Value | ${{env.ISERIES_DK_MODEL}} Default Value |
+| Section | Parameter | n6010 Default Value | n6011 Default Value | fseries-dk Default Value | iseries-dk Default Value |
 | --- | --- | --- | --- | --- | --- |
 | `[ip]` | `type` | `ofs` | `ofs` | `ofs` | `ofs` |
 | `[settings]` | `platform` | `n6001` | `n6000` | `n6001` | `n6001` |
 | | `family` | `agilex` | `agilex` | `agilex` | `agilex` |
 | | `fim` | `base_x16` | `base_x16` | `base_x16` | `base_x16` |
-| | `part` | `${{env.N6001_MPN}}` | `${{env.N6000_MPN}}` | `${{env.FTILE_DK_MPN}}` | `${{env.ISERIES_DK_MPN}}` |
+| | `part` | `AGFB014R24A2E2V` | `AGFB014R24A2E2V` | `AGFB027R24C2E2VR2` | `AGIB027R29A1E1VB` |
 | | `device_id` | `6001` | `6000` | `6001` | `6001` |
 | `[pcie.settings]` | `pcie_gen` | `4` | `4` | `4` | `5` |
 | `[pcie]` | `subsys_dev_id` | `1771` | `1770` | `1` | `1` |

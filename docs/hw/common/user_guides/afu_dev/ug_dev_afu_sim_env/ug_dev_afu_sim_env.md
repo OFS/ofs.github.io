@@ -1,6 +1,6 @@
 # **AFU Simulation Environment User Guide**
 
-Last updated: **December 11, 2026** 
+Last updated: **December 16, 2026** 
 
 ## **1. Intended Audience**
 
@@ -25,12 +25,12 @@ To use the ASE Environment you must have source code in a language that RTL simu
 
 **Note: The ASE supports one AFU and one application at a time. The ASE does not support multiple-slot simulation.**
 
-![](/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/platform.png)
+![](images/platform.png)
 
 ### **2.1. AFU Simulation Environment (ASE) Overview** ###
 ASE is a dual-process simulator. One process runs an AFU RTL simulation. The other process connects to software that runs on the RTL AFU simulation. This unified simulation environment reduces AFU hardware and software development time. The OPAE software distribution includes the ASE.
 
-![](/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/ase_overview.png)
+![](images/ase_overview.png)
 
 The ASE provides two interfaces:
 
@@ -66,7 +66,7 @@ When using ASE in the application development cycle, consider the following limi
 
 ### **2.4 ASE-Based AFU Design Workflow** ###
 
-![](/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/workflow_rev1.png)
+![](images/workflow_rev1.png)
 
 AFU development using the ASE includes the following four stages:
 
@@ -84,7 +84,7 @@ AFU development using the ASE includes the following four stages:
 
 4. In-system Deployment: Test the AF in system hardware. Use Signal Tap to debug problems. Develop platform-specific software optimizations.
 
-![](/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/portability_rev1.png)
+![](images/portability_rev1.png)
 
 The AFU RTL code and OPAE software code you create in the ASE is compatible with the Quartus Prime PAR software if the following two conditions are true:
 
@@ -104,8 +104,8 @@ In the simulation environment, complete the following steps to create an AF bits
 The OPAE software release includes the ASE. The current OPAE ASE release supports both Acceleration Stack for the Intel® Xeon® Processor with Integrated FPGA and Acceleration Stack for a programmable FPGA acceleration card for Intel® Xeon® processors.
 
 The ASE is available only on 64-bit Linux operating systems with one of the following simulators:
-* Synopsys® VCS® Simulator (${{env.N6001_SIM_VCS_VER_S}} or newer)
-* Siemens® QuestaSim® Simulator (${{env.N6001_SIM_UVM_QS}} or newer)
+* Synopsys® VCS® Simulator (U-2023.03-SP2-1 or newer)
+* Siemens® QuestaSim® Simulator (2026.1 or newer)
 
 Consult your RTL simulator vendor for Synopsys® or Siemens® for specific simulation requirements.
 
@@ -114,16 +114,16 @@ The following Linux locations should exist and be writeable. In most Linux distr
 
 Here are the other ASE requirements:
 
-* C-Compiler: gcc ${{env.N6001_GCC_VER}} or above
+* C-Compiler: gcc 11.5.0 or above
 
   * Boost Development libraries
   * UUID Development libraries
   * JSON Development libraries
   * Please see the dependencies of the OPAE System library build process
 
-* CMake: version ${{env.N6001_CMAKE_VER}} or above
-* Python: version ${{env.N6001_PYTHON_VER}} or above
-* Altera Quartus Prime Pro ${{env.N6001_QUARTUS_PRO_VER_S}}: The ASE must find the ```$QUARTUS_HOME/eda/sim_lib/``` directory. You specify this directory during project definition in the Altera Quartus Prime Pro Edition software.
+* CMake: version 3.26.5 or above
+* Python: version 3.8.10 or above
+* Altera Quartus Prime Pro 26.1: The ASE must find the ```$QUARTUS_HOME/eda/sim_lib/``` directory. You specify this directory during project definition in the Altera Quartus Prime Pro Edition software.
 
 The ASE provides the ```env_check.sh``` bash script in the ```/opae-sim/ase/scripts``` directory. Run this script to verify the your installation.
 
@@ -298,7 +298,7 @@ Use the ASE cleanup script located in ```scripts/ipc_clean.py``` to kill zombie 
 
 The AFU ASE is a server-client simulation environment. The AFU RTL is the server process. The software application compiled and linked to the  OPAE ASE library is the client process. Communication between server and client uses named pipes. The ASE abstracts most of the simulation infrastructure. You do not need to modify it.
 
-![](/${{env.OFS_mkdocs_release}}/hw/common/user_guides/afu_dev/ug_dev_afu_sim_env/images/ase_server_client_process.png)
+![](images/ase_server_client_process.png)
 
 
 **Server Process**:
@@ -365,7 +365,7 @@ ASE must be installed separatedly from the OPAE SDK. However, the recommendation
 ```sh
 
 $ cd $OFS_BUILD_ROOT
-$ git clone ${{env.COMMON_OPAE_SIM_REPO_URL}}
+$ git clone https://github.com/OFS/opae-sim.git
 $ cd opae-sim
 # Checkout tag and branch based on your OFS release
 $ git checkout tags/<tag> -b <branch>
