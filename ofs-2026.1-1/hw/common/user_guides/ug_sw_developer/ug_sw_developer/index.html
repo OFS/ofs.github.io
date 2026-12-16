@@ -4072,7 +4072,7 @@
 
 
 <h1 id="software-developer-journey-guide-open-fpga-stack"><strong>Software Developer Journey Guide: Open FPGA Stack</strong><a class="headerlink" href="#software-developer-journey-guide-open-fpga-stack" title="Permanent link">¶</a></h1>
-<p>Last updated: <strong>December 11, 2026</strong> </p>
+<p>Last updated: <strong>December 16, 2026</strong> </p>
 <h2 id="1-introduction"><strong>1 Introduction</strong><a class="headerlink" href="#1-introduction" title="Permanent link">¶</a></h2>
 <p>This document is intended to help you understand the FPGA Software developer flow using <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> as well as considerations you should take when creating custom software.</p>
 <p>After reviewing the document, you shall be able to:</p>
@@ -4085,7 +4085,7 @@
 <p><strong>Figure 1-1: SW Developer Flow</strong></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/sw_developer_flow.png" data-desc-position="bottom"><img alt="SW Developer Flow" height="500" src="../images/sw_developer_flow.png" width="240"></a></p>
 <h2 id="2-evaluate-ofs"><strong>2 Evaluate <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr></strong><a class="headerlink" href="#2-evaluate-ofs" title="Permanent link">¶</a></h2>
-<p>The repositories in the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> site are tagged based on year and release number.  For example, a tag of ${{env.COMMON_OFS_RELEASE_BASE}}-1 indicates the first release package of the quarter.  If there are updates to this release package, the last number will be incremented by 1, such as ${{env.COMMON_OFS_RELEASE_BASE}}-2. Not all repositories follow the exact same naming scheme; both the <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> user space software and Linux <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> Backport kernel driver repository tags differ from their hardware counterparts. See the below table for a summary of the most recent release versions for each software component:</p>
+<p>The repositories in the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> site are tagged based on year and release number.  For example, a tag of 2026.1-1 indicates the first release package of the quarter.  If there are updates to this release package, the last number will be incremented by 1, such as 2026.1-2. Not all repositories follow the exact same naming scheme; both the <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> user space software and Linux <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> Backport kernel driver repository tags differ from their hardware counterparts. See the below table for a summary of the most recent release versions for each software component:</p>
 <p><strong>Table 1: Combined OPAE and Platform Version Summary</strong></p>
 <p>The <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> repository is located at <a href="https://github.com/OFS/opae-sdk">https://github.com/<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>/opae-sdk</a>.</p>
 <table>
@@ -4100,22 +4100,22 @@
 <tr>
 <td><abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr></td>
 <td>Silicom FPGA SmartNIC N6010 (N6000-PL)</td>
-<td>${{env.N6000_OPAE_TAG}}</td>
+<td>2.14.0-3</td>
 </tr>
 <tr>
 <td><abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr></td>
 <td>Silicom FPGA SmartNIC N6011 (N6001-PL)</td>
-<td>${{env.N6001_OPAE_TAG}}</td>
+<td>2.14.0-3</td>
 </tr>
 <tr>
 <td><abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr></td>
 <td>Agilex<sup>®</sup> 7 FPGA F-Series Development Kit (2x F-Tile)</td>
-<td>${{env.FTILE_DK_OPAE_TAG}}</td>
+<td>2.14.0-3</td>
 </tr>
 <tr>
 <td><abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr></td>
 <td>Agilex<sup>®</sup> 7 FPGA I-Series Development Kit (2x R-Tile and 1xF-Tile)</td>
-<td>${{env.ISERIES_DK_OPAE_TAG}}</td>
+<td>2.14.0-3</td>
 </tr>
 </tbody>
 </table>
@@ -4133,22 +4133,22 @@
 <tr>
 <td>Linux <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr></td>
 <td>Silicom FPGA SmartNIC N6010 (N6000-PL)</td>
-<td>${{env.N6000_KERNEL_TAG}}</td>
+<td>intel-1.12.0-3</td>
 </tr>
 <tr>
 <td>Linux <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr></td>
 <td>Silicom FPGA SmartNIC N6011 (N6001-PL)</td>
-<td>${{env.N6001_KERNEL_TAG}}</td>
+<td>intel-1.12.0-3</td>
 </tr>
 <tr>
 <td>Linux <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr></td>
 <td>Agilex<sup>®</sup> 7 FPGA F-Series Development Kit (2x F-Tile)</td>
-<td>${{env.FTILE_DK_KERNEL_TAG}}</td>
+<td>intel-1.12.0-3</td>
 </tr>
 <tr>
 <td>Linux <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr></td>
 <td>Agilex<sup>®</sup> 7 FPGA I-Series Development Kit (2x R-Tile and 1xF-Tile)</td>
-<td>${{env.ISERIES_DK_KERNEL_TAG}}</td>
+<td>intel-1.12.0-3</td>
 </tr>
 </tbody>
 </table>

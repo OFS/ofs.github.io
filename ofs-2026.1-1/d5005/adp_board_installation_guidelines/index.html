@@ -4460,7 +4460,7 @@
 
 
 <h1 id="board-installation-guidelines-silicom-smartnic-n6010n6011-n6000-pln6001-pl">Board Installation Guidelines: Silicom SmartNIC N6010/N6011 (N6000-PL/N6001-PL)<a class="headerlink" href="#board-installation-guidelines-silicom-smartnic-n6010n6011-n6000-pln6001-pl" title="Permanent link">¶</a></h1>
-<p>Last updated: <strong>December 11, 2026</strong> </p>
+<p>Last updated: <strong>December 16, 2026</strong> </p>
 <h2 id="10-introduction">1.0 Introduction<a class="headerlink" href="#10-introduction" title="Permanent link">¶</a></h2>
 <h3 id="11-about-this-document">1.1 About This Document<a class="headerlink" href="#11-about-this-document" title="Permanent link">¶</a></h3>
 <p>The purpose of this document is to educate users of the Silicom FPGA SmartNIC N6010/6011 on board installation and server environment setup. After reading the document a user shall be able to:</p>
@@ -4632,7 +4632,7 @@
 </table>
 <h3 id="13-required-hardware-for-installation">1.3 Required Hardware for Installation<a class="headerlink" href="#13-required-hardware-for-installation" title="Permanent link">¶</a></h3>
 <h4 id="table-2-silicom-fpga-smartnic-n60106011-platform-sku-mapping">Table 2: Silicom FPGA SmartNIC N6010/6011 Platform SKU Mapping<a class="headerlink" href="#table-2-silicom-fpga-smartnic-n60106011-platform-sku-mapping" title="Permanent link">¶</a></h4>
-<p>The following table highlights the differences between Silicom N6010/N6011 SmartNIC platforms (SKU1/SKU2). Use this table to identify which version of the N6010/N6011 SmartNIC platforms you have if you are unsure. The board identification printed by the <code>fpgainfo fme</code> commands depends on both the <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> and Linux <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> drivers from sections, whose installation is covered in the <a href="https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach">Software Installation Guide: <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> on Red Hat Enterprise Linux</a>.</p>
+<p>The following table highlights the differences between Silicom N6010/N6011 SmartNIC platforms (SKU1/SKU2). Use this table to identify which version of the N6010/N6011 SmartNIC platforms you have if you are unsure. The board identification printed by the <code>fpgainfo fme</code> commands depends on both the <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> and Linux <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> drivers from sections, whose installation is covered in the <a href="https://ofs.github.io/ofs-2026.1-1/hw/common/sw_installation/pcie_attach/sw_install_pcie_attach">Software Installation Guide: <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> on Red Hat Enterprise Linux</a>.</p>
 <table>
 <thead>
 <tr>
@@ -4668,7 +4668,7 @@
 </thead>
 <tbody>
 <tr>
-<td>${{env.N6001_BOARD}} (SKU2)</td>
+<td>Silicom N6011 SmartNIC Platform (SKU2)</td>
 <td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../hw/common/board_installation/adp_board_installation/images/HARDWARE_1_N6000.png" data-desc-position="bottom"><img alt="HARDWARE_1_N6000" src="../../hw/common/board_installation/adp_board_installation/images/HARDWARE_1_N6000.png"></a></td>
 </tr>
 <tr>
@@ -4700,7 +4700,7 @@
 <tbody>
 <tr>
 <td>BIOS Version</td>
-<td>${{env.N6001_SERVER_BIOS_VERSION}}</td>
+<td>American Megatrends International, LLC(1.4)</td>
 </tr>
 </tbody>
 </table>

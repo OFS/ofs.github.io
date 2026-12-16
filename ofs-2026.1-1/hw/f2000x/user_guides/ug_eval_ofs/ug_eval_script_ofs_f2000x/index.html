@@ -4540,7 +4540,7 @@
 </table>
 <h2 id="1-overview"><strong>1 Overview</strong><a class="headerlink" href="#1-overview" title="Permanent link">¶</a></h2>
 <h3 id="11-about-this-document"><strong>1.1 About this Document</strong><a class="headerlink" href="#11-about-this-document" title="Permanent link">¶</a></h3>
-<p>This document serves as a set-up and user guide for the checkout and evaluation of an ${{env.F2000X_MODEL_L}} development platform using Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>). After reviewing the document, you will be able to:</p>
+<p>This document serves as a set-up and user guide for the checkout and evaluation of an IPU Platform F2000X-PL development platform using Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>). After reviewing the document, you will be able to:</p>
 <ul>
 <li>Set-up and modify the script to the your environment</li>
 </ul>
@@ -4562,52 +4562,52 @@
 <tbody>
 <tr>
 <td>FPGA Platform</td>
-<td><a href="">${{env.F2000X_BOARD}}</a></td>
+<td><a href="">Altera Infrastructure Processing Unit (Altera IPU) Platform F2000X-PL</a></td>
 <td>Agilex platform you can use for your custom board development</td>
 </tr>
 <tr>
 <td><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Source Code</td>
-<td><a href="${{env.F2000X_OFS_FIM_REPO_URL}}">Branch: ${{env.F2000X_OFS_FIM_REPO_URL}}</a>, <a href="${{env.F2000X_OFS_FIM_REPO_URL}}/releases/tag/${{env.F2000X_OFS_FIM_TAG}}">Tag: ${{env.F2000X_OFS_FIM_TAG}}</a></td>
-<td><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Shell RTL for Agilex 7 FPGA (targeting ${{env.F2000X_OFS_FIM_REPO_URL}})</td>
+<td><a href="https://github.com/OFS/ofs-f2000x-pl">Branch: https://github.com/<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>/ofs-f2000x-pl</a>, <a href="https://github.com/OFS/ofs-f2000x-pl/releases/tag/ofs-2024.1-1">Tag: ofs-2024.1-1</a></td>
+<td><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Shell RTL for Agilex 7 FPGA (targeting https://github.com/<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>/ofs-f2000x-pl)</td>
 </tr>
 <tr>
 <td><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Common</td>
-<td><a href="https://github.com/OFS/ofs-fim-common">Branch: ${{env.F2000X_OFS_COMMON_RELEASE_URL}}</a>, <a href="${{env.F2000X_OFS_COMMON_RELEASE_URL}}">Tag: ${{env.F2000X_OFS_COMMON_RELEASE_URL}}</a></td>
+<td><a href="https://github.com/OFS/ofs-fim-common">Branch: https://github.com/<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>/ofs-fim-common/releases/tag/ofs-2024.1-1</a>, <a href="https://github.com/OFS/ofs-fim-common/releases/tag/ofs-2024.1-1">Tag: https://github.com/<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>/ofs-fim-common/releases/tag/ofs-2024.1-1</a></td>
 <td>Common RTL across all <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>-based platforms</td>
 </tr>
 <tr>
 <td><abbr title="Accelerator Functional Unit, Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region">AFU</abbr> Examples</td>
-<td><a href="https://github.com/OFS/examples-afu">Branch: examples-afu</a> , <a href="${{env.F2000X_EXAMPLES_AFU_TAG_URL}}">Tag:${{env.F2000X_EXAMPLES_AFU_TAG}}</a></td>
+<td><a href="https://github.com/OFS/examples-afu">Branch: examples-afu</a> , <a href="https://github.com/OFS/examples-afu/releases/tag/ofs-2024.1-1">Tag:ofs-2024.1-1</a></td>
 <td>Tutorials and simple examples for the Accelerator Functional Unit region (workload region)</td>
 </tr>
 <tr>
 <td><abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr></td>
-<td><a href="https://github.com/OFS/opae-sdk/tree/${{env.F2000X_OPAE_TAG}}">Branch: ${{env.F2000X_OPAE_TAG}}</a>, <a href="https://github.com/OFS/opae-sdk/releases/tag/${{env.F2000X_OPAE_TAG}}">Tag: ${{env.F2000X_OPAE_TAG}}</a></td>
+<td><a href="https://github.com/OFS/opae-sdk/tree/2.12.0-5">Branch: 2.12.0-5</a>, <a href="https://github.com/OFS/opae-sdk/releases/tag/2.12.0-5">Tag: 2.12.0-5</a></td>
 <td>Open Programmable Acceleration Engine Software Development Kit</td>
 </tr>
 <tr>
 <td>Kernel Drivers</td>
-<td><a href="https://github.com/OFS/linux-dfl/tree/${{env.F2000X_KERNEL_TAG}}">Branch: ${{env.F2000X_KERNEL_TAG}}</a>, <a href="https://github.com/OFS/linux-dfl/releases/tag/${{env.F2000X_KERNEL_TAG}}">Tag: ${{env.F2000X_KERNEL_TAG}}</a></td>
+<td><a href="https://github.com/OFS/linux-dfl/tree/ofs-2024.1-6.1-2">Branch: ofs-2024.1-6.1-2</a>, <a href="https://github.com/OFS/linux-dfl/releases/tag/ofs-2024.1-6.1-2">Tag: ofs-2024.1-6.1-2</a></td>
 <td><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> specific kernel drivers</td>
 </tr>
 <tr>
 <td>OPAE Simulation</td>
-<td><a href="https://github.com/OFS/opae-sim">Branch: opae-sim</a>, <a href="https://github.com/OFS/opae-sim/releases/tag/${{env.F2000X_OPAE_SIM_TAG}}">Tag: ${{env.F2000X_OPAE_TAG}}</a></td>
+<td><a href="https://github.com/OFS/opae-sim">Branch: opae-sim</a>, <a href="https://github.com/OFS/opae-sim/releases/tag/2.12.0-1">Tag: 2.12.0-5</a></td>
 <td>Accelerator Simulation Environment for hardware/software co-simulation of your <abbr title="Accelerator Functional Unit, Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region">AFU</abbr> (workload)</td>
 </tr>
 <tr>
 <td>Quartus Prime Pro Edition Design Software</td>
-<td>${{env.F2000X_QUARTUS_PRO_VER_S}} <a href="https://www.altera.com/downloads">Quartus® Prime Pro Edition Linux</a></td>
+<td>23.4 <a href="https://www.altera.com/downloads">Quartus® Prime Pro Edition Linux</a></td>
 <td>Software tool for Altera FPGA Development</td>
 </tr>
 <tr>
 <td>Operating System</td>
-<td><a href="https://access.redhat.com/downloads/content/479/ver=/rhel---8/8.2/x86_64/product-software">${{ env. F2000X_HOST_OS_S }}</a></td>
+<td><a href="https://access.redhat.com/downloads/content/479/ver=/rhel---8/8.2/x86_64/product-software">Ubuntu 22.04</a></td>
 <td>Operating system on which this script has been tested</td>
 </tr>
 </tbody>
 </table>
-<p>A download page containing the release and already-compiled <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> binary artifacts that you can use for immediate evaluation on the ${{env.F2000X_BOARD}} can be found on the <a href="${{env.F2000X_OFS_FIM_RELEASE_PAGE_URL}}"><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> ${{env.F2000X_OFS_FIM_TAG}}</a> official release drop on GitHub.</p>
+<p>A download page containing the release and already-compiled <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> binary artifacts that you can use for immediate evaluation on the Altera Infrastructure Processing Unit (Altera IPU) Platform F2000X-PL can be found on the <a href="https://github.com/OFS/ofs-f2000x-pl/releases/tag/ofs-2024.1-1"><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> ofs-2024.1-1</a> official release drop on GitHub.</p>
 <p><br></p>
 <table>
 <thead>
@@ -4770,7 +4770,7 @@
 <h3 id="21-pre-requisites"><strong>2.1 Pre-Requisites</strong><a class="headerlink" href="#21-pre-requisites" title="Permanent link">¶</a></h3>
 <p>This script uses the following set of software tools which should be installed using the directory structure below. Tool versions can vary.</p>
 <ul>
-<li>Quartus<sup>®</sup> Prime Pro Software : The software can be downloaded <a href="https://www.altera.com/downloads">here</a>. For details on installation of required patches and quartus installation, refer to section 4.2 of the <a href="https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/">Shell Developer Guide: <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> for Agilex® 7 SoC Attach FPGAs</a>. </li>
+<li>Quartus<sup>®</sup> Prime Pro Software : The software can be downloaded <a href="https://www.altera.com/downloads">here</a>. For details on installation of required patches and quartus installation, refer to section 4.2 of the <a href="https://ofs.github.io/ofs-2026.1-1/hw/f2000x/dev_guides/fim_dev/ug_dev_fim_ofs/">Shell Developer Guide: <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> for Agilex® 7 SoC Attach FPGAs</a>. </li>
 <li>Synopsys<sup>®</sup> VCS Simulator : The simulator can be downloaded in the Synopsys page <a href="https://www.synopsys.com/verification/simulation/vcs.html">here</a></li>
 <li>Siemens<sup>®</sup> Questa<sup>®</sup> Simulator : The simulator can be downloaded in the Siemens page <a href="https://eda.sw.siemens.com/en-US/ic/questa/simulation/advanced-simulator/">here</a></li>
 </ul>
@@ -4832,7 +4832,7 @@
 <li>After cloning, the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> repositories cloned will look as per Figure 2-4.</li>
 </ol>
 <p><strong>Figure 2-4 Directory Structure for <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Project</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">## ${{env.F2000X_OFS_FIM_TAG}}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">## ofs-2024.1-1</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1">##  f2000x(OFS platform)</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1">##   -&gt; examples-afu</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1">##   -&gt; ofs-f2000x-pl</span>
@@ -4944,14 +4944,14 @@
                 SNPSLMD_LICENSE_FILE is set to port@socket number:port@socket number<br>
                 <br>
                 Checking Tool versions<br>
-                QUARTUS_HOME is set to /home/intelFPGA_pro/${{env.F2000X_QUARTUS_PRO_VER_S}}/quartus<br>
-                QUARTUS_ROOTDIR is set to /home/intelFPGA_pro/${{env.F2000X_QUARTUS_PRO_VER_S}}/quartus<br>
-                IMPORT_IP_ROOTDIR is set to /home/intelFPGA_pro/${{env.F2000X_QUARTUS_PRO_VER_S}}/quartus/../ip<br>
-                QSYS_ROOTDIR is set to /home/intelFPGA_pro/${{env.F2000X_QUARTUS_PRO_VER_S}}/quartus/../qsys/bin<br>
+                QUARTUS_HOME is set to /home/intelFPGA_pro/23.4/quartus<br>
+                QUARTUS_ROOTDIR is set to /home/intelFPGA_pro/23.4/quartus<br>
+                IMPORT_IP_ROOTDIR is set to /home/intelFPGA_pro/23.4/quartus/../ip<br>
+                QSYS_ROOTDIR is set to /home/intelFPGA_pro/23.4/quartus/../qsys/bin<br>
                 <br>
                 Checking QPDS Patches<br>
                 Quartus Prime Shell<br>
-                Version ${{env.F2000X_QUARTUS_PRO_VER_S}} Build XXX XX/XX/XXXX Patches X.XX SC Pro Edition<br>
+                Version 23.4 Build XXX XX/XX/XXXX Patches X.XX SC Pro Edition<br>
                 Copyright (C) XXXX  Intel Corporation. All rights reserved.<br>
                 <br>
                </td>

@@ -4050,9 +4050,9 @@
 
 
 <h1 id="software-installation-guide-ofs-on-red-hat-enterprise-linux">Software Installation Guide: <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> on Red Hat Enterprise Linux<a class="headerlink" href="#software-installation-guide-ofs-on-red-hat-enterprise-linux" title="Permanent link">¶</a></h1>
-<p>Last updated: <strong>December 11, 2026</strong> </p>
+<p>Last updated: <strong>December 16, 2026</strong> </p>
 <h2 id="10-about-this-document">1.0 About This Document<a class="headerlink" href="#10-about-this-document" title="Permanent link">¶</a></h2>
-<p>The purpose of this document is to help users get started in setting up their local environments and installing the release version ${{env.COMMON_OFS_RELEASE}} of the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> software stack on a RHEL host. This document will not cover the process of board installation or platform bring-up. After reviewing this document, a user shall be able to:</p>
+<p>The purpose of this document is to help users get started in setting up their local environments and installing the release version 2026.1-1 of the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> software stack on a RHEL host. This document will not cover the process of board installation or platform bring-up. After reviewing this document, a user shall be able to:</p>
 <ul>
 <li>Set up a server environment according to the Best Known Configuration for RHEL enabled hosts</li>
 <li>Build and install the OPAE Software Development Kit (SDK) on the host</li>
@@ -4258,18 +4258,18 @@ flowchart TB
 <tbody>
 <tr>
 <td>Host Operating System</td>
-<td>${{env.FTILE_DK_HOST_OS_L}}</td>
-<td><a href="${{env.FTILE_DK_HOST_OS_DL_URL}}">link</a></td>
+<td>RedHat® Enterprise Linux® (RHEL) 9.4</td>
+<td><a href="https://access.redhat.com/downloads/content/479/ver=/rhel---9/9.4/x86_64/product-software">link</a></td>
 </tr>
 <tr>
 <td><abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr></td>
-<td><a href="${{env.FTILE_DK_OPAE_SDK_TAG_URL}}"> ${{env.FTILE_DK_OPAE_TAG}} </a></td>
-<td><a href="${{env.FTILE_DK_OPAE_SDK_TAG_URL}}"> ${{env.FTILE_DK_OPAE_TAG}} </a></td>
+<td><a href="https://github.com/OFS/opae-sdk/releases/tag/2.14.0-3"> 2.14.0-3 </a></td>
+<td><a href="https://github.com/OFS/opae-sdk/releases/tag/2.14.0-3"> 2.14.0-3 </a></td>
 </tr>
 <tr>
 <td>Linux <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr></td>
-<td><a href="${{env.FTILE_DK_LINUX_DFL_TAG_URL}}">${{env.FTILE_DK_LINUX_DFL_TAG}}</a></td>
-<td><a href="${{env.FTILE_DK_LINUX_DFL_TAG_URL}}">${{env.FTILE_DK_LINUX_DFL_TAG}}</a></td>
+<td><a href="https://github.com/OFS/linux-dfl-backport/releases/tag/intel-1.12.0-3">intel-1.12.0-3</a></td>
+<td><a href="https://github.com/OFS/linux-dfl-backport/releases/tag/intel-1.12.0-3">intel-1.12.0-3</a></td>
 </tr>
 </tbody>
 </table>
@@ -4284,24 +4284,24 @@ flowchart TB
 </thead>
 <tbody>
 <tr>
-<td>${{env.N6001_BOARD}}</td>
-<td>${{env.FTILE_DK_OFS_FIM_RELEASE_PAGE_URL}}</td>
+<td>Silicom N6011 SmartNIC Platform</td>
+<td>https://github.com/<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1</td>
 </tr>
 <tr>
-<td>${{env.FTILE_DK_BOARD}}</td>
-<td>${{env.FTILE_DK_OFS_FIM_RELEASE_PAGE_URL}}</td>
+<td>Agilex® 7 FPGA F-Series Development Kit (2x F-Tile)</td>
+<td>https://github.com/<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1</td>
 </tr>
 <tr>
-<td>${{env.ISERIES_DK_BOARD}}</td>
-<td>${{env.FTILE_DK_OFS_FIM_RELEASE_PAGE_URL}}</td>
+<td>Agilex® 7 FPGA I-Series Development Kit (2x R-Tile and 1xF-Tile)</td>
+<td>https://github.com/<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1</td>
 </tr>
 <tr>
-<td>${{env.ISERIES_DK_BOARD}}</td>
-<td>${{env.FTILE_DK_OFS_FIM_RELEASE_PAGE_URL}}</td>
+<td>Agilex® 7 FPGA I-Series Development Kit (2x R-Tile and 1xF-Tile)</td>
+<td>https://github.com/<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1</td>
 </tr>
 <tr>
-<td>${{env.AGX5_MODULAR}}</td>
-<td>${{env.FTILE_DK_OFS_FIM_RELEASE_PAGE_URL}}</td>
+<td>Agilex® 5 FPGA E-Series 065B Modular Development Kit</td>
+<td>https://github.com/<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>/ofs-agx7-pcie-attach/releases/tag/ofs-2026.1-1</td>
 </tr>
 </tbody>
 </table>
@@ -4317,15 +4317,15 @@ flowchart TB
 <h4 id="122-host-server-kernel-and-grub-configuration">1.2.2 Host Server Kernel and GRUB Configuration<a class="headerlink" href="#122-host-server-kernel-and-grub-configuration" title="Permanent link">¶</a></h4>
 <p>While many host Linux kernel and OS distributions may work with this design, only the following configuration(s) have been tested. You will need to download and install the OS on your host of choice; we will build the required kernel alongside the Linux <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> driver set.</p>
 <ul>
-<li>OS: ${{env.FTILE_DK_HOST_OS_L}}</li>
-<li>Kernel: ${{env.FTILE_DK_KERNEL_VER_S}}</li>
+<li>OS: RedHat® Enterprise Linux® (RHEL) 9.4</li>
+<li>Kernel: 5.14.0-dfl</li>
 </ul>
 <h3 id="20-ofs-software-overview">2.0 <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Software Overview<a class="headerlink" href="#20-ofs-software-overview" title="Permanent link">¶</a></h3>
 <p>The responsibility of the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> kernel drivers is to act as the lowest software layer in the FPGA software stack, providing a minimalist driver implementation between the host software and functionality that has been implemented on the development platform. This leaves the implementation of IP-specific software in user-land, not the kernel. The <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> software stack also provides a mechanism for interface and feature discovery of FPGA platforms.</p>
 <p>The <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> is a software framework for managing and accessing programmable accelerators (FPGAs). It consists of a collection of libraries and tools to facilitate the development of software applications and accelerators. The <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> resides exclusively in user-space, and can be found on the <a href="https://github.com/OFS/opae-sdk"><abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> Github</a>.</p>
 <p>The <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> drivers decompose implemented functionality, including external <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> features such as HSSI, EMIF and SPI, into sets of individual Device Features. Each Device Feature has its associated Device Feature Header (DFH), which enables a uniform discovery mechanism by software. A set of Device Features are exposed through the host interface in a Device Feature List (<abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr>). The <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> drivers discover and "walk" the Device Features in a Device Feature List and associate each Device Feature with its matching kernel driver.</p>
 <p>In this way the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> software provides a clean and extensible framework for the creation and integration of additional functionalities and their features.</p>
-<p><em>Note: A deeper dive on available SW APIs and programming model is available in the <a href="https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/common/reference_manual/ofs_sw/mnl_sw_ofs/">Software Reference Manual: Open FPGA Stack</a>, on <a href="https://docs.kernel.org/fpga/dfl.html?highlight=fpga">kernel.org</a>, and through the <a href="https://github.com/OFS/linux-dfl/wiki">Linux <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> wiki pages</a>.</em></p>
+<p><em>Note: A deeper dive on available SW APIs and programming model is available in the <a href="https://ofs.github.io/ofs-2026.1-1/hw/common/reference_manual/ofs_sw/mnl_sw_ofs/">Software Reference Manual: Open FPGA Stack</a>, on <a href="https://docs.kernel.org/fpga/dfl.html?highlight=fpga">kernel.org</a>, and through the <a href="https://github.com/OFS/linux-dfl/wiki">Linux <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> wiki pages</a>.</em></p>
 <h2 id="30-ofs-dfl-kernel-drivers">3.0 <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> Kernel Drivers<a class="headerlink" href="#30-ofs-dfl-kernel-drivers" title="Permanent link">¶</a></h2>
 <p><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> driver software provides the bottom-most API to FPGA platforms. Libraries such as OPAE and frameworks like DPDK are consumers of the APIs provided by <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>. Applications may be built on top of these frameworks and libraries. The <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> software does not cover any out-of-band management interfaces. <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> driver software is designed to be extendable, flexible, and provide for bare-metal and virtualized functionality. An in depth look at the various aspects of the driver architecture such as the API, an explanation of the <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> framework, and instructions on how to port <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> driver patches to other kernel distributions can be found on <a href="https://github.com/OPAE/linux-dfl/wiki">https://github.com/OPAE/linux-dfl/wiki</a>.</p>
 <p>An in-depth review of the Linux device driver architecture can be found on <a href="https://opae.github.io/latest/docs/drv_arch/drv_arch.html">opae.github.io</a>.</p>
@@ -4335,11 +4335,11 @@ flowchart TB
 <p>This installation process assumes the user has access to an internet connection to clone specific GitHub repositories, and to satisfy package dependencies.</p>
 <ol>
 <li>
-<p>It is recommended you lock your Red Hat release version to ${{env.FTILE_DK_REDHAT_MAJOR_VERSION}}.${{env.FTILE_DK_REDHAT_MINOR_VERSION}} to prevent accidental upgrades. Update installed system packages to their latest versions. We need to enable the code-ready-builder and EPEL repositories.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>subscription-manager<span class="w"> </span>release<span class="w"> </span>--set<span class="o">=</span><span class="si">${</span><span class="p">{env.FTILE_DK_REDHAT_MAJOR_VERSION</span><span class="si">}</span><span class="o">}</span>.<span class="si">${</span><span class="p">{env.FTILE_DK_REDHAT_MINOR_VERSION</span><span class="si">}</span><span class="o">}</span>
+<p>It is recommended you lock your Red Hat release version to 9.4 to prevent accidental upgrades. Update installed system packages to their latest versions. We need to enable the code-ready-builder and EPEL repositories.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>subscription-manager<span class="w"> </span>release<span class="w"> </span>--set<span class="o">=</span><span class="m">9</span>.4
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>update
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>subscription-manager<span class="w"> </span>repos<span class="w"> </span>--enable<span class="w"> </span>codeready-builder-for-rhel-<span class="si">${</span><span class="p">{env.FTILE_DK_REDHAT_MAJOR_VERSION</span><span class="si">}</span><span class="o">}</span>-x86_64-rpms
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>https://dl.fedoraproject.org/pub/epel/epel-release-latest-<span class="si">${</span><span class="p">{env.FTILE_DK_REDHAT_MAJOR_VERSION</span><span class="si">}</span><span class="o">}</span>.noarch.rpm
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>subscription-manager<span class="w"> </span>repos<span class="w"> </span>--enable<span class="w"> </span>codeready-builder-for-rhel-9-x86_64-rpms
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
 </code></pre></div>
 </li>
 <li>
@@ -4357,14 +4357,14 @@ flowchart TB
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>--user<span class="w"> </span>pybind11<span class="w"> </span>setuptools
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c1"># Check that required kernel files are installed. Requires a reboot after</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>kernel-<span class="si">${</span><span class="p">{env.ISERIES_DK_KERNEL_VER_L</span><span class="si">}</span><span class="o">}</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>kernel-devel-<span class="si">${</span><span class="p">{env.ISERIES_DK_KERNEL_VER_L</span><span class="si">}</span><span class="o">}</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>kernel-devel-matched-<span class="si">${</span><span class="p">{env.ISERIES_DK_KERNEL_VER_L</span><span class="si">}</span><span class="o">}</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>kernel-headers-<span class="si">${</span><span class="p">{env.ISERIES_DK_KERNEL_VER_L</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>kernel-5.14.0-427.42.1.el9_4.x86_64
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>kernel-devel-5.14.0-427.42.1.el9_4.x86_64
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>kernel-devel-matched-5.14.0-427.42.1.el9_4.x86_64
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>kernel-headers-5.14.0-427.42.1.el9_4.x86_64
 <a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
 <a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>sudo<span class="w"> </span>grubby<span class="w"> </span>--default-kernel
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="c1"># This should be set to ${{env.ISERIES_DK_KERNEL_VER_L}}$. If not, change with the following:</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>sudo<span class="w"> </span>grubby<span class="w"> </span>--default-kernel<span class="w"> </span>/boot/vmlinuz-<span class="si">${</span><span class="p">{env.ISERIES_DK_KERNEL_VER_L</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="c1"># This should be set to 5.14.0-427.42.1.el9_4.x86_64$. If not, change with the following:</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>sudo<span class="w"> </span>grubby<span class="w"> </span>--default-kernel<span class="w"> </span>/boot/vmlinuz-5.14.0-427.42.1.el9_4.x86_64
 <a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
 <a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>sudo<span class="w"> </span>reboot
 </code></pre></div>
@@ -4380,16 +4380,16 @@ flowchart TB
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mkdir<span class="w"> </span>/home/OFS/
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>/home/OFS/
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>git<span class="w"> </span>init
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="si">${</span><span class="p">{env.FTILE_DK_LINUX_DFL_REPO_URL</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/OFS/linux-dfl-backport
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">cd</span><span class="w"> </span>/home/OFS/linux-dfl-backport
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>git<span class="w"> </span>checkout<span class="w"> </span>tags/<span class="si">${</span><span class="p">{env.FTILE_DK_LINUX_DFL_TAG</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>git<span class="w"> </span>checkout<span class="w"> </span>tags/intel-1.12.0-3
 </code></pre></div>
 <p><em>Note: The linux-dfl repository is roughly 5 GB in size.</em></p>
 </li>
 <li>
 <p>Verify that the correct tag/branch have been checked out.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>describe<span class="w"> </span>--tags
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="si">${</span><span class="p">{env.FTILE_DK_LINUX_DFL_TAG</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>intel-1.12.0-3
 </code></pre></div>
 <p><em>Note: If two different tagged releases are tied to the same commit, running git describe tags may report the other release's tag. This is why the match is made explicit.</em></p>
 </li>
@@ -4407,8 +4407,8 @@ flowchart TB
 </code></pre></div>
 </li>
 <li>
-<p>Verify the <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> drivers have been successfully installed by reading version information directly from <code>/lib/modules</code>. Recall that the name of the kernel built as a part of this section is ${{env.FTILE_DK_KERNEL_VER_BASE}}-dfl. If the user set a different name for their kernel, change this path as needed:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span>/usr/lib/modules/<span class="si">${</span><span class="p">{env.ISERIES_DK_KERNEL_VER_L</span><span class="si">}</span><span class="o">}</span>/extra/
+<p>Verify the <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> drivers have been successfully installed by reading version information directly from <code>/lib/modules</code>. Recall that the name of the kernel built as a part of this section is 5.14.0-dfl. If the user set a different name for their kernel, change this path as needed:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span>/usr/lib/modules/5.14.0-427.42.1.el9_4.x86_64/extra/
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ls
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>8250_dfl.ko.xz<span class="w">        </span>dfl-n3000-nios.ko.xz<span class="w">       </span>intel-m10-bmc-log.ko.xz<span class="w">         </span>qsfp-mem-platform.ko.xz
@@ -4462,7 +4462,7 @@ flowchart TB
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># after reboot</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>cat<span class="w"> </span>/proc/cmdline
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="nv">BOOT_IMAGE</span><span class="o">=(</span>hd0,gpt3<span class="o">)</span>/vmlinuz-<span class="si">${</span><span class="p">{env.ISERIES_DK_KERNEL_VER_L</span><span class="si">}</span><span class="o">}</span><span class="w"> </span>...<span class="w"> </span>rhgb<span class="w"> </span>quiet<span class="w"> </span><span class="nv">intel_iommu</span><span class="o">=</span>on<span class="w"> </span><span class="nv">pcie</span><span class="o">=</span>realloc<span class="w"> </span><span class="nv">hugepagesz</span><span class="o">=</span>2M<span class="w"> </span><span class="nv">hugepages</span><span class="o">=</span><span class="m">200</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="nv">BOOT_IMAGE</span><span class="o">=(</span>hd0,gpt3<span class="o">)</span>/vmlinuz-5.14.0-427.42.1.el9_4.x86_64<span class="w"> </span>...<span class="w"> </span>rhgb<span class="w"> </span>quiet<span class="w"> </span><span class="nv">intel_iommu</span><span class="o">=</span>on<span class="w"> </span><span class="nv">pcie</span><span class="o">=</span>realloc<span class="w"> </span><span class="nv">hugepagesz</span><span class="o">=</span>2M<span class="w"> </span><span class="nv">hugepages</span><span class="o">=</span><span class="m">200</span>
 </code></pre></div>
 <p><em>Note: If you wish to instead set hugepages on a per session basis, you can perform the following steps. These settings will be lost on reboot.</em></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>/mnt/huge<span class="w"> </span>
@@ -4485,16 +4485,16 @@ flowchart TB
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
 <a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># Double check the new kernel is your boot target</span>
 <a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>sudo<span class="w"> </span>grubby<span class="w"> </span>--default-kernel
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>/boot/vmlinuz-<span class="si">${</span><span class="p">{env.ISERIES_DK_KERNEL_VER_L</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>/boot/vmlinuz-5.14.0-427.42.1.el9_4.x86_64
 <a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
 <a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="c1"># If not, set the new kernel as your default boot target</span>
-<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>sudo<span class="w"> </span>grubby<span class="w"> </span>--set-default<span class="w"> </span>/boot/vmlinuz-<span class="si">${</span><span class="p">{env.ISERIES_DK_KERNEL_VER_L</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>sudo<span class="w"> </span>grubby<span class="w"> </span>--set-default<span class="w"> </span>/boot/vmlinuz-5.14.0-427.42.1.el9_4.x86_64
 <a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>sudo<span class="w"> </span>reboot
 </code></pre></div>
 <p>Continue from step 5 of <a href="#32-building-and-installing-the-ofs-dfl-backport-kernel-drivers-from-source">Section 3.2 Building and Installing the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> Backport Kernel Drivers from Source</a>.</p>
 <h2 id="40-opae-software-development-kit">4.0 OPAE Software Development Kit<a class="headerlink" href="#40-opae-software-development-kit" title="Permanent link">¶</a></h2>
 <p>The <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> software stack sits in user space on top of the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> kernel drivers. It is a common software infrastructure layer that simplifies and streamlines integration of programmable accelerators such as FPGAs into software applications and environments. OPAE consists of a set of drivers, user-space libraries, and tools to discover, enumerate, share, query, access, manipulate, and reconfigure programmable accelerators. OPAE is designed to support a layered, common programming model across different platforms and devices. To learn more about OPAE, its documentation, code samples, an explanation of the available tools, and an overview of the software architecture, visit <a href="https://opae.github.io/latest/index.html">opae.github.io</a>.</p>
-<p>The <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> source code is contained within a single GitHub repository hosted at the <a href="https://github.com/OFS/opae-sdk/releases/tag/${{env.FTILE_DK_OPAE_TAG}}">OPAE Github</a>. This repository is open source and does not require any permissions to access.</p>
+<p>The <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> source code is contained within a single GitHub repository hosted at the <a href="https://github.com/OFS/opae-sdk/releases/tag/2.14.0-3">OPAE Github</a>. This repository is open source and does not require any permissions to access.</p>
 <p>You can choose to install the <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> by either using pre-built binaries created for the <abbr title="Best Known Configuration, The exact hardware configuration Intel has optimized and validated the solution against.">BKC</abbr> OS, or by building them on your local server. If you decide to use the pre-built packages available on your chosen platform's release page, skip to section <a href="#44-installing-the-opae-sdk-with-pre-built-packages">4.3 Installing the <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> with Pre-built Packages</a>. Regardless of your choice you will need to follow the steps in this section to prepare your server for installation.</p>
 <h3 id="41-opae-sdk-installation-environment-setup">4.1 <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> Installation Environment Setup<a class="headerlink" href="#41-opae-sdk-installation-environment-setup" title="Permanent link">¶</a></h3>
 <p>This installation process assumes you have access to an internet connection to pull specific GitHub repositories, and to satisfy package dependencies.</p>
@@ -4543,11 +4543,11 @@ flowchart TB
 </table>
 <ol>
 <li>
-<p>Lock your RHEL installation to ${{env.ISERIES_DK_HOST_OS_S}} and enable the ncessary repositories. If you have already completed these steps from <a href="#31-ofs-dfl-backport-kernel-driver-installation-environment-setup">3.1 <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> Backport Kernel Driver Installation Environment Setup</a> you can skip them here.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>subscription-manager<span class="w"> </span>release<span class="w"> </span>--set<span class="o">=</span><span class="si">${</span><span class="p">{env.FTILE_DK_REDHAT_MAJOR_VERSION</span><span class="si">}</span><span class="o">}</span>.<span class="si">${</span><span class="p">{env.FTILE_DK_REDHAT_MINOR_VERSION</span><span class="si">}</span><span class="o">}</span>
+<p>Lock your RHEL installation to RHEL 9.4 and enable the ncessary repositories. If you have already completed these steps from <a href="#31-ofs-dfl-backport-kernel-driver-installation-environment-setup">3.1 <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> Backport Kernel Driver Installation Environment Setup</a> you can skip them here.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>subscription-manager<span class="w"> </span>release<span class="w"> </span>--set<span class="o">=</span><span class="m">9</span>.4
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>update
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>subscription-manager<span class="w"> </span>repos<span class="w"> </span>--enable<span class="w"> </span>codeready-builder-for-rhel-<span class="si">${</span><span class="p">{env.FTILE_DK_REDHAT_MAJOR_VERSION</span><span class="si">}</span><span class="o">}</span>-x86_64-rpms
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>https://dl.fedoraproject.org/pub/epel/epel-release-latest-<span class="si">${</span><span class="p">{env.FTILE_DK_REDHAT_MAJOR_VERSION</span><span class="si">}</span><span class="o">}</span>.noarch.rpm
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>subscription-manager<span class="w"> </span>repos<span class="w"> </span>--enable<span class="w"> </span>codeready-builder-for-rhel-9-x86_64-rpms
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
 </code></pre></div>
 </li>
 <li>
@@ -4559,15 +4559,15 @@ flowchart TB
 <p>Initialize an empty git repository and clone the tagged <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> source code.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nb">cd</span><span class="w"> </span>/home/OFS/
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>git<span class="w"> </span>init
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="si">${</span><span class="p">{env.FTILE_DK_OPAE_SDK_REPO_URL</span><span class="si">}</span><span class="o">}</span><span class="w"> </span>opae-sdk
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/OFS/opae-sdk<span class="w"> </span>opae-sdk
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nb">cd</span><span class="w"> </span>/home/OFS/opae-sdk
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>git<span class="w"> </span>checkout<span class="w"> </span>tags/<span class="si">${</span><span class="p">{env.FTILE_DK_OPAE_TAG</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>git<span class="w"> </span>checkout<span class="w"> </span>tags/2.14.0-3
 </code></pre></div>
 </li>
 <li>
 <p>Verify that the correct tag/branch have been checkout out.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>git<span class="w"> </span>describe<span class="w"> </span>--tags
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="si">${</span><span class="p">{env.FTILE_DK_OPAE_TAG</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="m">2</span>.14.0-3
 </code></pre></div>
 </li>
 <li>

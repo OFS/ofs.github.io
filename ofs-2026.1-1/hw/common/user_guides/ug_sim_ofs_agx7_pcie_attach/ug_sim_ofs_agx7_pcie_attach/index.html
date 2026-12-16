@@ -5400,9 +5400,9 @@
 </table>
 <h2 id="1-overview"><strong>1 Overview</strong><a class="headerlink" href="#1-overview" title="Permanent link">¶</a></h2>
 <h3 id="11-about-this-document"><strong>1.1 About this Document</strong><a class="headerlink" href="#11-about-this-document" title="Permanent link">¶</a></h3>
-<p>This document serves as a set-up and user guide for the <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> simulation tool using Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) for ${{env.N6001_DEVICE}}s PCIe Attach and the ${{env.FTILE_DK_BOARD}}. After reviewing the document, you will be able to:</p>
+<p>This document serves as a set-up and user guide for the <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> simulation tool using Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) for Agilex® 7 FPGAs PCIe Attach and the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile). After reviewing the document, you will be able to:</p>
 <blockquote>
-<p><strong>Note:</strong> <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> simulation is not supported for <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> designs using R-Tile devices, such as the ${{env.ISERIES_DK_BOARD}}.</p>
+<p><strong>Note:</strong> <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> simulation is not supported for <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> designs using R-Tile devices, such as the Agilex® 7 FPGA I-Series Development Kit (2x R-Tile and 1xF-Tile).</p>
 </blockquote>
 <ul>
 <li>Set-up the <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> verification tool suite</li>
@@ -5413,7 +5413,7 @@
 <p><br></p>
 <blockquote>
 <p><strong><em>NOTE:</em></strong>  </p>
-<p><strong>This guide uses the ${{env.N6001_BOARD}} as the platform for all example steps. Additionally, this guide and the example steps can be used with other platforms, such as the ${{env.FTILE_DK_BOARD}}.</strong> 
+<p><strong>This guide uses the Silicom N6011 SmartNIC Platform as the platform for all example steps. Additionally, this guide and the example steps can be used with other platforms, such as the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile).</strong> 
 </p>
 </blockquote>
 <h2 id="2-introduction-to-uvm"><strong>2 Introduction to <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr></strong><a class="headerlink" href="#2-introduction-to-uvm" title="Permanent link">¶</a></h2>
@@ -5440,12 +5440,12 @@
 <h2 id="4-ofs-testbench-architecture"><strong>4 <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Testbench Architecture</strong><a class="headerlink" href="#4-ofs-testbench-architecture" title="Permanent link">¶</a></h2>
 <h3 id="41-overview"><strong>4.1 Overview</strong><a class="headerlink" href="#41-overview" title="Permanent link">¶</a></h3>
 <p><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> (Open FPGA Stack) provides a <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> (Universal Verification Methodology) environment for the <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> with a modular, reusable, and scalable testbench structure via an API framework.</p>
-<p>The framework consists of a <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Testbench which is <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> compliant and integrates third party VIPs from Synopsys for PCI Express, ${{env.COMMON_ARM_AXI}}${{env.COMMON_ARM_AXI}}-Streaming interface and ${{env.COMMON_ARM_AXI}}-Memory Mapped interface for comprehensive verification. The user will need to acquire licenses for these VIPs to use this Testbench. <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> RAL(Register Abstraction Level) is used for CSR (Command and Status Registers) verification. </p>
+<p>The framework consists of a <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Testbench which is <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> compliant and integrates third party VIPs from Synopsys for PCI Express, Arm® AMBA® 4 AXI4Arm® AMBA® 4 AXI4-Streaming interface and Arm® AMBA® 4 AXI4-Memory Mapped interface for comprehensive verification. The user will need to acquire licenses for these VIPs to use this Testbench. <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> RAL(Register Abstraction Level) is used for CSR (Command and Status Registers) verification. </p>
 <p>The qualified verification IPs will help to detect incorrect protocol behavior, help to focus on <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> features and accelerate the verification process.</p>
 <p>Verification components include:</p>
 <div class="highlight"><pre><span></span><code>• FIM monitor to detect correct design behavior
 • FIM assertions for signal level integrity testing
-• Arm AMBA ${{env.COMMON_ARM_AXI}} scoreboards to check data integrity
+• Arm AMBA Arm® AMBA® 4 AXI4 scoreboards to check data integrity
 • FIM coverage to collect functional data
 </code></pre></div>
 <h3 id="42-base-fim-dut"><strong>4.2 Base <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> DUT</strong><a class="headerlink" href="#42-base-fim-dut" title="Permanent link">¶</a></h3>
@@ -5479,13 +5479,13 @@
 <h4 id="43132-axi-streaming-vip-monitors"><strong>4.3.1.3.2 AXI-Streaming VIP Monitors</strong><a class="headerlink" href="#43132-axi-streaming-vip-monitors" title="Permanent link">¶</a></h4>
 <p>This is Synopsys Licensed AXI streaming interface Verification IP used as a Passive Agent to monitor AXI-ST links at various points. Please refer to Figure 3 to see all the AXI-ST monitors connected to different modules.</p>
 <h4 id="43133-axi4-memory-mapped-vip-monitors"><strong>4.3.1.3.3 AXI4-Memory Mapped VIP Monitors</strong><a class="headerlink" href="#43133-axi4-memory-mapped-vip-monitors" title="Permanent link">¶</a></h4>
-<p>This is Synopsys Licensed ${{env.COMMON_ARM_AXI}} memory mapped interface Verification IP used in passive mode to observe memory requests. For each master-slave pair, the verification environment has a VIP instantiated in passive mode for monitoring protocol violations and performing data integrity checks.</p>
+<p>This is Synopsys Licensed Arm® AMBA® 4 AXI4 memory mapped interface Verification IP used in passive mode to observe memory requests. For each master-slave pair, the verification environment has a VIP instantiated in passive mode for monitoring protocol violations and performing data integrity checks.</p>
 <h4 id="43134-axi4-lite-vip-monitors"><strong>4.3.1.3.4 AXI4-Lite VIP Monitors</strong><a class="headerlink" href="#43134-axi4-lite-vip-monitors" title="Permanent link">¶</a></h4>
-<p>This is Synopsys Licensed ${{env.COMMON_ARM_AXI}} Lite interface Verification IP used in passive mode to observe <abbr title="Memory Mapped Input/Output, Users may map and access both control registers and system memory buffers with accelerators.">MMIO</abbr> requests. For each master-slave pair, the verification environment has a VIP instantiated in passive mode for monitoring protocol violations and perfoming data integrity checks. Please refer to Figure 3 to see all the ${{env.COMMON_ARM_AXI}}-Lite monitors connected to different modules.</p>
+<p>This is Synopsys Licensed Arm® AMBA® 4 AXI4 Lite interface Verification IP used in passive mode to observe <abbr title="Memory Mapped Input/Output, Users may map and access both control registers and system memory buffers with accelerators.">MMIO</abbr> requests. For each master-slave pair, the verification environment has a VIP instantiated in passive mode for monitoring protocol violations and perfoming data integrity checks. Please refer to Figure 3 to see all the Arm® AMBA® 4 AXI4-Lite monitors connected to different modules.</p>
 <h4 id="43135-axi4-lite-vip-as-pmci-master"><strong>4.3.1.3.5 AXI4-Lite VIP as PMCI Master</strong><a class="headerlink" href="#43135-axi4-lite-vip-as-pmci-master" title="Permanent link">¶</a></h4>
-<p>This is Synopsys Licensed ${{env.COMMON_ARM_AXI}} Lite interface Verification IP used to drive and observe <abbr title="Memory Mapped Input/Output, Users may map and access both control registers and system memory buffers with accelerators.">MMIO</abbr> requests as PMCI master. For each master-slave pair, the verification environment has a VIP instantiated in active mode and includes a sequencer to generate <abbr title="Memory Mapped Input/Output, Users may map and access both control registers and system memory buffers with accelerators.">MMIO</abbr> requests, driver to drive these requests on AXI-4 Lite interface to BPF and a monitor for observing protocol violations and data integrity checks. </p>
+<p>This is Synopsys Licensed Arm® AMBA® 4 AXI4 Lite interface Verification IP used to drive and observe <abbr title="Memory Mapped Input/Output, Users may map and access both control registers and system memory buffers with accelerators.">MMIO</abbr> requests as PMCI master. For each master-slave pair, the verification environment has a VIP instantiated in active mode and includes a sequencer to generate <abbr title="Memory Mapped Input/Output, Users may map and access both control registers and system memory buffers with accelerators.">MMIO</abbr> requests, driver to drive these requests on AXI-4 Lite interface to BPF and a monitor for observing protocol violations and data integrity checks. </p>
 <h3 id="4314-axi4-s-scoreboard"><strong>4.3.1.4 AXI4-S Scoreboard</strong><a class="headerlink" href="#4314-axi4-s-scoreboard" title="Permanent link">¶</a></h3>
-<p>The ${{env.COMMON_ARM_AXI}}-S scoreboard checks data integrity of source and sink components. It has input transactions from VIP monitors and a TLP to AXI converter for PCIe TLP packets. It makes sure the valid TLPs or AXI transactions are not missed while traversing from Host to <abbr title="Accelerator Functional Unit, Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region">AFU</abbr> and reverse. The scoreboard will be disabled for error testing especially for invalid TLP requests and UR responses.</p>
+<p>The Arm® AMBA® 4 AXI4-S scoreboard checks data integrity of source and sink components. It has input transactions from VIP monitors and a TLP to AXI converter for PCIe TLP packets. It makes sure the valid TLPs or AXI transactions are not missed while traversing from Host to <abbr title="Accelerator Functional Unit, Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region">AFU</abbr> and reverse. The scoreboard will be disabled for error testing especially for invalid TLP requests and UR responses.</p>
 <h3 id="4315-virtual-sequencer"><strong>4.3.1.5 Virtual Sequencer</strong><a class="headerlink" href="#4315-virtual-sequencer" title="Permanent link">¶</a></h3>
 <p>The virtual sequencer is the top-level sequencer which controls Enumeration, <abbr title="Memory Mapped Input/Output, Users may map and access both control registers and system memory buffers with accelerators.">MMIO</abbr> Requests, downstream and Upstream traffic as well as HSSI and Memory transactions. It makes sure that the transactions are ordered correctly as per the design specification while running a <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> test simulation.</p>
 <h3 id="4316-fim-monitor"><strong>4.3.1.6 <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Monitor</strong><a class="headerlink" href="#4316-fim-monitor" title="Permanent link">¶</a></h3>
@@ -5510,11 +5510,11 @@
 <tbody>
 <tr>
 <td>Quartus® Prime Pro</td>
-<td>Quartus® Prime Pro ${{env.N6001_QUARTUS_PRO_VER_S}}</td>
+<td>Quartus® Prime Pro 26.1</td>
 </tr>
 <tr>
 <td>Simulator</td>
-<td>${{env.N6001_SIM_VCS_VER_L}} or newer for <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> simulation of top level <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr></td>
+<td>Synopsys VCS U-2023.03-SP2-1 or newer for <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> simulation of top level <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr></td>
 </tr>
 </tbody>
 </table>
@@ -5522,8 +5522,8 @@
 <p>Retrieve <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> repositories.</p>
 <p>The <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> source code is included in the OTCShare GitHub repository. Create a new directory to use as a clean starting point to store the retrieved files.  The following is a short description of each repository, followed by the git commands for cloning.  The instructions section uses the HTTPS git method for cloning repositories.  Cloning the repo using the HTTPS method requires a personal access token.  Please see this blog post for information about obtaining a personal access token <a href="https://github.blog/2020-12-15-token-authentication-requirements-for-git-operations/">Token authentication requirements for Git operations</a>.</p>
 <p>Navigate to location for storage of <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> source, create the top-level source directory and clone <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> repositories.</p>
-<div class="highlight"><pre><span></span><code>$ mkdir ${{env.N6001_OFS_FIM_RELEASE}}
-$ cd ${{env.N6001_OFS_FIM_RELEASE}}
+<div class="highlight"><pre><span></span><code>$ mkdir ofs-2026.1-1
+$ cd ofs-2026.1-1
 $ export OFS_BUILD_ROOT=$PWD
 $ git clone --recurse-submodules https://github.com/OFS/ofs-agx7-pcie-attach.git
 
@@ -5536,15 +5536,15 @@ remote: Enumerating objects:  ....
 Resolving deltas  ..., done.
 
 $ cd ofs-agx7-pcie-attach
-$ git checkout tags/${{env.N6001_OFS_FIM_TAG}}
+$ git checkout tags/ofs-2026.1-1
 </code></pre></div>
 <p>Verify that the correct tag/branch have been checked out        </p>
 <div class="highlight"><pre><span></span><code>$ git describe --tags
 
-$ ${{env.N6001_OFS_FIM_TAG}}
+$ ofs-2026.1-1
 </code></pre></div>
 <h2 id="52-license-requirements"><strong>5.2 License Requirements</strong><a class="headerlink" href="#52-license-requirements" title="Permanent link">¶</a></h2>
-<p>The <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Testbench is <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> compliant and integrates third party VIP's from Synopsys for PCI Express, ${{env.COMMON_ARM_AXI}}${{env.COMMON_ARM_AXI}}-Streaming interface and ${{env.COMMON_ARM_AXI}}-Memory Mapped interface for comprehensive verification. The user will need to acquire licenses for these VIPs to use this <abbr title="Testbench, Testbench or Verification Environment is used to check the functional correctness of the Design Under Test (DUT) by generating and driving a predefined input sequence to a design, capturing the design output and comparing with-respect-to expected output.">TB</abbr>. <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> RAL (Register Abstraction Layer) is used for CSR Verification.</p>
+<p>The <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Testbench is <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> compliant and integrates third party VIP's from Synopsys for PCI Express, Arm® AMBA® 4 AXI4Arm® AMBA® 4 AXI4-Streaming interface and Arm® AMBA® 4 AXI4-Memory Mapped interface for comprehensive verification. The user will need to acquire licenses for these VIPs to use this <abbr title="Testbench, Testbench or Verification Environment is used to check the functional correctness of the Design Under Test (DUT) by generating and driving a predefined input sequence to a design, capturing the design output and comparing with-respect-to expected output.">TB</abbr>. <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> RAL (Register Abstraction Layer) is used for CSR Verification.</p>
 <p>The Qualified Verification IPs will help to detect incorrect protocol behavior easily, help to focus on <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> features and accelerate the verification process.</p>
 <div class="highlight"><pre><span></span><code>• VCS &amp; DVE
 • SNPS-Assertions
@@ -5562,13 +5562,13 @@ $ ${{env.N6001_OFS_FIM_TAG}}
 <h2 id="53-software-tools-requirements"><strong>5.3 Software Tools Requirements</strong><a class="headerlink" href="#53-software-tools-requirements" title="Permanent link">¶</a></h2>
 <p>The following tools are required for successful <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> set-up</p>
 <ul>
-<li>Python ${{env.N6001_PYTHON_VER}}</li>
-<li>${{env.N6001_SIM_UVM_PCIE}}</li>
-<li>${{env.N6001_SIM_UVM_LIC}} <br>
+<li>Python 3.8.10</li>
+<li>Synopsys PCIE and AMBA AXI <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> VIP V-2024.03D License</li>
+<li>Synopsys Verdi U-2023.03-SP2-1 License <br>
     Note: Makefile can be modified to use DVE instead of Verdi</li>
 </ul>
 <ul>
-<li>${{env.N6001_SIM_UVM_LIC_VCS}} </li>
+<li>VCS U-2023.03-SP2-1 License </li>
 </ul>
 <h2 id="54-creating-a-software-tools-script"><strong>5.4 Creating a Software Tools Script</strong><a class="headerlink" href="#54-creating-a-software-tools-script" title="Permanent link">¶</a></h2>
 <p>The <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> tool set-up is best done by creating a simple set-up script so all applicable tools are sourced before running the tests.</p>
@@ -5584,7 +5584,7 @@ export OFS_ROOTDIR=&lt;user_path&gt;/ofs-agx7-pcie-attach
 export WORKDIR=$OFS_ROOTDIR
 </code></pre></div>
 <h2 id="quartus-tools">Quartus Tools<a class="headerlink" href="#quartus-tools" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code>export QUARTUS_HOME=&lt;user_path&gt;/altera_pro/${{env.N6001_QUARTUS_PRO_VER_S}}/quartus
+<div class="highlight"><pre><span></span><code>export QUARTUS_HOME=&lt;user_path&gt;/altera_pro/26.1/quartus
 export QUARTUS_ROOTDIR=$QUARTUS_HOME
 export QUARTUS_INSTALL_DIR=$QUARTUS_ROOTDIR
 export QUARTUS_ROOTDIR_OVERRIDE=$QUARTUS_ROOTDIR
@@ -5593,12 +5593,12 @@ export QSYS_ROOTDIR=$QUARTUS_ROOTDIR/../qsys/bin
 export PATH=$QUARTUS_HOME/bin:$QUARTUS_HOME/qsys/bin:$QUARTUS_HOME/sopc_builder/bin/:$PATH
 </code></pre></div>
 <h2 id="synopsys-verification-tools">Synopsys Verification Tools<a class="headerlink" href="#synopsys-verification-tools" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code>export DESIGNWARE_HOME=&lt;user_path&gt;/synopsys/vip_common/${{env.N6001_DESIGNWARE_VER}}
+<div class="highlight"><pre><span></span><code>export DESIGNWARE_HOME=&lt;user_path&gt;/synopsys/vip_common/vip_V-2024.03D
 export PATH=$DESIGNWARE_HOME/bin:$PATH
-export UVM_HOME=&lt;user_path&gt;/synopsys/vcsmx/${{env.N6001_SIM_VCS_VER_S}}/linux64/rhel/etc/uvm
+export UVM_HOME=&lt;user_path&gt;/synopsys/vcsmx/U-2023.03-SP2-1/linux64/rhel/etc/uvm
 export VCS_TARGET_ARCH=linux64
 export VMR_MODE_FLAG=64
-export VCS_HOME=&lt;user_path&gt;/synopsys/vcsmx/${{env.N6001_SIM_VCS_VER_S}}/linux64/rhel
+export VCS_HOME=&lt;user_path&gt;/synopsys/vcsmx/U-2023.03-SP2-1/linux64/rhel
 export PATH=$VCS_HOME/bin:$PATH
 export VERDIR=$OFS_ROOTDIR/verification
 export VIPDIR=$VERDIR
@@ -6428,12 +6428,12 @@ MSI Generation is verified via PBA mechanism by masking and unmasking interrupt 
 <p><br><br></p>
 <p>The next section describes how to compile and build the <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> environment prior to running each <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> test and analyinsg the results in the log files </p>
 <h2 id="64-ip-compile"><strong>6.4 IP Compile</strong><a class="headerlink" href="#64-ip-compile" title="Permanent link">¶</a></h2>
-<p>To compile all IPs for the Synopsys VCS simulater targetting the ${{env.N6001_BOARD}}:</p>
+<p>To compile all IPs for the Synopsys VCS simulater targetting the Silicom N6011 SmartNIC Platform:</p>
 <div class="highlight"><pre><span></span><code>    cd $VERDIR/scripts
 
     gmake -f Makefile_VCS.mk cmplib_adp
 </code></pre></div>
-<p>To compile all IPs for the Synopsys VCS simulater targetting the ${{env.FTILE_DK_BOARD}}:</p>
+<p>To compile all IPs for the Synopsys VCS simulater targetting the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile):</p>
 <div class="highlight"><pre><span></span><code>    cd $VERDIR/scripts
 
     gmake -f Makefile_VCS.mk cmplib_adp FTILE_SIM=1
@@ -6441,39 +6441,39 @@ MSI Generation is verified via PBA mechanism by masking and unmasking interrupt 
 <h2 id="65-rtl-test-bench-compile"><strong>6.5 RTL &amp; Test Bench Compile</strong><a class="headerlink" href="#65-rtl-test-bench-compile" title="Permanent link">¶</a></h2>
 <p>The RTL file list for compilation is located here: verification/scripts/rtl_comb.f</p>
 <p>The <abbr title="Testbench, Testbench or Verification Environment is used to check the functional correctness of the Design Under Test (DUT) by generating and driving a predefined input sequence to a design, capturing the design output and comparing with-respect-to expected output.">TB</abbr> file list for compilation is located here: verification/scripts/ver_list.f</p>
-<p>To compile RTL and Testbench for the Synopsys VCS simulater targetting the ${{env.N6001_BOARD}}:</p>
+<p>To compile RTL and Testbench for the Synopsys VCS simulater targetting the Silicom N6011 SmartNIC Platform:</p>
 <div class="highlight"><pre><span></span><code>    cd $VERDIR/scripts
 
     gmake -f Makefile_VCS.mk build_adp DUMP=1
 </code></pre></div>
-<p>To compile RTL and Testbench for the Synopsys VCS simulater targetting the ${{env.FTILE_DK_BOARD}}:</p>
+<p>To compile RTL and Testbench for the Synopsys VCS simulater targetting the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile):</p>
 <div class="highlight"><pre><span></span><code>    cd $VERDIR/scripts
 
     gmake -f Makefile_VCS.mk build_adp FTILE_SIM=1
 </code></pre></div>
 <h2 id="66-ip-and-rtl-test-bench-compile"><strong>6.6 IP and RTL &amp; Test Bench Compile</strong><a class="headerlink" href="#66-ip-and-rtl-test-bench-compile" title="Permanent link">¶</a></h2>
-<p>If the user wants to compile all IPs and RTL Testbench in one command for Synopsys VCS targetting the ${{env.N6001_BOARD}} then follow the procedure below</p>
+<p>If the user wants to compile all IPs and RTL Testbench in one command for Synopsys VCS targetting the Silicom N6011 SmartNIC Platform then follow the procedure below</p>
 <div class="highlight"><pre><span></span><code>    cd $VERDIR/scripts
 
     gmake -f Makefile_VCS.mk build_all
 </code></pre></div>
-<p>If the user wants to compile all IPs and RTL Testbench in one command for Synopsys VCS targetting the ${{env.FTILE_DK_BOARD}} then follow the procedure below</p>
+<p>If the user wants to compile all IPs and RTL Testbench in one command for Synopsys VCS targetting the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) then follow the procedure below</p>
 <div class="highlight"><pre><span></span><code>    cd $VERDIR/scripts
 
     gmake -f Makefile_VCS.mk build_all FTILE_SIM=1
 </code></pre></div>
 <h2 id="67-running-individual-testcases"><strong>6.7 Running Individual Testcases</strong><a class="headerlink" href="#67-running-individual-testcases" title="Permanent link">¶</a></h2>
-<p>To run a simulation for Synopsys VCS targetting the ${{env.N6001_BOARD}}:</p>
+<p>To run a simulation for Synopsys VCS targetting the Silicom N6011 SmartNIC Platform:</p>
 <div class="highlight"><pre><span></span><code>    cd $VERDIR/scripts
 
     gmake -f Makefile_VCS.mk run TESTNAME=ofs_mmio_test
 </code></pre></div>
-<p>To run a simulation for Synopsys VCS targetting the ${{env.FTILE_DK_BOARD}}:</p>
+<p>To run a simulation for Synopsys VCS targetting the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile):</p>
 <div class="highlight"><pre><span></span><code>    cd $VERDIR/scripts
 
     gmake -f Makefile_VCS.mk run TESTNAME=ofs_mmio_test FTILE_SIM=1
 </code></pre></div>
-<p>To dump the waveform, "DUMP=1" must be added into the command line for Synopsys VCS build and simulation targetting the ${{env.N6001_BOARD}}:</p>
+<p>To dump the waveform, "DUMP=1" must be added into the command line for Synopsys VCS build and simulation targetting the Silicom N6011 SmartNIC Platform:</p>
 <div class="highlight"><pre><span></span><code>    gmake -f Makefile_VCS.mk build_adp DUMP=1
 
     gmake -f Makefile_VCS.mk run TESTNAME=&lt;test_case_name&gt; DUMP=1
@@ -6481,7 +6481,7 @@ MSI Generation is verified via PBA mechanism by masking and unmasking interrupt 
 <p>Or</p>
 <div class="highlight"><pre><span></span><code>    gmake -f Makefile_VCS.mk build_run TESTNAME=&lt;test_case_name&gt; DUMP=1
 </code></pre></div>
-<p>To dump the waveform, "DUMP=1" must be added into the command line for Synopsys VCS build and simulation targetting the ${{env.FTILE_DK_BOARD}}:</p>
+<p>To dump the waveform, "DUMP=1" must be added into the command line for Synopsys VCS build and simulation targetting the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile):</p>
 <div class="highlight"><pre><span></span><code>    gmake -f Makefile_VCS.mk build_adp FTILE_SIM=1 DUMP=1
 
     gmake -f Makefile_VCS.mk run TESTNAME=&lt;test_case_name&gt; FTILE_SIM=1 DUMP=1
@@ -6493,8 +6493,8 @@ MSI Generation is verified via PBA mechanism by masking and unmasking interrupt 
 <table>
     <thead>
         <tr>
-            <th>Command (Synopsys VCS) for ${{env.N6001_MODEL}} *</th>
-            <th>Command (Synopsys VCS) for ${{env.FTILE_DK_MODEL}}</th>
+            <th>Command (Synopsys VCS) for n6010 *</th>
+            <th>Command (Synopsys VCS) for fseries-dk</th>
             <th>Details</th>
         </tr>
     </thead>
@@ -6526,15 +6526,15 @@ MSI Generation is verified via PBA mechanism by masking and unmasking interrupt 
 
 <p>Note: * For N6010, use flag DISABLE_EMIF=1 for the tests to run successfully </p>
 <h2 id="67-uvm-regression-test"><strong>6.7 <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> Regression Test</strong><a class="headerlink" href="#67-uvm-regression-test" title="Permanent link">¶</a></h2>
-<p>If the user wants to run the complete set of <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> tests in one command for VCS targetting the ${{env.N6001_BOARD}} then follow the procedure below</p>
+<p>If the user wants to run the complete set of <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> tests in one command for VCS targetting the Silicom N6011 SmartNIC Platform then follow the procedure below</p>
 <div class="highlight"><pre><span></span><code>cd $VERDIR/scripts
 
 python uvm_regress.py -l -n 8 -p adp -k &lt;pkg_name&gt; -s vcs -c none
 </code></pre></div>
-<p>If the user wants to run the complete set of <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> tests in one command for VCS targetting the ${{env.FTILE_DK_BOARD}} then follow the procedure below</p>
+<p>If the user wants to run the complete set of <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> tests in one command for VCS targetting the Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) then follow the procedure below</p>
 <div class="highlight"><pre><span></span><code>python uvm_regress.py -l -n 8 -p adp -k &lt;pkg_name&gt; -s vcs -c none -e -t ftile
 </code></pre></div>
-<p>Test Packages for ${{env.N6001_BOARD}} and ${{env.FTILE_DK_BOARD}} are listed below:</p>
+<p>Test Packages for Silicom N6011 SmartNIC Platform and Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) are listed below:</p>
 <div class="highlight"><pre><span></span><code>&lt;pkg_name&gt; :top_pkg (it contains two packages test_pkg + test_long_pkg)
            :test_pkg
            :test_long_pkg
@@ -6566,7 +6566,7 @@ python uvm_regress.py -l -n 8 -p adp -k &lt;pkg_name&gt; -s vcs -c none
 <div class="highlight"><pre><span></span><code>dve -full64 -vpd inter.vpd &amp;
 </code></pre></div>
 <h2 id="69-uvm-coverage-analysis"><strong>6.9 <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> Coverage Analysis</strong><a class="headerlink" href="#69-uvm-coverage-analysis" title="Permanent link">¶</a></h2>
-<p>For ${{env.N6001_BOARD}}</p>
+<p>For Silicom N6011 SmartNIC Platform</p>
 <p>The following command allows to run a single testcase with coverage enabled</p>
 <div class="highlight"><pre><span></span><code>    gmake -f Makefile_VCS.mk cmplib_adp &amp;&amp; gmake -f Makefile_VCS.mk build_adp DUMP=1 DEBUG=1 COV_FUNCTIONAL=1&amp;&amp; gmake -f Makefile_VCS.mk run TESTNAME=&lt;TESTCASE-NAME&gt; DUMP=1 DEBUG=1 COV_FUNCTIONAL=1 &amp;
 </code></pre></div>
@@ -6585,7 +6585,7 @@ To open DVE of a merged regression test, execute:
 
     dve -full64 -cov -covdir &lt;dirname.vdb&gt; &amp;
 </code></pre></div>
-<p>${{env.FTILE_DK_BOARD}}</p>
+<p>Agilex® 7 FPGA F-Series Development Kit (2x F-Tile)</p>
 <p>The following command allows to run a single testcase with coverage enabled</p>
 <div class="highlight"><pre><span></span><code>    gmake -f Makefile_VCS.mk cmplib_adp FTILE_SIM=1 &amp;&amp; gmake -f Makefile_VCS.mk build_adp FTILE_SIM=1 DUMP=1 DEBUG=1 COV_FUNCTIONAL=1&amp;&amp; gmake -f Makefile_VCS.mk run TESTNAME=&lt;TESTCASE-NAME&gt;  FTILE_SIM=1 DUMP=1 DEBUG=1 COV_FUNCTIONAL=1 &amp;
 </code></pre></div>

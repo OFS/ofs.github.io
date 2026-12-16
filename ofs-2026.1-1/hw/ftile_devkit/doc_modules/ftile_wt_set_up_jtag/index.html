@@ -3802,30 +3802,30 @@
 
   <h1>Ftile wt set up jtag</h1>
 
-<p>The ${{env.FTILE_DK_BOARD}} has an on-board FPGA Download Cable II module which is used to program the FPGA via <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr>.</p>
-<p>Perform the following steps to establish a <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> connection with the ${{env.FTILE_DK_MODEL}}.</p>
+<p>The Agilex® 7 FPGA F-Series Development Kit (2x F-Tile) has an on-board FPGA Download Cable II module which is used to program the FPGA via <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr>.</p>
+<p>Perform the following steps to establish a <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> connection with the fseries-dk.</p>
 <p>Pre-requisites:</p>
 <ul>
 <li>This walkthrough requires an <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Agilex® PCIe Attach deployment environment. Refer to the [Getting Started Guide: <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> for Agilex® 7 PCIe Attach FPGAs (F-Series Development Kit (2xF-Tile))] for instructions on setting up a deployment environment.</li>
 </ul>
 <ul>
-<li>This walkthrough requires a workstation with ${{env.FTILE_DK_QUARTUS_PRO_VER_L}} tools installed, specifically the <code>jtagconfig</code> tool.</li>
+<li>This walkthrough requires a workstation with Quartus Prime Pro Version 26.1 tools installed, specifically the <code>jtagconfig</code> tool.</li>
 </ul>
 <p>Steps:</p>
 <ol>
 <li>
 <p>Refer to the following figure for Steps 2 and 3.</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/agilex_ftile_dev_kit.png" data-desc-position="bottom"><img alt="agilex_ftile_dev_kit" src="images/agilex_ftile_dev_kit.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../user_guides/ug_qs_ofs_ftile/images/agilex_ftile_dev_kit.png" data-desc-position="bottom"><img alt="agilex_ftile_dev_kit" src="../../user_guides/ug_qs_ofs_ftile/images/agilex_ftile_dev_kit.png"></a></p>
 </li>
 <li>
-<p>Locate Single DIP Switch <strong>SW2</strong> and 4-position DIP switch <strong>SW3</strong> on the ${{env.FTILE_DK_MODEL}}. These switches control the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> setup for the board. Ensure that both <strong>SW2</strong> and <strong>SW3.3</strong> are set to <code>ON</code>.</p>
+<p>Locate Single DIP Switch <strong>SW2</strong> and 4-position DIP switch <strong>SW3</strong> on the fseries-dk. These switches control the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> setup for the board. Ensure that both <strong>SW2</strong> and <strong>SW3.3</strong> are set to <code>ON</code>.</p>
 </li>
 <li>
-<p>Locate the <strong>J10</strong> Micro-USB port on the ${{env.FTILE_DK_MODEL}}. Connect a Micro-USB to USB-A cable between the <strong>J10</strong> port and the workstation that has Quartus Prime Pro tools installed.</p>
+<p>Locate the <strong>J10</strong> Micro-USB port on the fseries-dk. Connect a Micro-USB to USB-A cable between the <strong>J10</strong> port and the workstation that has Quartus Prime Pro tools installed.</p>
 </li>
 <li>
-<p>Use the <code>jtagconfig</code> tool to check that the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> chain contains the ${{env.FTILE_DK_MPN}} device.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>&lt;QUARTUS_INSTALL_DIR&gt;/<span class="si">${</span><span class="p">{env.FTILE_DK_QUARTUS_PRO_VER_S</span><span class="si">}</span><span class="o">}</span>/quartus/bin/jtagconfig
+<p>Use the <code>jtagconfig</code> tool to check that the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> chain contains the AGFB027R24C2E2VR2 device.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>&lt;QUARTUS_INSTALL_DIR&gt;/26.1/quartus/bin/jtagconfig
 </code></pre></div>
 <p>Example expected output:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="m">1</span><span class="o">)</span><span class="w"> </span>Agilex<span class="w"> </span>F-Series<span class="w"> </span>FPGA<span class="w"> </span>Dev<span class="w"> </span>Kit<span class="w"> </span><span class="o">[</span><span class="m">1</span>-6<span class="o">]</span>
@@ -3834,7 +3834,7 @@
 </code></pre></div>
 </li>
 </ol>
-<p>This concludes the walkthrough for establishing a <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> connection on the ${{env.FTILE_DK_MODEL}}.</p>
+<p>This concludes the walkthrough for establishing a <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> connection on the fseries-dk.</p>
 
 
 

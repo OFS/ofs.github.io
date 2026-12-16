@@ -4422,7 +4422,7 @@
 </table>
 <h2 id="1-overview"><strong>1 Overview</strong><a class="headerlink" href="#1-overview" title="Permanent link">¶</a></h2>
 <h3 id="11-about-this-document"><strong>1.1 About this Document</strong><a class="headerlink" href="#11-about-this-document" title="Permanent link">¶</a></h3>
-<p>This document serves as a set-up and user guide for the checkout and evaluation of an ${{env.D5005_BOARD}} development platform using Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>). After reviewing the document, you will be able to:</p>
+<p>This document serves as a set-up and user guide for the checkout and evaluation of an FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 development platform using Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>). After reviewing the document, you will be able to:</p>
 <ul>
 <li>Set-up and modify the script to your environment</li>
 </ul>
@@ -4444,52 +4444,52 @@
 <tbody>
 <tr>
 <td>FPGA Platform</td>
-<td><a href="https://www.mouser.com/en/ProductDetail/Altera/BD-ACD-D5005-1?qs=BJlw7L4Cy78sMIB68zPdIA%3D%3D">${{env.D5005_BOARD}}</a></td>
+<td><a href="https://www.mouser.com/en/ProductDetail/Altera/BD-ACD-D5005-1?qs=BJlw7L4Cy78sMIB68zPdIA%3D%3D">FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005</a></td>
 <td>Stratix 10 platform you can use for your custom board development</td>
 </tr>
 <tr>
 <td><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Source Code</td>
-<td><a href="${{env.D5005_OFS_FIM_REPO_URL}}/tree/${{env.D5005_OFS_FIM_BRANCH}}">Branch: ${{env.D5005_OFS_FIM_REPO}}</a>, <a href="${{env.D5005_OFS_FIM_TAG_PAGE_URL}}">Tag: ${{env.D5005_OFS_FIM_TAG}}</a></td>
-<td><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Shell RTL for Stratix 10 FPGA (targeting ${{env.D5005_BOARD}})</td>
+<td><a href="https://github.com/OFS/ofs-d5005/tree/release/ofs-2024.1">Branch: ofs-d5005</a>, <a href="https://github.com/OFS/ofs-d5005/releases/tag/ofs-2024.1-1">Tag: ofs-2024.1-1</a></td>
+<td><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Shell RTL for Stratix 10 FPGA (targeting FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005)</td>
 </tr>
 <tr>
 <td><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Common</td>
-<td><a href="https://github.com/OFS/ofs-fim-common">Branch: ${{env.D5005_OFS_COMMON_TAG}}</a>, <a href="${{env.D5005_OFS_COMMON_RELEASE_URL}}">Tag: ${{env.D5005_OFS_COMMON_TAG}}</a></td>
+<td><a href="https://github.com/OFS/ofs-fim-common">Branch: ofs-2024.1-1</a>, <a href="https://github.com/OFS/ofs-fim-common/releases/tag/ofs-2024.1-1">Tag: ofs-2024.1-1</a></td>
 <td>Common RTL across all <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>-based platforms</td>
 </tr>
 <tr>
 <td><abbr title="Accelerator Functional Unit, Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region">AFU</abbr> Examples</td>
-<td><a href="https://github.com/OFS/examples-afu">Branch: examples-afu</a> , <a href="https://github.com/OFS/examples-afu/releases/tag/${{env.D5005_EXAMPLES_AFU_TAG}}">Tag: ofs-examples-${{env.D5005_EXAMPLES_AFU_TAG}}</a></td>
+<td><a href="https://github.com/OFS/examples-afu">Branch: examples-afu</a> , <a href="https://github.com/OFS/examples-afu/releases/tag/ofs-2024.1-1">Tag: ofs-examples-ofs-2024.1-1</a></td>
 <td>Tutorials and simple examples for the Accelerator Functional Unit region (workload region)</td>
 </tr>
 <tr>
 <td><abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr></td>
-<td><a href="${{env.D5005_OPAE_SDK_REPO_URL}}/tree/${{env.D5005_OPAE_TAG}}">Branch: ${{env.D5005_OPAE_TAG}}</a>, <a href="${{env.D5005_OPAE_SDK_TAG_URL}}">Tag: ${{env.D5005_OPAE_TAG}}</a></td>
+<td><a href="https://github.com/OFS/opae-sdk/tree/2.12.0-5">Branch: 2.12.0-5</a>, <a href="https://github.com/OFS/opae-sdk/releases/tag/2.12.0-5">Tag: 2.12.0-5</a></td>
 <td>Open Programmable Acceleration Engine Software Development Kit</td>
 </tr>
 <tr>
 <td>Kernel Drivers</td>
-<td><a href="https://github.com/OFS/linux-dfl/tree/${{env.D5005_KERNEL_TAG}}">Branch: ${{env.D5005_KERNEL_TAG}}</a>, <a href="https://github.com/OFS/linux-dfl/releases/tag/${{env.D5005_KERNEL_TAG}}">Tag: ${{env.D5005_KERNEL_TAG}}</a></td>
+<td><a href="https://github.com/OFS/linux-dfl/tree/ofs-2024.1-6.1-2">Branch: ofs-2024.1-6.1-2</a>, <a href="https://github.com/OFS/linux-dfl/releases/tag/ofs-2024.1-6.1-2">Tag: ofs-2024.1-6.1-2</a></td>
 <td><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> specific kernel drivers</td>
 </tr>
 <tr>
 <td>OPAE Simulation</td>
-<td><a href="https://github.com/OFS/opae-sim">Branch: opae-sim</a>, <a href="https://github.com/OFS/opae-sim/releases/tag/${{env.D5005_OPAE_SIM_TAG}}">Tag: ${{env.D5005_OPAE_TAG}}</a></td>
+<td><a href="https://github.com/OFS/opae-sim">Branch: opae-sim</a>, <a href="https://github.com/OFS/opae-sim/releases/tag/2.12.0-1">Tag: 2.12.0-5</a></td>
 <td>Accelerator Simulation Environment for hardware/software co-simulation of your <abbr title="Accelerator Functional Unit, Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region">AFU</abbr> (workload)</td>
 </tr>
 <tr>
 <td>Quartus Prime Pro Edition Design Software</td>
-<td>${{env.D5005_QUARTUS_PRO_VER_S}} <a href="https://www.altera.com/downloads">Quartus® Prime Pro Edition Linux</a></td>
+<td>23.4 <a href="https://www.altera.com/downloads">Quartus® Prime Pro Edition Linux</a></td>
 <td>Software tool for FPGA Development</td>
 </tr>
 <tr>
 <td>Operating System</td>
-<td><a href="https://access.redhat.com/downloads/content/479/ver=/rhel---8/8.2/x86_64/product-software">${{env.D5005_HOST_OS_S}}</a></td>
+<td><a href="https://access.redhat.com/downloads/content/479/ver=/rhel---8/8.2/x86_64/product-software">RHEL 8.6</a></td>
 <td>Operating system on which this script has been tested</td>
 </tr>
 </tbody>
 </table>
-<p>A download page containing the release and already-compiled <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> binary artifacts that you can use for immediate evaluation on the ${{env.D5005_BOARD}} can be found on the <a href="https://github.com/OFS/${{env.D5005_OFS_FIM_REPO}}/releases/tag/${{env.D5005_OFS_FIM_TAG}}"><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> ${{env.D5005_OFS_VER}}</a> official release drop on GitHub.</p>
+<p>A download page containing the release and already-compiled <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> binary artifacts that you can use for immediate evaluation on the FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 can be found on the <a href="https://github.com/OFS/ofs-d5005/releases/tag/ofs-2024.1-1"><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> 2024.1-1</a> official release drop on GitHub.</p>
 <p><br></p>
 <table>
 <thead>
@@ -4606,7 +4606,7 @@
 <h3 id="21-pre-requisites"><strong>2.1 Pre-Requisites</strong><a class="headerlink" href="#21-pre-requisites" title="Permanent link">¶</a></h3>
 <p>This script uses the following set of software tools which should be installed using the directory structure below. Tool versions can vary.</p>
 <ul>
-<li>Quartus<sup>®</sup> Prime Pro Software : The software can be downloaded <a href="https://www.altera.com/downloads">here</a>. For details on installation of required patches and quartus installation, refer to section 4.1 of the <a href="https://ofs.github.io/${{env.OFS_mkdocs_release}}/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/">Shell Developer Guide: <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> for Stratix® 10 PCIe Attach FPGAs</a>. </li>
+<li>Quartus<sup>®</sup> Prime Pro Software : The software can be downloaded <a href="https://www.altera.com/downloads">here</a>. For details on installation of required patches and quartus installation, refer to section 4.1 of the <a href="https://ofs.github.io/ofs-2026.1-1/hw/d5005/dev_guides/fim_dev/ug_dev_fim_ofs_d5005/">Shell Developer Guide: <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> for Stratix® 10 PCIe Attach FPGAs</a>. </li>
 <li>Synopsys<sup>®</sup> VCS Simulator : The simulator can be downloaded in the Synopsys page <a href="https://www.synopsys.com/verification/simulation/vcs.html">here</a></li>
 <li>Siemens<sup>®</sup> Questa<sup>®</sup> Simulator : The simulator can be downloaded in the Siemens page <a href="https://eda.sw.siemens.com/en-US/ic/questa/simulation/advanced-simulator/">here</a></li>
 </ul>
@@ -4670,7 +4670,7 @@
 <li>
 <p>After cloning, the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> repositories cloned will look as per Figure 2-4.</p>
 <p><strong>Figure 2-4 Directory Structure for <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Project</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">## ${{env.D5005_OFS_FIM_RELEASE}}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">## ofs-2024.1-1</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1">##  d5005(OFS platform)</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1">##   -&gt; examples-afu</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1">##   -&gt; ofs-d5005</span>
@@ -4743,7 +4743,7 @@
 <p><strong>Figure 3-1 ofs_d5005_eval.sh Evaluation Menu</strong></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/ofs_d5005_adp_eval_menu.png" data-desc-position="bottom"><img alt="adp-eval-menu" src="../images/ofs_d5005_adp_eval_menu.png"></a></p>
 <h3 id="311-tools-menu"><strong>3.1.1 TOOLS MENU</strong><a class="headerlink" href="#311-tools-menu" title="Permanent link">¶</a></h3>
-<p>By selecting "List of Documentation for ADP ${{env.D5005_BOARD}} Project," a list of links to the latest <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> documentation appears. Note that these links will take you to documentation for the most recent release which may not correspond to the release version you are evaluating. To find the documentation specific to your release, ensure you clone the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> tag that corresponds to your <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> version.</p>
+<p>By selecting "List of Documentation for ADP FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Project," a list of links to the latest <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> documentation appears. Note that these links will take you to documentation for the most recent release which may not correspond to the release version you are evaluating. To find the documentation specific to your release, ensure you clone the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> tag that corresponds to your <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> version.</p>
 <p>By selecting "Check Versions of Operating System and Quartus Premier Design Suite", the tool verifies correct Operating System, Quartus version, kernel parameters, license files and paths to installed software tools.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/ofs_d5005_adp_tools_menu.png" data-desc-position="bottom"><img alt="adp-tools-menu" src="../images/ofs_d5005_adp_tools_menu.png"></a></p>
 <table>
@@ -4755,12 +4755,12 @@
 </thead>
 <tbody>
 <tr>
-<td>1 - List of Documentation for ADP ${{env.D5005_MODEL}} Project</td>
+<td>1 - List of Documentation for ADP d5005 Project</td>
 <td>Open FPGA Stack Overview Guides you through the setup and build steps to evaluate the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> solution <a href="https://ofs.github.io/">https://ofs.github.io</a></td>
 </tr>
 <tr>
 <td>2 - Check versions of Operating System and Quartus Premier Design Suite (QPDS)</td>
-<td>Checking Linux release <br>Linux version ${{env.D5005_KERNEL_VER_BASE}}-dfl <br><br>Checking RedHat release <br>Red Hat Enterprise Linux release ${{env.D5005_HOST_OS_S}}  <br><br>Checking Ubuntu release cat: /etc/lsb-release: No such file or directory  <br><br>Checking Kernel parameters <br>BOOT_IMAGE=(hd0,msdos1)/vmlinuz-${{env.D5005_KERNEL_VER_BASE}}-dfl-20${{env.D5005_QUARTUS_PRO_VER_S}}-1 root=/dev/mapper/rhel-root ro crashkernel=auto resume=/dev/mapper/rhel-swap rd.lvm.lv=rhel/root rd.lvm.lv=rhel/swap rhgb quiet intel_iommu=on pcie=realloc hugepagesz=2M hugepages=200  <br><br>Checking Licenses LM_LICENSE_FILE is set to port@socket number:port@socket number DW_LICENSE_FILE is set to port@socket number:port@socket number SNPSLMD_LICENSE_FILE is set to port@socket number:port@socket number  <br><br>Checking Tool versions QUARTUS_HOME is set to /home/intelFPGA_pro/${{env.D5005_QUARTUS_PRO_VER_S}}/quartus QUARTUS_ROOTDIR is set to /home/intelFPGA_pro/${{env.D5005_QUARTUS_PRO_VER_S}}/quartus IMPORT_IP_ROOTDIR is set to /home/intelFPGA_pro/${{env.D5005_QUARTUS_PRO_VER_S}}/quartus/../ip QSYS_ROOTDIR is set to /home/intelFPGA_pro/${{env.D5005_QUARTUS_PRO_VER_S}}/quartus/../qsys/bin  <br>Checking QPDS Patches Quartus Prime Shell Version ${{env.D5005_QUARTUS_PRO_VER_S}}</td>
+<td>Checking Linux release <br>Linux version 6.1.78-dfl <br><br>Checking RedHat release <br>Red Hat Enterprise Linux release RHEL 8.6  <br><br>Checking Ubuntu release cat: /etc/lsb-release: No such file or directory  <br><br>Checking Kernel parameters <br>BOOT_IMAGE=(hd0,msdos1)/vmlinuz-6.1.78-dfl-2023.4-1 root=/dev/mapper/rhel-root ro crashkernel=auto resume=/dev/mapper/rhel-swap rd.lvm.lv=rhel/root rd.lvm.lv=rhel/swap rhgb quiet intel_iommu=on pcie=realloc hugepagesz=2M hugepages=200  <br><br>Checking Licenses LM_LICENSE_FILE is set to port@socket number:port@socket number DW_LICENSE_FILE is set to port@socket number:port@socket number SNPSLMD_LICENSE_FILE is set to port@socket number:port@socket number  <br><br>Checking Tool versions QUARTUS_HOME is set to /home/intelFPGA_pro/23.4/quartus QUARTUS_ROOTDIR is set to /home/intelFPGA_pro/23.4/quartus IMPORT_IP_ROOTDIR is set to /home/intelFPGA_pro/23.4/quartus/../ip QSYS_ROOTDIR is set to /home/intelFPGA_pro/23.4/quartus/../qsys/bin  <br>Checking QPDS Patches Quartus Prime Shell Version 23.4</td>
 </tr>
 </tbody>
 </table>
@@ -4776,20 +4776,20 @@
 </thead>
 <tbody>
 <tr>
-<td>3 - Identify Acceleration Development Platform (ADP) ${{env.D5005_MODEL}} Hardware via PCIe</td>
+<td>3 - Identify Acceleration Development Platform (ADP) d5005 Hardware via PCIe</td>
 <td>PCIe card detected as 86:00.0 Processing accelerators: Intel Corporation Device bcce (rev 01) Host Server is connected to SINGLE card configuration</td>
 </tr>
 <tr>
 <td>4 - Identify the Board Management Controller (<abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr>) Version and check <abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr> sensors</td>
-<td>Intel FPGA Programmable Acceleration Card ${{env.D5005_MODEL}}<br>Board Management Controller, MAX10 NIOS FW version: ${{env.D5005_BMC_FW_VER}}<br>Board Management Controller, MAX10 Build version: ${{env.D5005_BMC_RTL_VER}}<br>//****** <abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr> SENSORS ******//<br>Object Id : 0xF000000<br>PCIe s:b:d.f : 0000:86:00.0<br>Vendor Id : 0x8086<br>Device Id : 0xBCCE<br>SubVendor Id : 0x8086<br>SubDevice Id : 0x138D<br>Socket Id : 0x00<br>Ports Num : 01<br>Bitstream Id : ${{env.D5005_BITSTREAM_ID}}<br>Bitstream Version : 4.0.1<br>Pr Interface Id : ${{env.D5005_PR_ID}}</td>
+<td>Intel FPGA Programmable Acceleration Card d5005<br>Board Management Controller, MAX10 NIOS FW version: 2.0.8<br>Board Management Controller, MAX10 Build version: 2.0.8<br>//****** <abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr> SENSORS ******//<br>Object Id : 0xF000000<br>PCIe s:b:d.f : 0000:86:00.0<br>Vendor Id : 0x8086<br>Device Id : 0xBCCE<br>SubVendor Id : 0x8086<br>SubDevice Id : 0x138D<br>Socket Id : 0x00<br>Ports Num : 01<br>Bitstream Id : 288511860124977321<br>Bitstream Version : 4.0.1<br>Pr Interface Id : a195b6f7-cf23-5a2b-8ef9-1161e184ec4e</td>
 </tr>
 <tr>
 <td>5 - Identify the FPGA Management Engine (<abbr title="FPGA Management Engine, Provides a way to manage the platform and enable acceleration functions on the platform.">FME</abbr>) Version</td>
-<td>Intel FPGA Programmable Acceleration Card ${{env.D5005_MODEL}}<br>Board Management Controller, MAX10 NIOS FW version: ${{env.D5005_BMC_FW_VER}}<br>Board Management Controller, MAX10 Build version: ${{env.D5005_BMC_RTL_VER}}<br>//****** <abbr title="FPGA Management Engine, Provides a way to manage the platform and enable acceleration functions on the platform.">FME</abbr> ******//<br>Object Id : 0xF000000<br>PCIe s:b:d.f : 0000:86:00.0<br>Vendor Id : 0x8086<br>Device Id : 0xBCCE<br>SubVendor Id : 0x8086<br>SubDevice Id : 0x138D<br>Socket Id : 0x00<br>Ports Num : 01<br>Bitstream Id : ${{env.D5005_BITSTREAM_ID}}<br>Bitstream Version : 4.0.1<br>Pr Interface Id : ${{env.D5005_PR_ID}}<br>Boot Page : user</td>
+<td>Intel FPGA Programmable Acceleration Card d5005<br>Board Management Controller, MAX10 NIOS FW version: 2.0.8<br>Board Management Controller, MAX10 Build version: 2.0.8<br>//****** <abbr title="FPGA Management Engine, Provides a way to manage the platform and enable acceleration functions on the platform.">FME</abbr> ******//<br>Object Id : 0xF000000<br>PCIe s:b:d.f : 0000:86:00.0<br>Vendor Id : 0x8086<br>Device Id : 0xBCCE<br>SubVendor Id : 0x8086<br>SubDevice Id : 0x138D<br>Socket Id : 0x00<br>Ports Num : 01<br>Bitstream Id : 288511860124977321<br>Bitstream Version : 4.0.1<br>Pr Interface Id : a195b6f7-cf23-5a2b-8ef9-1161e184ec4e<br>Boot Page : user</td>
 </tr>
 <tr>
 <td>6 - Check Board Power and Temperature</td>
-<td>Intel FPGA Programmable Acceleration Card ${{env.D5005_MODEL}}<br>Board Management Controller, MAX10 NIOS FW version: ${{env.D5005_BMC_FW_VER}}<br>Board Management Controller, MAX10 Build version: ${{env.D5005_BMC_RTL_VER}}<br>//****** POWER ******//<br>Object Id : 0xF000000<br>PCIe s:b:d.f : 0000:86:00.0<br>Vendor Id : 0x8086<br>Device Id : 0xBCCE<br>SubVendor Id : 0x8086<br>SubDevice Id : 0x138D<br>Socket Id : 0x00<br>Ports Num : 01<br>Bitstream Id : ${{env.D5005_BITSTREAM_ID}}<br>Bitstream Version : 4.0.1<br>Pr Interface Id : ${{env.D5005_PR_ID}}<br>( 1) VCCERAM Voltage : 0.90 Volts<br>etc ......................<br><br>Intel FPGA Programmable Acceleration Card ${{env.D5005_MODEL}}<br>Board Management Controller, MAX10 NIOS FW version: ${{env.D5005_BMC_FW_VER}}<br>Board Management Controller, MAX10 Build version: ${{env.D5005_BMC_RTL_VER}}<br>//****** TEMP ******//<br>Object Id : 0xF000000<br>PCIe s:b:d.f : 0000:86:00.0<br>Vendor Id : 0x8086<br>Device Id : 0xBCCE<br>SubVendor Id : 0x8086<br>SubDevice Id : 0x138D<br>Socket Id : 0x00<br>Ports Num : 01<br>Bitstream Id : ${{env.D5005_BITSTREAM_ID}}<br>Bitstream Version : 4.0.1<br>Pr Interface Id : ${{env.D5005_PR_ID}}<br>( 1) VCCT Temperature : 57.00 Celsius<br>etc ......................</td>
+<td>Intel FPGA Programmable Acceleration Card d5005<br>Board Management Controller, MAX10 NIOS FW version: 2.0.8<br>Board Management Controller, MAX10 Build version: 2.0.8<br>//****** POWER ******//<br>Object Id : 0xF000000<br>PCIe s:b:d.f : 0000:86:00.0<br>Vendor Id : 0x8086<br>Device Id : 0xBCCE<br>SubVendor Id : 0x8086<br>SubDevice Id : 0x138D<br>Socket Id : 0x00<br>Ports Num : 01<br>Bitstream Id : 288511860124977321<br>Bitstream Version : 4.0.1<br>Pr Interface Id : a195b6f7-cf23-5a2b-8ef9-1161e184ec4e<br>( 1) VCCERAM Voltage : 0.90 Volts<br>etc ......................<br><br>Intel FPGA Programmable Acceleration Card d5005<br>Board Management Controller, MAX10 NIOS FW version: 2.0.8<br>Board Management Controller, MAX10 Build version: 2.0.8<br>//****** TEMP ******//<br>Object Id : 0xF000000<br>PCIe s:b:d.f : 0000:86:00.0<br>Vendor Id : 0x8086<br>Device Id : 0xBCCE<br>SubVendor Id : 0x8086<br>SubDevice Id : 0x138D<br>Socket Id : 0x00<br>Ports Num : 01<br>Bitstream Id : 288511860124977321<br>Bitstream Version : 4.0.1<br>Pr Interface Id : a195b6f7-cf23-5a2b-8ef9-1161e184ec4e<br>( 1) VCCT Temperature : 57.00 Celsius<br>etc ......................</td>
 </tr>
 <tr>
 <td>7 - Check Accelerator Port status</td>
@@ -4797,7 +4797,7 @@
 </tr>
 <tr>
 <td>8 - Check MAC and PHY status</td>
-<td>Intel FPGA Programmable Acceleration Card ${{env.D5005_MODEL}}<br>Board Management Controller, MAX10 NIOS FW version: ${{env.D5005_BMC_FW_VER}}<br>Board Management Controller, MAX10 Build version: ${{env.D5005_BMC_RTL_VER}}<br>//****** MAC ******//<br>Object Id : 0xF000000<br>PCIe s:b:d.f : 0000:86:00.0<br>Vendor Id : 0x8086<br>Device Id : 0xBCCE<br>SubVendor Id : 0x8086<br>SubDevice Id : 0x138D<br>Socket Id : 0x00<br>Ports Num : 01<br>Bitstream Id : ${{env.D5005_BITSTREAM_ID}}<br>Bitstream Version : 4.0.1<br>Pr Interface Id : ${{env.D5005_PR_ID}}<br>MAC address : 64:4c:36:f:44:1f<br><br>Intel FPGA Programmable Acceleration Card ${{env.D5005_MODEL}}<br>Board Management Controller, MAX10 NIOS FW version: ${{env.D5005_BMC_FW_VER}}<br>Board Management Controller, MAX10 Build version: ${{env.D5005_BMC_RTL_VER}}<br>//****** PHY ******//<br>Object Id : 0xF000000<br>PCIe s:b:d.f : 0000:86:00.0<br>Vendor Id : 0x8086<br>Device Id : 0xBCCE<br>SubVendor Id : 0x8086<br>SubDevice Id : 0x138D<br>Socket Id : 0x00<br>Ports Num : 01<br>Bitstream Id : ${{env.D5005_BITSTREAM_ID}}<br>Bitstream Version : 4.0.1<br>Pr Interface Id : ${{env.D5005_PR_ID}}</td>
+<td>Intel FPGA Programmable Acceleration Card d5005<br>Board Management Controller, MAX10 NIOS FW version: 2.0.8<br>Board Management Controller, MAX10 Build version: 2.0.8<br>//****** MAC ******//<br>Object Id : 0xF000000<br>PCIe s:b:d.f : 0000:86:00.0<br>Vendor Id : 0x8086<br>Device Id : 0xBCCE<br>SubVendor Id : 0x8086<br>SubDevice Id : 0x138D<br>Socket Id : 0x00<br>Ports Num : 01<br>Bitstream Id : 288511860124977321<br>Bitstream Version : 4.0.1<br>Pr Interface Id : a195b6f7-cf23-5a2b-8ef9-1161e184ec4e<br>MAC address : 64:4c:36:f:44:1f<br><br>Intel FPGA Programmable Acceleration Card d5005<br>Board Management Controller, MAX10 NIOS FW version: 2.0.8<br>Board Management Controller, MAX10 Build version: 2.0.8<br>//****** PHY ******//<br>Object Id : 0xF000000<br>PCIe s:b:d.f : 0000:86:00.0<br>Vendor Id : 0x8086<br>Device Id : 0xBCCE<br>SubVendor Id : 0x8086<br>SubDevice Id : 0x138D<br>Socket Id : 0x00<br>Ports Num : 01<br>Bitstream Id : 288511860124977321<br>Bitstream Version : 4.0.1<br>Pr Interface Id : a195b6f7-cf23-5a2b-8ef9-1161e184ec4e</td>
 </tr>
 </tbody>
 </table>
@@ -4813,19 +4813,19 @@
 </thead>
 <tbody>
 <tr>
-<td>9 - Check ADP software versions for ADP ${{env.D5005_BOARD}} Project</td>
-<td>OFS_ROOTDIR is set to /home/user_area/${{env.D5005_OFS_FIM_RELEASE}}/${{env.D5005_OFS_FIM_REPO}}<br>OPAE_SDK_REPO_BRANCH is set to release/${{env.D5005_OPAE_TAG}} <br>OPAE_SDK_ROOT is set to /home/user_area/${{env.D5005_OFS_FIM_RELEASE}}/${{env.D5005_OFS_FIM_REPO}}/../opae-sdk <br>LD_LIBRARY_PATH is set to /home/user_area/${{env.D5005_OFS_FIM_RELEASE}}/${{env.D5005_OFS_FIM_REPO}}/../opae-sdk/lib64:</td>
+<td>9 - Check ADP software versions for ADP FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Project</td>
+<td>OFS_ROOTDIR is set to /home/user_area/ofs-2024.1-1/ofs-d5005<br>OPAE_SDK_REPO_BRANCH is set to release/2.12.0-5 <br>OPAE_SDK_ROOT is set to /home/user_area/ofs-2024.1-1/ofs-d5005/../opae-sdk <br>LD_LIBRARY_PATH is set to /home/user_area/ofs-2024.1-1/ofs-d5005/../opae-sdk/lib64:</td>
 </tr>
 <tr>
-<td>10 - Build <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> for ${{env.D5005_BOARD}} Hardware</td>
+<td>10 - Build <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> for FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Hardware</td>
 <td>This option builds the <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> based on the setting for the $ADP_PLATFORM, $FIM_SHELL environment variable. <br>Check these variables in the following file ofs_d5005_eval.sh</td>
 </tr>
 <tr>
-<td>11 - Check <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Identification of <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> for ${{env.D5005_BOARD}} Hardware</td>
+<td>11 - Check <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Identification of <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> for FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Hardware</td>
 <td>The <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> is identified by the following file fme-ifc-id.txt located at $OFS_ROOTDIR/$FIM_WORKDIR/syn/syn_top/</td>
 </tr>
 <tr>
-<td>12 - Build Partial Reconfiguration Tree for ${{env.D5005_BOARD}} Hardware</td>
+<td>12 - Build Partial Reconfiguration Tree for FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Hardware</td>
 <td>This option builds the Partial Reconfiguration Tree which is needed for <abbr title="Accelerator Functional Unit, Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region">AFU</abbr> testing/development and also for the OneAPI build flow</td>
 </tr>
 <tr>
@@ -4833,7 +4833,7 @@
 <td>This option copies the contents of the fme-ifc-id.txt into the Partial Reconfiguration Tree to allow the <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> amd Partial Reconfiguration Tree to match and hence allow subsequent insertion of <abbr title="Accelerator Functional Unit, Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region">AFU</abbr> and OneAPI workloads</td>
 </tr>
 <tr>
-<td>14 - Build Partial Reconfiguration Tree for ${{env.D5005_BOARD}} Hardware with Remote Signal Tap</td>
+<td>14 - Build Partial Reconfiguration Tree for FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Hardware with Remote Signal Tap</td>
 <td>This option builds the Partial Reconfiguration Tree which is needed for <abbr title="Accelerator Functional Unit, Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region">AFU</abbr> testing/development and also for the OneAPI build flow and for the Remote Signal Tap flow</td>
 </tr>
 <tr>
@@ -4859,19 +4859,19 @@
 </thead>
 <tbody>
 <tr>
-<td>16 - Program <abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr> Image into ${{env.D5005_BOARD}} Hardware</td>
+<td>16 - Program <abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr> Image into FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Hardware</td>
 <td>The user must place a new <abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr> flash file in the following directory $OFS_ROOTDIR/bmc_flash_files. Once the user executes this option a new <abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr> image will be programmed. A remote system upgrade command is initiated to store the new <abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr> image</td>
 </tr>
 <tr>
-<td>17 - Check Boot Area Flash Image from ${{env.D5005_BOARD}} Hardware</td>
+<td>17 - Check Boot Area Flash Image from FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Hardware</td>
 <td>This option checks which location area in FLASH the image will boot from, the default is user1  Boot Page : user1</td>
 </tr>
 <tr>
-<td>18 - Program <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Image into user1 area for ${{env.D5005_BOARD}} Hardware</td>
-<td>This option programs the <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> image "${{env.D5005_MODEL}}_page1_unsigned.bin" into user1 area in flash</td>
+<td>18 - Program <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Image into user1 area for FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Hardware</td>
+<td>This option programs the <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> image "d5005_page1_unsigned.bin" into user1 area in flash</td>
 </tr>
 <tr>
-<td>19 - Initiate Remote System Upgrade (<abbr title="Remote System Update, A Remote System Update operation sends an instruction to the Intel FPGA PAC D5005 device that triggers a power cycle of the card only, forcing reconfiguration.">RSU</abbr>) from user1 Flash Image into ${{env.D5005_BOARD}} Hardware</td>
+<td>19 - Initiate Remote System Upgrade (<abbr title="Remote System Update, A Remote System Update operation sends an instruction to the Intel FPGA PAC D5005 device that triggers a power cycle of the card only, forcing reconfiguration.">RSU</abbr>) from user1 Flash Image into FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Hardware</td>
 <td>This option initiates a Remote System Upgrade and soft reboots the server and re-scans the PCIe bus for the new image to be loaded  <br><br>2022-12-13 07:31:33,244 - [[pci_address(0000:86:00.0), pci_id(0x8086, 0xbcce, 0x8086, 0x138d)]] performing <abbr title="Remote System Update, A Remote System Update operation sends an instruction to the Intel FPGA PAC D5005 device that triggers a power cycle of the card only, forcing reconfiguration.">RSU</abbr> operation <br>2022-12-13 07:31:33,249 - [[pci_address(0000:85:00.0), pci_id(0x8086, 0x2030, 0x1590, 0x00ea)]] removing device from PCIe bus <br>2022-12-13 07:31:34,333 - waiting 10.0 seconds for boot <br>2022-12-13 07:31:44,344 - rescanning PCIe bus: /sys/devices/pci0000:85/pci_bus/0000:85 2022-12-13 07:31:44,377 - <abbr title="Remote System Update, A Remote System Update operation sends an instruction to the Intel FPGA PAC D5005 device that triggers a power cycle of the card only, forcing reconfiguration.">RSU</abbr> operation complete</td>
 </tr>
 <tr>
@@ -4883,7 +4883,7 @@
 <td>This option unbinds the vfio-pci driver for the PF's and VF's</td>
 </tr>
 <tr>
-<td>22 - Create Virtual Functions (VF) and bind driver to vfio-pci ${{env.D5005_BOARD}} Hardware</td>
+<td>22 - Create Virtual Functions (VF) and bind driver to vfio-pci FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Hardware</td>
 <td>This option creates vfio-pci driver binding for the PF's and VF's Once the VF's have been bound to the driver the user can select menu option 20 to check that the new drivers are bound</td>
 </tr>
 <tr>
@@ -4899,7 +4899,7 @@
 <td>This option runs 1 test  HE-HSSI is responsible for handling client-side ethernet traffic. It wraps the 10G and 100G HSSI AFUs, and includes a traffic generator and checker. The user-space tool hssi exports a control interface to the HE-HSSI's <abbr title="Accelerator Functional Unit, Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region">AFU</abbr>'s packet generator logic  1) Send traffic through the 10G <abbr title="Accelerator Functional Unit, Hardware Accelerator implemented in FPGA logic which offloads a computational operation for an application from the CPU to improve performance. Note: An AFU region is the part of the design where an AFU may reside. This AFU may or may not be a partial reconfiguration region">AFU</abbr></td>
 </tr>
 <tr>
-<td>26 - Read from CSR (Command and Status Registers) for ${{env.D5005_BOARD}} Hardware</td>
+<td>26 - Read from CSR (Command and Status Registers) for FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Hardware</td>
 <td>This option reads from the following CSR's HE-LB Command and Status Register Default Definitions HE-MEM Command and Status Register Default Definitions HE-HSSI Command and Status Register Default Definitions</td>
 </tr>
 </tbody>
@@ -4970,7 +4970,7 @@
 </thead>
 <tbody>
 <tr>
-<td>34 - Check oneAPI software versions for ${{env.D5005_BOARD}} Project</td>
+<td>34 - Check oneAPI software versions for FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Project</td>
 <td>This option checks the setup of the oneAPI software and adds the relevant oneAPI environment variables to the terminal. This option also informs the user to match the oneAPI software version to the oneAPI-samples version</td>
 </tr>
 <tr>
@@ -4994,7 +4994,7 @@
 <td>This option Checks ICD (Intel Client Driver) and FCD (FPGA Client Driver), oneAPI library locations and detects whether oneAPI BSP is loaded into the FPGA</td>
 </tr>
 <tr>
-<td>39 - Build oneAPI BSP ${{env.D5005_OFS_FIM_REPO}} Default Kernel (hello_world)</td>
+<td>39 - Build oneAPI BSP ofs-d5005 Default Kernel (hello_world)</td>
 <td>This option Builds the oneAPI BSP using hello_world kernel</td>
 </tr>
 <tr>
@@ -5022,11 +5022,11 @@
 <td>This option unbinds the vfio-pci driver for the PF's and VF's</td>
 </tr>
 <tr>
-<td>46 - Create Virtual Function (VF) and bind driver to vfio-pci ${{env.D5005_BOARD}} Hardware</td>
+<td>46 - Create Virtual Function (VF) and bind driver to vfio-pci FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Hardware</td>
 <td>This option creates vfio-pci driver binding for the PF's and VF's Once the VF's have been bound to the driver the user can select menu option 45 to check that the new drivers are bound</td>
 </tr>
 <tr>
-<td>47 - Program oneAPI BSP ${{env.D5005_OFS_FIM_REPO}} Default Kernel (hello_world)</td>
+<td>47 - Program oneAPI BSP ofs-d5005 Default Kernel (hello_world)</td>
 <td>This option programs the FPGA with a aocx file based on the hello_world kernel</td>
 </tr>
 <tr>
@@ -5040,7 +5040,7 @@
 </tbody>
 </table>
 <h3 id="318-unit-test-project-menu"><strong>3.1.8 UNIT TEST PROJECT MENU</strong><a class="headerlink" href="#318-unit-test-project-menu" title="Permanent link">¶</a></h3>
-<p>Builds, compiles and runs standalone simulation block tests. More unit test examples are found at the following location ${{env.D5005_OFS_FIM_REPO}}/sim/unit_test </p>
+<p>Builds, compiles and runs standalone simulation block tests. More unit test examples are found at the following location ofs-d5005/sim/unit_test </p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/ofs_d5005_adp_unit_test_project_menu.png" data-desc-position="bottom"><img alt="" src="../images/ofs_d5005_adp_unit_test_project_menu.png"></a></p>
 <table>
 <thead>
@@ -5072,8 +5072,8 @@
 </thead>
 <tbody>
 <tr>
-<td>52 - Check <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> software versions for ${{env.D5005_BOARD}} Project</td>
-<td>DESIGNWARE_HOME is set to /home/synopsys/vip_common/${{env.D5005_DESIGNWARE_VER}} UVM_HOME is set to /home/synopsys/vcsmx/${{env.D5005_SIM_VCS_VER_S}}/linux64/rhel/etc/uvm VCS_HOME is set to /home/synopsys/vcsmx/${{env.D5005_SIM_VCS_VER_S}}/linux64/rhel VERDIR is set to /home/user_area/${{env.D5005_OFS_FIM_RELEASE}}/${{env.D5005_OFS_FIM_REPO}}/verification VIPDIR is set to /home/user_area/${{env.D5005_OFS_FIM_RELEASE}}/${{env.D5005_OFS_FIM_REPO}}/verification</td>
+<td>52 - Check <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> software versions for FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Project</td>
+<td>DESIGNWARE_HOME is set to /home/synopsys/vip_common/vip_Q-2020.03A UVM_HOME is set to /home/synopsys/vcsmx/S-2021.09-SP1/linux64/rhel/etc/uvm VCS_HOME is set to /home/synopsys/vcsmx/S-2021.09-SP1/linux64/rhel VERDIR is set to /home/user_area/ofs-2024.1-1/ofs-d5005/verification VIPDIR is set to /home/user_area/ofs-2024.1-1/ofs-d5005/verification</td>
 </tr>
 <tr>
 <td>53 - Compile <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> IP</td>
@@ -5089,7 +5089,7 @@
 </tr>
 <tr>
 <td>56 - Simulate all <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> test cases (Regression Mode)</td>
-<td>This option runs the ${{env.D5005_BOARD}} regression mode, cycling through all <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> tests defined in /${{env.D5005_OFS_FIM_REPO}}/verification/tests/test_pkg.svh file</td>
+<td>This option runs the FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 regression mode, cycling through all <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> tests defined in /ofs-d5005/verification/tests/test_pkg.svh file</td>
 </tr>
 </tbody>
 </table>
@@ -5107,8 +5107,8 @@
 </thead>
 <tbody>
 <tr>
-<td>57 - Build and Simulate Complete ${{env.D5005_BOARD}}  Project</td>
-<td>Generating Log File with date and timestamp Log file written to /home/user_area/${{env.D5005_OFS_FIM_RELEASE}}/log_files/${{env.D5005_MODEL}}_log_2022_11_10-093649/${{env.D5005_OFS_FIM_REPO}}_eval.log</td>
+<td>57 - Build and Simulate Complete FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005  Project</td>
+<td>Generating Log File with date and timestamp Log file written to /home/user_area/ofs-2024.1-1/log_files/d5005_log_2022_11_10-093649/ofs-d5005_eval.log</td>
 </tr>
 </tbody>
 </table>
@@ -5123,11 +5123,11 @@ C= Menu Option in Script<br></p>
 MULTI_TEST[57,0]=2</p>
 <p>A= 57 is the total number of options in the script<br>
 B= 0 indicates that this is the first test to be run in the script<br>
-C= Menu option in Script ie 2- List of Documentation for ADP ${{env.D5005_BOARD}} Project<br></p>
+C= Menu option in Script ie 2- List of Documentation for ADP FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Project<br></p>
 <p>Example 2<br>
 MULTI_TEST[57,0]=2<br>
 MULTI_TEST[57,1]=9<br></p>
-<p>In the example above two tests are run in order ie 0, and 1 and the following menu options are executed ie 2- List of Documentation for ADP ${{env.D5005_BOARD}} Project and 9 - Check ADP software versions for ADP ${{env.D5005_BOARD}} Project</p>
+<p>In the example above two tests are run in order ie 0, and 1 and the following menu options are executed ie 2- List of Documentation for ADP FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Project and 9 - Check ADP software versions for ADP FPGA <abbr title="Programmable Acceleration Card: FPGA based Accelerator card">PAC</abbr> D5005 Project</p>
 <p>The user can also modify the build time by de-selecting options they do not wish to use, see below for a couple of use-case scenarios.</p>
 <p><strong>Default User Case</strong></p>
 <p>A user can run a sequence of tests and execute them sequentially. In the example below when the user selects option 57 from the main menu the script will execute 23 tests ie (main menu options 2, 9, 10, 11, 12, 13, 14, 15, 27, 29, 30, 32, 34, 35, 39, 40, 48, 50, 51, 52, 53, 54 and 55. All other tests with an "X" indicates do not run that test</p>

@@ -3802,7 +3802,7 @@
 
   <h1>Wt clone fim repo</h1>
 
-<p>Perform the following steps to clone the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> ${{env.DESIGN}} <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Repository:</p>
+<p>Perform the following steps to clone the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Agilex® 7 PCIe Attach <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Repository:</p>
 <ol>
 <li>
 <p>Create a new directory to use as a clean starting point to store the retrieved files.
@@ -3813,13 +3813,13 @@
 </li>
 <li>
 <p>Clone GitHub repository using the HTTPS git method
-    </p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span><span class="si">${</span><span class="p">{env.OFS_FIM_REPO_URL</span><span class="si">}</span><span class="o">}</span>.git
+    </p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/OFS/ofs-agx7-pcie-attach.git
 </code></pre></div><p></p>
 </li>
 <li>
 <p>Check out the correct tag of the repository
-    </p><div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="p">{env.OFS_FIM_REPO</span><span class="si">}</span><span class="o">}</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>checkout<span class="w"> </span>--recurse-submodules<span class="w"> </span>tags/<span class="si">${</span><span class="p">{env.OFS_FIM_TAG</span><span class="si">}</span><span class="o">}</span>
+    </p><div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>ofs-agx7-pcie-attach
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>checkout<span class="w"> </span>--recurse-submodules<span class="w"> </span>tags/ofs-2026.1-1
 </code></pre></div><p></p>
 </li>
 <li>
@@ -3827,7 +3827,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>submodule<span class="w"> </span>status
 </code></pre></div>
 <p>Example output:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ofs-common<span class="w"> </span><span class="o">(</span><span class="si">${</span><span class="p">{env.OFS_FIM_TAG</span><span class="si">}</span><span class="o">})</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ofs-common<span class="w"> </span><span class="o">(</span>ofs-2026.1-1<span class="o">)</span>
 </code></pre></div>
 </li>
 </ol>

@@ -3819,7 +3819,7 @@
 <p>Compile the <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> with the HE_NULL compile options</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span><span class="nv">$OFS_ROOTDIR</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>./ofs-common/scripts/common/syn/build_top.sh<span class="w"> </span>-p<span class="w"> </span>--ofss<span class="w"> </span>tools/ofss_config/<span class="si">${</span><span class="p">{env.MODEL</span><span class="si">}</span><span class="o">}</span>.ofss<span class="w"> </span><span class="si">${</span><span class="p">{env.MODEL</span><span class="si">}</span><span class="o">}</span>:null_he_lb,null_he_hssi,null_he_mem,null_he_mem_tg<span class="w"> </span>work_<span class="si">${</span><span class="p">{env.MODEL</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>./ofs-common/scripts/common/syn/build_top.sh<span class="w"> </span>-p<span class="w"> </span>--ofss<span class="w"> </span>tools/ofss_config/n6010.ofss<span class="w"> </span>n6010:null_he_lb,null_he_hssi,null_he_mem,null_he_mem_tg<span class="w"> </span>work_n6010
 </code></pre></div>
 </li>
 </ol>

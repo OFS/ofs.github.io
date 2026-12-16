@@ -3802,7 +3802,7 @@
 
   <h1>N6001 wt program fpga via jtag</h1>
 
-<p>This walkthrough describes the steps to program the Agilex® FPGA on the ${{env.N6001_BOARD}} with a <code>SOF</code> image via <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr>.</p>
+<p>This walkthrough describes the steps to program the Agilex® FPGA on the Silicom N6011 SmartNIC Platform with a <code>SOF</code> image via <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr>.</p>
 <p>Pre-Requisites:</p>
 <ul>
 <li>This walkthrough requires an <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Agilex® PCIe Attach deployment environment. Refer to the [Getting Started Guide: <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> for Agilex® 7 PCIe Attach FPGAs (Silicom FPGA SmartNIC N6010/N6011)] for instructions on setting up a deployment environment.</li>
@@ -3811,10 +3811,10 @@
 <li>This walkthrough requires a <code>SOF</code> image which will be programmed to the Agilex® FPGA. Refer to the [Compile <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr>] Section for step-by-step instructions for generating a <code>SOF</code> image.</li>
 </ul>
 <ul>
-<li>This walkthrough requires a <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> connection to the ${{env.N6001_MODEL}}. Refer to the [Set up <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr>] section for step-by-step instructions.</li>
+<li>This walkthrough requires a <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> connection to the n6010. Refer to the [Set up <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr>] section for step-by-step instructions.</li>
 </ul>
 <ul>
-<li>This walkthrough requires a Full Quartus Installation or Standalone Quartus Prime Programmer &amp; Tools running on the machine where the ${{env.N6001_BOARD}} is connected via <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr>.</li>
+<li>This walkthrough requires a Full Quartus Installation or Standalone Quartus Prime Programmer &amp; Tools running on the machine where the Silicom N6011 SmartNIC Platform is connected via <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr>.</li>
 </ul>
 <p>Steps:</p>
 <ol>
@@ -3842,9 +3842,9 @@
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>SubDevice<span class="w"> </span>Id<span class="w">                     </span>:<span class="w"> </span>0x1771
 <a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>Socket<span class="w"> </span>Id<span class="w">                        </span>:<span class="w"> </span>0x00
 <a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>Ports<span class="w"> </span>Num<span class="w">                        </span>:<span class="w"> </span><span class="m">01</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>Bitstream<span class="w"> </span>Id<span class="w">                     </span>:<span class="w"> </span><span class="si">${</span><span class="p">{env.N6001_BITSTREAM_ID</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>Bitstream<span class="w"> </span>Id<span class="w">                     </span>:<span class="w"> </span><span class="m">360571656009101231</span>
 <a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>Bitstream<span class="w"> </span>Version<span class="w">                </span>:<span class="w"> </span><span class="m">5</span>.0.1
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>Pr<span class="w"> </span>Interface<span class="w"> </span>Id<span class="w">                  </span>:<span class="w"> </span><span class="si">${</span><span class="p">{env.N6001_PR_ID</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>Pr<span class="w"> </span>Interface<span class="w"> </span>Id<span class="w">                  </span>:<span class="w"> </span>e376f074-6a22-55b1-a162-f734ff17e253
 <a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>Boot<span class="w"> </span>Page<span class="w">                        </span>:<span class="w"> </span>user1
 <a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>Factory<span class="w"> </span>Image<span class="w"> </span>Info<span class="w">               </span>:<span class="w"> </span>9035190d637c383453173deb5de25fdd
 <a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>User1<span class="w"> </span>Image<span class="w"> </span>Info<span class="w">                 </span>:<span class="w"> </span>893e691edfccfd0aecb1c332ad69551b
@@ -3857,7 +3857,7 @@
 </code></pre></div>
 </li>
 <li>
-<p>Switch to the machine with <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> connection to the ${{env.N6001_MODEL}}, if different than your deployment machine.</p>
+<p>Switch to the machine with <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> connection to the n6010, if different than your deployment machine.</p>
 </li>
 <li>
 <p>Open the Quartus programmer GUI</p>
@@ -3869,11 +3869,11 @@
 <p>Click <strong>Hardware Setup</strong> to open the Hardware Setup dialog window.</p>
 <ol>
 <li>
-<p>In the <strong>Currently selected hardware</strong> field select the ${{env.N6001_MODEL}}.</p>
+<p>In the <strong>Currently selected hardware</strong> field select the n6010.</p>
 </li>
 <li>
 <p>In the <strong>Hardware frequency</strong> field enter <code>16000000</code> Hz</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/stp_hardware_setup.png" data-desc-position="bottom"><img alt="quartus_pgmw_hardware_setup" src="images/stp_hardware_setup.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../dev_guides/fim_dev/images/stp_hardware_setup.png" data-desc-position="bottom"><img alt="quartus_pgmw_hardware_setup" src="../../dev_guides/fim_dev/images/stp_hardware_setup.png"></a></p>
 </li>
 <li>
 <p>Click <strong>Close</strong></p>
@@ -3884,18 +3884,18 @@
 <p>In the <strong>Quartus Prime Programmer</strong> window, click <strong>Auto Detect</strong>.</p>
 </li>
 <li>
-<p>If prompted, select the ${{env.N6001_MPN}} device. The <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> chain should show the divice.</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/stp_autodetect_agilex.png" data-desc-position="bottom"><img alt="quartus_pgmw_device_chain" src="images/stp_autodetect_agilex.png"></a></p>
+<p>If prompted, select the AGFB014R24A2E2V device. The <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> chain should show the divice.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../dev_guides/fim_dev/images/stp_autodetect_agilex.png" data-desc-position="bottom"><img alt="quartus_pgmw_device_chain" src="../../dev_guides/fim_dev/images/stp_autodetect_agilex.png"></a></p>
 </li>
 <li>
-<p>Right click the ${{env.N6001_MPN}} row and selct <strong>Change File</strong>.</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/stp_change_file_hello_fim.png" data-desc-position="bottom"><img alt="quartus_pgmw_change_file" src="images/stp_change_file_hello_fim.png"></a></p>
+<p>Right click the AGFB014R24A2E2V row and selct <strong>Change File</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../dev_guides/fim_dev/images/stp_change_file_hello_fim.png" data-desc-position="bottom"><img alt="quartus_pgmw_change_file" src="../../dev_guides/fim_dev/images/stp_change_file_hello_fim.png"></a></p>
 </li>
 <li>
 <p>In the <strong>Select New Programming File</strong> window that opens, select the <code>.sof</code> image you wish to program and click <strong>Open</strong>.</p>
 </li>
 <li>
-<p>Check the <strong>Program/Configure</strong> box for the ${{env.N6001_MPN}} row, then click <strong>Start</strong>. Wait for the <strong>Progress</strong> bar to show <code>100% (Success)</code>.</p>
+<p>Check the <strong>Program/Configure</strong> box for the AGFB014R24A2E2V row, then click <strong>Start</strong>. Wait for the <strong>Progress</strong> bar to show <code>100% (Success)</code>.</p>
 </li>
 <li>
 <p>Close the Quartus Programmer GUI. You can answer 'No' if a dialog pops up asking to save the <strong>'Chain.cdf'</strong> file</p>
@@ -3926,9 +3926,9 @@
 <a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>SubDevice<span class="w"> </span>Id<span class="w">                     </span>:<span class="w"> </span>0x1771
 <a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>Socket<span class="w"> </span>Id<span class="w">                        </span>:<span class="w"> </span>0x00
 <a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>Ports<span class="w"> </span>Num<span class="w">                        </span>:<span class="w"> </span><span class="m">01</span>
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>Bitstream<span class="w"> </span>Id<span class="w">                     </span>:<span class="w"> </span><span class="si">${</span><span class="p">{env.N6001_BITSTREAM_ID</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>Bitstream<span class="w"> </span>Id<span class="w">                     </span>:<span class="w"> </span><span class="m">360571656009101231</span>
 <a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>Bitstream<span class="w"> </span>Version<span class="w">                </span>:<span class="w"> </span><span class="m">5</span>.0.1
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>Pr<span class="w"> </span>Interface<span class="w"> </span>Id<span class="w">                  </span>:<span class="w"> </span><span class="si">${</span><span class="p">{env.N6001_PR_ID</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>Pr<span class="w"> </span>Interface<span class="w"> </span>Id<span class="w">                  </span>:<span class="w"> </span>e376f074-6a22-55b1-a162-f734ff17e253
 <a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>Boot<span class="w"> </span>Page<span class="w">                        </span>:<span class="w"> </span>user1
 <a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>Factory<span class="w"> </span>Image<span class="w"> </span>Info<span class="w">               </span>:<span class="w"> </span>9035190d637c383453173deb5de25fdd
 <a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>User1<span class="w"> </span>Image<span class="w"> </span>Info<span class="w">                 </span>:<span class="w"> </span>893e691edfccfd0aecb1c332ad69551b

@@ -1665,10 +1665,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#envn6001_host_os_s" class="md-nav__link">
+  <a href="#rhel-94" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ${{env.N6001_HOST_OS_S}}
+        RHEL 9.4
       
     </span>
   </a>
@@ -1676,15 +1676,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#envagx5_mod_dk_host_os_s" class="md-nav__link">
+  <a href="#ubuntu-24" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ${{env.AGX5_MOD_DK_HOST_OS_S}}
+        Ubuntu 24
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="${{env.AGX5_MOD_DK_HOST_OS_S}}">
+    <nav class="md-nav" aria-label="Ubuntu 24">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4178,10 +4178,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#envn6001_host_os_s" class="md-nav__link">
+  <a href="#rhel-94" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ${{env.N6001_HOST_OS_S}}
+        RHEL 9.4
       
     </span>
   </a>
@@ -4189,15 +4189,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#envagx5_mod_dk_host_os_s" class="md-nav__link">
+  <a href="#ubuntu-24" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ${{env.AGX5_MOD_DK_HOST_OS_S}}
+        Ubuntu 24
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="${{env.AGX5_MOD_DK_HOST_OS_S}}">
+    <nav class="md-nav" aria-label="Ubuntu 24">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4342,7 +4342,7 @@
 
 
 <h1 id="docker-user-guide-open-fpga-stack-altera-open-fpga-stack">Docker User Guide: Open FPGA Stack: Altera Open FPGA Stack<a class="headerlink" href="#docker-user-guide-open-fpga-stack-altera-open-fpga-stack" title="Permanent link">¶</a></h1>
-<p>Last updated: <strong>December 11, 2026</strong> </p>
+<p>Last updated: <strong>December 16, 2026</strong> </p>
 <h2 id="1-introduction">1 Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">¶</a></h2>
 <p>This document is intended to help you get started in evaluating  Open FPGA Stack (Altera <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) using Docker for the Altera Platforms. The Altera FPGA platforms  can be used as a starting point for evaluation and development. This document covers critical topics related to the initial setup of the Docker solution included with the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> release.</p>
 <p>After reviewing the document, you shall be able to:</p>
@@ -4386,17 +4386,17 @@
 </ul>
 <h2 id="20-prerequisites-and-scope">2.0 Prerequisites and Scope<a class="headerlink" href="#20-prerequisites-and-scope" title="Permanent link">¶</a></h2>
 <p>The <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> release targeting the compatible <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Platform's is built upon tightly coupled software and firmware versions. Use this section as a general reference for the versions in this release.</p>
-<p>The following table highlights the hardware that comprises the Best-Known Configuration (<abbr title="Best Known Configuration, The exact hardware configuration Intel has optimized and validated the solution against.">BKC</abbr>) for the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> release. For a detailed explanation and safety information regarding the setup go to <a href="https://ofs.github.io/${{env.OFS_mkdocs_release}}">Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) Collateral Site</a> select your desired platform and select Getting stated guide. This site walks you through the BIOS configuration changes needed to enable the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Platform's.</p>
+<p>The following table highlights the hardware that comprises the Best-Known Configuration (<abbr title="Best Known Configuration, The exact hardware configuration Intel has optimized and validated the solution against.">BKC</abbr>) for the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> release. For a detailed explanation and safety information regarding the setup go to <a href="https://ofs.github.io/ofs-2026.1-1">Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) Collateral Site</a> select your desired platform and select Getting stated guide. This site walks you through the BIOS configuration changes needed to enable the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Platform's.</p>
 <h2 id="30-development-installation">3.0 Development Installation<a class="headerlink" href="#30-development-installation" title="Permanent link">¶</a></h2>
-<p>Docker engines have cross-compatibility with multiple systems, but the host server does not require any specific distribution. However, the ${{env.COMMON_QUARTUS_VER}} requires a specific version. For this guide, [Red Hat Linux ] is used for general instructions. </p>
+<p>Docker engines have cross-compatibility with multiple systems, but the host server does not require any specific distribution. However, the Quartus® Prime Pro Edition Version 26.1 requires a specific version. For this guide, [Red Hat Linux ] is used for general instructions. </p>
 <p>The <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Docker image includes all the libraries and tools required by the <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> and <abbr title="Open Programmable Acceleration Engine Software Development Kit, A collection of libraries and tools to facilitate the development of software applications and accelerators using OPAE.">OPAE SDK</abbr> (Python, Perl, CMake, and so on).</p>
 <h3 id="31-altera-quartus-prime-software-installation">3.1 Altera Quartus Prime Software Installation<a class="headerlink" href="#31-altera-quartus-prime-software-installation" title="Permanent link">¶</a></h3>
 <p><a name="3.1"></a></p>
 <p>Building AFUs with <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> for Agilex® FPGA requires the build machine to have at least 64 GB of RAM.</p>
-<p>Go to <a href="https://ofs.github.io/${{env.OFS_mkdocs_release}}">Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) Collateral Site</a> select your desired platform and select Getting stated guide for a list of detailed steps for the ${{env.COMMON_QUARTUS_VER}} installation.  </p>
+<p>Go to <a href="https://ofs.github.io/ofs-2026.1-1">Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) Collateral Site</a> select your desired platform and select Getting stated guide for a list of detailed steps for the Quartus® Prime Pro Edition Version 26.1 installation.  </p>
 <h3 id="32-docker-engine-installation">3.2 Docker Engine installation<a class="headerlink" href="#32-docker-engine-installation" title="Permanent link">¶</a></h3>
-<h2 id="envn6001_host_os_s">${{env.N6001_HOST_OS_S}}<a class="headerlink" href="#envn6001_host_os_s" title="Permanent link">¶</a></h2>
-<p>The Docker installation steps for ${{env.N6001_HOST_OS_S}} are the following:</p>
+<h2 id="rhel-94">RHEL 9.4<a class="headerlink" href="#rhel-94" title="Permanent link">¶</a></h2>
+<p>The Docker installation steps for RHEL 9.4 are the following:</p>
 <ol>
 <li>
 <p>Remove old versions; older versions of Docker were called <code>docker</code> or <code>docker-engine</code>. If these are installed, uninstall them, along with associated dependencies. Also, uninstall <code>Podman</code> and the related dependencies if installed already.</p>
@@ -4460,7 +4460,7 @@
 </code></pre></div>
 </li>
 </ol>
-<h2 id="envagx5_mod_dk_host_os_s">${{env.AGX5_MOD_DK_HOST_OS_S}}<a class="headerlink" href="#envagx5_mod_dk_host_os_s" title="Permanent link">¶</a></h2>
+<h2 id="ubuntu-24">Ubuntu 24<a class="headerlink" href="#ubuntu-24" title="Permanent link">¶</a></h2>
 <p>The Docker installation steps for Ubuntu are the following:</p>
 <ol>
 <li>
@@ -4616,7 +4616,7 @@
 <p><strong>Tip</strong>: you can change <em>myOFS</em> with any other value. The value is the given name of the container.</p>
 <ol>
 <li>Using the previous example now, you can execute the docker run command.
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-itd<span class="w"> </span>--name<span class="w"> </span>myOFS<span class="w"> </span>-v<span class="o">=</span>/home/altera_pro/<span class="si">${</span><span class="p">{env.N6001_QUARTUS_PRO_VER_S</span><span class="si">}</span><span class="o">}</span>:/home/altera_pro/:ro<span class="w"> </span>-v<span class="o">=</span>DataOFS:/dataofs<span class="w"> </span>ofs:latest<span class="w"> </span>/bin/bash
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-itd<span class="w"> </span>--name<span class="w"> </span>myOFS<span class="w"> </span>-v<span class="o">=</span>/home/altera_pro/26.1:/home/altera_pro/:ro<span class="w"> </span>-v<span class="o">=</span>DataOFS:/dataofs<span class="w"> </span>ofs:latest<span class="w"> </span>/bin/bash
 <a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>bdc1289fb0813bb325b55dd11df4eeec252143d6745a6e5772638fbc107d0949
 </code></pre></div></li>
 <li>
@@ -4647,11 +4647,11 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>quartus_syn<span class="w"> </span>--version
 <a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>
 <a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>Quartus<span class="w"> </span>Prime<span class="w"> </span>Synthesis
-<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>Version<span class="w"> </span><span class="si">${</span><span class="p">{env.N6001_QUARTUS_PRO_VER_L</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>Version<span class="w"> </span>Quartus<span class="w"> </span>Prime<span class="w"> </span>Pro<span class="w"> </span>Version<span class="w"> </span><span class="m">26</span>.1
 </code></pre></div>
 </li>
 <li>
-<p>Everything is set up correctly. Please go to the following link for more information related to the <a href="https://ofs.github.io/${{env.OFS_mkdocs_release}}">Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) Collateral Site</a> select your desired platform and select Getting stated guide.</p>
+<p>Everything is set up correctly. Please go to the following link for more information related to the <a href="https://ofs.github.io/ofs-2026.1-1">Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) Collateral Site</a> select your desired platform and select Getting stated guide.</p>
 <p><strong>Tip:</strong> If you need to de-attach without stopping the container, you can use Ctrl+P or Ctrl+Q. For custom combinations, for example, <code>docker attach --detach-keys="ctrl-a"  myOFS</code> and if you press CTRL+A you will exit the container without killing it.</p>
 </li>
 </ol>
@@ -4666,8 +4666,8 @@
 <p>The <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Docker image already includes the evaluation script.</p>
 </li>
 <li>
-<p>Let's use option 2   - Check versions of Operating System and Quartus Premier Design Suite (QPDS); remember multiple options could not be available if the <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> drivers and the FPGA Platform is <strong>not installed</strong>, This example uses the ${{env.N6001_BOARD}} . </p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>myOFS<span class="w"> </span>/home/OFS_BUILD_ROOT/<span class="si">${</span><span class="p">{env.N6001_OFS_FIM_REPO</span><span class="si">}</span><span class="o">}</span>_eval.sh<span class="w"> </span><span class="m">2</span>
+<p>Let's use option 2   - Check versions of Operating System and Quartus Premier Design Suite (QPDS); remember multiple options could not be available if the <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> drivers and the FPGA Platform is <strong>not installed</strong>, This example uses the Silicom N6011 SmartNIC Platform . </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>myOFS<span class="w"> </span>/home/OFS_BUILD_ROOT/ofs-agx7-pcie-attach_eval.sh<span class="w"> </span><span class="m">2</span>
 <a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>
 <a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>Go<span class="w"> </span>to<span class="w"> </span>selection:<span class="w"> </span><span class="m">2</span>
 <a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="c1">###########################################################################################</span>
@@ -4675,7 +4675,7 @@
 <a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="c1">###########################################################################################</span>
 <a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>
 <a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a>Checking<span class="w"> </span>Linux<span class="w"> </span>release
-<a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>Linux<span class="w"> </span>version<span class="w"> </span><span class="si">${</span><span class="p">{env.N6001_KERNEL_VER_BASE</span><span class="si">}</span><span class="o">}</span>-dfl<span class="w"> </span>.....
+<a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>Linux<span class="w"> </span>version<span class="w"> </span><span class="m">5</span>.14.0-dfl<span class="w"> </span>.....
 <a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a>
 <a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a>....
 <a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a>
@@ -4699,7 +4699,7 @@
 </ul>
 <h2 id="40-deployment">4.0  Deployment<a class="headerlink" href="#40-deployment" title="Permanent link">¶</a></h2>
 <p>The <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> docker image allows you to connect with your FPGA Platform. The main difference from the development installation process is that you are able to test with real hardware, but you must have a specific requirement to have a fully compatible system. </p>
-<p>Information related to host setup please go to <a href="https://ofs.github.io/${{env.OFS_mkdocs_release}}">Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) Collateral Site</a> select your desired platform and select Getting stated guide.</p>
+<p>Information related to host setup please go to <a href="https://ofs.github.io/ofs-2026.1-1">Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) Collateral Site</a> select your desired platform and select Getting stated guide.</p>
 <h3 id="41-installation-of-deployment-server">4.1 Installation of Deployment server<a class="headerlink" href="#41-installation-of-deployment-server" title="Permanent link">¶</a></h3>
 <p>Once you ensure the <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> drivers are installed, follow the below steps:</p>
 <ol>
@@ -4709,7 +4709,7 @@
 <li><a href="#23-load-docker-image-installation">2.3 Load Docker Image installation</a></li>
 </ul>
 </li>
-<li>The steps required for <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> driver installation are documented <a href="https://ofs.github.io/${{env.OFS_mkdocs_release}}">Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) Collateral Site</a> select your desired platform and select Getting stated guide.</li>
+<li>The steps required for <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> driver installation are documented <a href="https://ofs.github.io/ofs-2026.1-1">Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) Collateral Site</a> select your desired platform and select Getting stated guide.</li>
 </ol>
 <p>Now you should have all the steps required, and you can run the docker image directly.</p>
 <h3 id="42-create-a-container">4.2 Create a container<a class="headerlink" href="#42-create-a-container" title="Permanent link">¶</a></h3>
@@ -4719,8 +4719,8 @@
 <p>First, copy your Quartus installation path and  paste it under -v:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--privileged<span class="w"> </span>-itd<span class="w"> </span>--name<span class="w"> </span>myOFS<span class="w"> </span>-v<span class="o">=</span>&lt;yourintallationfolder&gt;:/home/altera_pro/:ro<span class="w"> </span>-v<span class="o">=</span>DataOFS:/dataofs<span class="w"> </span>ofs:latest<span class="w"> </span>/bin/bash
 </code></pre></div>
-<p>Example, my Quartus installation is located at "/home/altera_pro/${{env.N6001_QUARTUS_PRO_VER_S}}" as a result, my  command should be </p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--privileged<span class="w"> </span>-itd<span class="w"> </span>--name<span class="w"> </span>myOFS<span class="w"> </span>-v<span class="o">=</span>/home/altera_pro/<span class="si">${</span><span class="p">{env.N6001_QUARTUS_PRO_VER_S</span><span class="si">}</span><span class="o">}</span>:/home/altera_pro/:ro<span class="w"> </span>-v<span class="o">=</span>DataOFS:/dataofs<span class="w"> </span>ofs:latest<span class="w"> </span>/bin/bash
+<p>Example, my Quartus installation is located at "/home/altera_pro/26.1" as a result, my  command should be </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--privileged<span class="w"> </span>-itd<span class="w"> </span>--name<span class="w"> </span>myOFS<span class="w"> </span>-v<span class="o">=</span>/home/altera_pro/26.1:/home/altera_pro/:ro<span class="w"> </span>-v<span class="o">=</span>DataOFS:/dataofs<span class="w"> </span>ofs:latest<span class="w"> </span>/bin/bash
 <a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>bdc1289fb0813bb325b55dd11df4eeec252143d6745a6e5772638fbc107d0949
 </code></pre></div>
 <p><strong>Tip</strong>: you can change <em>myOFS</em> with any other value. The value is the given name of the container.</p>
@@ -4733,7 +4733,7 @@
 <ol>
 <li>
 <p>Execute the docker run command.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--privileged<span class="w"> </span>-itd<span class="w"> </span>--name<span class="w"> </span>myOFS<span class="w"> </span>-v<span class="o">=</span>/home/altera_pro/<span class="si">${</span><span class="p">{env.N6001_QUARTUS_PRO_VER_S</span><span class="si">}</span><span class="o">}</span>:/home/altera_pro/:ro<span class="w"> </span>-v<span class="o">=</span>DataOFS:/dataofs<span class="w"> </span>ofs:latest<span class="w"> </span>/bin/bash
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--privileged<span class="w"> </span>-itd<span class="w"> </span>--name<span class="w"> </span>myOFS<span class="w"> </span>-v<span class="o">=</span>/home/altera_pro/26.1:/home/altera_pro/:ro<span class="w"> </span>-v<span class="o">=</span>DataOFS:/dataofs<span class="w"> </span>ofs:latest<span class="w"> </span>/bin/bash
 <a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>25b41eb4d232de9c750b52ddc6b92a3db612200e5993f55733b59068898623d7
 </code></pre></div>
 </li>
@@ -4765,11 +4765,11 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>quartus_syn<span class="w"> </span>--version
 <a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>
 <a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>Quartus<span class="w"> </span>Prime<span class="w"> </span>Synthesis
-<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a>Version<span class="w"> </span><span class="si">${</span><span class="p">{env.N6001_QUARTUS_PRO_VER_S</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a>Version<span class="w"> </span><span class="m">26</span>.1
 </code></pre></div>
 </li>
 <li>
-<p>Everything is set up correctly. Please go to the following link for more information related to the <a href="https://ofs.github.io/${{env.OFS_mkdocs_release}}">Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) Collateral Site</a> select your desired platform and select User Guide,  Technical Reference Manual, Developer Guide, or Getting Started Guide.</p>
+<p>Everything is set up correctly. Please go to the following link for more information related to the <a href="https://ofs.github.io/ofs-2026.1-1">Open FPGA Stack (<abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>) Collateral Site</a> select your desired platform and select User Guide,  Technical Reference Manual, Developer Guide, or Getting Started Guide.</p>
 <p><strong>Tip:</strong> If you need to de-attach without stopping the container you can use Ctrl+P or Ctrl+Q. For custom, combinations use for example <code>docker attach --detach-keys="ctrl-a"  myOFS</code> and if you press CTRL+A you will exit the container, without killing it.</p>
 </li>
 </ol>
@@ -4786,7 +4786,7 @@
 <li>
 <p>Run the script and make a selection, you can directly execute with the following command:</p>
 <p>Let's use option 3   - Identify  Platform Hardware via PCIe; remember the <abbr title="Device Feature List, A concept inherited from OFS. The DFL drivers provide support for FPGA devices that are designed to support the Device Feature List. The DFL, which is implemented in RTL, consists of a self-describing data structure in PCI BAR space that allows the DFL driver to automatically load the drivers required for a given FPGA configuration.">DFL</abbr> drivers need be installed. </p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>myOFS<span class="w"> </span>/home/OFS_BUILD_ROOT/<span class="si">${</span><span class="p">{env.N6001_OFS_FIM_REPO</span><span class="si">}</span><span class="o">}</span>_eval.sh<span class="w"> </span><span class="m">3</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>myOFS<span class="w"> </span>/home/OFS_BUILD_ROOT/ofs-agx7-pcie-attach_eval.sh<span class="w"> </span><span class="m">3</span>
 <a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>
 <a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>Go<span class="w"> </span>to<span class="w"> </span>selection:<span class="w"> </span><span class="m">3</span>
 <a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>

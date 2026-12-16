@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#uvm-simulation-user-guide-open-fpga-stack-for-intel-envd5005_device" class="md-skip">
+        <a href="#uvm-simulation-user-guide-open-fpga-stack-for-intel-stratix-10-fpga" class="md-skip">
           Skip to content
         </a>
       
@@ -5341,7 +5341,7 @@
   
 
 
-<h1 id="uvm-simulation-user-guide-open-fpga-stack-for-intel-envd5005_device"><abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> Simulation User Guide: Open FPGA Stack for Intel ${{env.D5005_DEVICE}}<a class="headerlink" href="#uvm-simulation-user-guide-open-fpga-stack-for-intel-envd5005_device" title="Permanent link">¶</a></h1>
+<h1 id="uvm-simulation-user-guide-open-fpga-stack-for-intel-stratix-10-fpga"><abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> Simulation User Guide: Open FPGA Stack for Intel Stratix® 10 FPGA<a class="headerlink" href="#uvm-simulation-user-guide-open-fpga-stack-for-intel-stratix-10-fpga" title="Permanent link">¶</a></h1>
 <table>
 <thead>
 <tr>
@@ -5461,13 +5461,13 @@
 </ul>
 <h2 id="2-introduction-to-uvm"><strong>2 Introduction to <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr></strong><a class="headerlink" href="#2-introduction-to-uvm" title="Permanent link">¶</a></h2>
 <p><abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> (Open FPGA Stack) provides a <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> (Universal Verification Methodology) environment for the <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> (FPGA Interface Manager) with a modular, reusable, and scalable testbench structure via an API framework.</p>
-<p>The framework consists of a <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Testbench which is <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> compliant and integrates third party VIPs from Synopsys for PCI Express, ${{env.COMMON_ARM_AXI}}-Streaming interface and ${{env.COMMON_ARM_AXI}}-Memory Mapped interface for comprehensive verification. The user will need to acquire licenses for these VIPs to use this Testbench. <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> RAL (Register Abstaction Layer) is used for CSR (Command and Status Registers) verification.</p>
+<p>The framework consists of a <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Testbench which is <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> compliant and integrates third party VIPs from Synopsys for PCI Express, Arm® AMBA® 4 AXI4-Streaming interface and Arm® AMBA® 4 AXI4-Memory Mapped interface for comprehensive verification. The user will need to acquire licenses for these VIPs to use this Testbench. <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> RAL (Register Abstaction Layer) is used for CSR (Command and Status Registers) verification.</p>
 <p>The qualified verification IPs will help to detect incorrect protocol behavior, help to focus on <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> features and accelerate the verification process.</p>
 <p>Verification components include:</p>
 <ul>
 <li><abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> monitor to detect correct design behavior</li>
 <li><abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> assertions for signal level integrity testing</li>
-<li>Arm AMBA ${{env.COMMON_ARM_AXI}} scoreboards to check data integrity</li>
+<li>Arm AMBA Arm® AMBA® 4 AXI4 scoreboards to check data integrity</li>
 <li><abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> coverage to collect functional data</li>
 </ul>
 <h2 id="3-testbench-architecture"><strong>3 Testbench Architecture</strong><a class="headerlink" href="#3-testbench-architecture" title="Permanent link">¶</a></h2>
@@ -5576,15 +5576,15 @@
 <tbody>
 <tr>
 <td>Intel Quartus Prime Pro</td>
-<td>Intel Quartus Prime Pro ${{env.D5005_QUARTUS_PRO_VER_S}}</td>
+<td>Intel Quartus Prime Pro 23.4</td>
 </tr>
 <tr>
 <td>Simulator (VCS)</td>
-<td>${{env.D5005_SIM_VCS_VER_L}} or newer for <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> simulation of top level <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr></td>
+<td>Synopsys VCS S-2021.09-SP1 or newer for <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> simulation of top level <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr></td>
 </tr>
 <tr>
 <td>Simulator (Questasim)</td>
-<td>Questasim ${{env.D5005_SIM_UVM_QS}} or newer for <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> simulation of top level <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr></td>
+<td>Questasim 2023.4 or newer for <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> simulation of top level <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr></td>
 </tr>
 </tbody>
 </table>
@@ -5592,12 +5592,12 @@
 <p>Retrieve <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> repositories.</p>
 <p>The <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> source code is included in the GitHub repository. Create a new directory to use as a clean starting point to store the retrieved files.  The following is a short description of each repository, followed by the git commands for cloning.  The instructions section uses the HTTPS git method for cloning repositories.  Cloning the repo using the HTTPS method requires a personal access token.  Please see this blog post for information about obtaining a personal access token <a href="https://github.blog/2020-12-15-token-authentication-requirements-for-git-operations/">Token authentication requirements for Git operations</a>.</p>
 <p>Navigate to the location for storage of <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> source, create the top-level source directory and clone <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> repositories.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$<span class="w"> </span>mkdir<span class="w"> </span><span class="si">${</span><span class="p">{env.D5005_OFS_FIM_RELEASE</span><span class="si">}</span><span class="o">}</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="p">{env.D5005_OFS_FIM_RELEASE</span><span class="si">}</span><span class="o">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$<span class="w"> </span>mkdir<span class="w"> </span>ofs-2024.1-1
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>ofs-2024.1-1
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">OFS_BUILD_ROOT</span><span class="o">=</span><span class="nv">$PWD</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span><span class="si">${</span><span class="p">{env.D5005_OFS_FIM_REPO_URL</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/OFS/ofs-d5005
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Cloning<span class="w"> </span>into<span class="w"> </span><span class="s1">'${{env.D5005_OFS_FIM_REPO}}'</span><span class="w"> </span>...
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Cloning<span class="w"> </span>into<span class="w"> </span><span class="s1">'ofs-d5005'</span><span class="w"> </span>...
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Username<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s1">'https://github.com'</span>:<span class="w"> </span><span class="s">&lt;&lt;Enter your git hub username&gt;&gt;</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="s">Password for 'https://&lt;&lt;Your username&gt;&gt;': &lt;&lt;Enter</span><span class="w"> </span>your<span class="w"> </span>personal<span class="w"> </span>access<span class="w"> </span>token&gt;&gt;
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>remote:<span class="w"> </span>Enumerating<span class="w"> </span>objects:<span class="w">  </span>....
@@ -5605,16 +5605,16 @@
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>...
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Resolving<span class="w"> </span>deltas<span class="w">  </span>...,<span class="w"> </span><span class="k">done</span>.
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="p">{env.D5005_OFS_FIM_REPO</span><span class="si">}</span><span class="o">}</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>$<span class="w"> </span>git<span class="w"> </span>checkout<span class="w"> </span>tags/<span class="si">${</span><span class="p">{env.D5005_OFS_FIM_TAG</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>ofs-d5005
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>$<span class="w"> </span>git<span class="w"> </span>checkout<span class="w"> </span>tags/ofs-2024.1-1
 </code></pre></div>
 <p>Verify that the correct tag/branch have been checked out        </p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$<span class="w"> </span>git<span class="w"> </span>describe<span class="w"> </span>--tags
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>$<span class="w"> </span><span class="si">${</span><span class="p">{env.D5005_OFS_FIM_TAG</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>$<span class="w"> </span>ofs-2024.1-1
 </code></pre></div>
 <h2 id="72-license-requirements"><strong>7.2 License Requirements</strong><a class="headerlink" href="#72-license-requirements" title="Permanent link">¶</a></h2>
-<p>The <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Testbench is <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> compliant and integrates third party VIPs from Synopsys for PCI Express, ${{env.COMMON_ARM_AXI}}-Streaming interface and ${{env.COMMON_ARM_AXI}}-Memory Mapped interface for comprehensive verification. The user will need to acquire licenses for these VIPs to use this <abbr title="Testbench, Testbench or Verification Environment is used to check the functional correctness of the Design Under Test (DUT) by generating and driving a predefined input sequence to a design, capturing the design output and comparing with-respect-to expected output.">TB</abbr>. <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> RAL (Register Abstraction Layer) is used for CSR Verification.</p>
+<p>The <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> Testbench is <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> compliant and integrates third party VIPs from Synopsys for PCI Express, Arm® AMBA® 4 AXI4-Streaming interface and Arm® AMBA® 4 AXI4-Memory Mapped interface for comprehensive verification. The user will need to acquire licenses for these VIPs to use this <abbr title="Testbench, Testbench or Verification Environment is used to check the functional correctness of the Design Under Test (DUT) by generating and driving a predefined input sequence to a design, capturing the design output and comparing with-respect-to expected output.">TB</abbr>. <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> RAL (Register Abstraction Layer) is used for CSR Verification.</p>
 <p>The Qualified Verification IPs will help to detect incorrect protocol behavior easily, help to focus on BBS features and accelerate the verification process.</p>
 <ul>
 <li>VCS &amp; DVE</li>
@@ -5632,13 +5632,13 @@
 <h2 id="73-software-tools-requirements"><strong>7.3 Software Tools Requirements</strong><a class="headerlink" href="#73-software-tools-requirements" title="Permanent link">¶</a></h2>
 <p>The following tools are required for successful <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> set-up</p>
 <ul>
-<li>Python ${{env.D5005_PYTHON_VER}}</li>
-<li>${{env.D5005_SIM_UVM_PCIE}}</li>
-<li>${{env.D5005_SIM_UVM_LIC}}<br>
+<li>Python 3.6.8</li>
+<li>Synopsys PCIE and AMBA AXI <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> VIP Q-2020.03A License</li>
+<li>Synopsys Verdi R-2020.12-SP2 License<br>
         Note: Makefile can be modified to use DVE instead of Verdi</li>
 </ul>
 <ul>
-<li>${{env.D5005_SIM_UVM_LIC_VCS}} </li>
+<li>VCS R-2020.12-SP2 License </li>
 </ul>
 <h2 id="74-creating-a-software-tools-script"><strong>7.4 Creating a Software Tools Script</strong><a class="headerlink" href="#74-creating-a-software-tools-script" title="Permanent link">¶</a></h2>
 <p>The <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> tool set-up is best done by creating a simple set-up script so all applicable tools are sourced before running the tests.</p>
@@ -5650,11 +5650,11 @@
 <p>The license environment variables LM_LICENSE_FILE and SNPSLMD_LICENSE_FILE can point to a server license on your system.</p>
 <h2 id="general-environment-variables">General Environment Variables<a class="headerlink" href="#general-environment-variables" title="Permanent link">¶</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OFS_BUILD_ROOT</span><span class="o">=</span><span class="nv">$PWD</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OFS_ROOTDIR</span><span class="o">=</span>&lt;user_path&gt;/<span class="si">${</span><span class="p">{env.D5005_OFS_FIM_REPO</span><span class="si">}</span><span class="o">}</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OFS_ROOTDIR</span><span class="o">=</span>&lt;user_path&gt;/ofs-d5005
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">WORKDIR</span><span class="o">=</span><span class="nv">$OFS_ROOTDIR</span>
 </code></pre></div>
 <h2 id="quartus-tools">Quartus Tools<a class="headerlink" href="#quartus-tools" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">QUARTUS_HOME</span><span class="o">=</span>&lt;user_path&gt;/intelFPGA_pro/<span class="si">${</span><span class="p">{env.D5005_QUARTUS_PRO_VER_S</span><span class="si">}</span><span class="o">}</span>/quartus
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">QUARTUS_HOME</span><span class="o">=</span>&lt;user_path&gt;/intelFPGA_pro/23.4/quartus
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">QUARTUS_ROOTDIR</span><span class="o">=</span><span class="nv">$QUARTUS_HOME</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">QUARTUS_INSTALL_DIR</span><span class="o">=</span><span class="nv">$QUARTUS_ROOTDIR</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">QUARTUS_ROOTDIR_OVERRIDE</span><span class="o">=</span><span class="nv">$QUARTUS_ROOTDIR</span>
@@ -5663,16 +5663,16 @@
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$QUARTUS_HOME</span>/bin:<span class="nv">$QUARTUS_HOME</span>/qsys/bin:<span class="nv">$QUARTUS_HOME</span>/sopc_builder/bin/:<span class="nv">$PATH</span>
 </code></pre></div>
 <h2 id="synopsys-verification-tools">Synopsys Verification Tools<a class="headerlink" href="#synopsys-verification-tools" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DESIGNWARE_HOME</span><span class="o">=</span>&lt;user_path&gt;/synopsys/vip_common/<span class="si">${</span><span class="p">{env.D5005_DESIGNWARE_VER</span><span class="si">}</span><span class="o">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DESIGNWARE_HOME</span><span class="o">=</span>&lt;user_path&gt;/synopsys/vip_common/vip_Q-2020.03A
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$DESIGNWARE_HOME</span>/bin:<span class="nv">$PATH</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">UVM_HOME</span><span class="o">=</span>&lt;user_path&gt;/synopsys/vcsmx/<span class="si">${</span><span class="p">{env.D5005_SIM_VCS_VER_S</span><span class="si">}</span><span class="o">}</span>/linux64/rhel/etc/uvm
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">VCS_HOME</span><span class="o">=</span>&lt;user_path&gt;/synopsys/vcsmx/<span class="si">${</span><span class="p">{env.D5005_SIM_VCS_VER_S</span><span class="si">}</span><span class="o">}</span>/linux64/rhel
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">UVM_HOME</span><span class="o">=</span>&lt;user_path&gt;/synopsys/vcsmx/S-2021.09-SP1/linux64/rhel/etc/uvm
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">VCS_HOME</span><span class="o">=</span>&lt;user_path&gt;/synopsys/vcsmx/S-2021.09-SP1/linux64/rhel
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$VCS_HOME</span>/bin:<span class="nv">$PATH</span>
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">VERDIR</span><span class="o">=</span><span class="nv">$OFS_ROOTDIR</span>/verification
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nb">export</span><span class="w"> </span><span class="nv">VIPDIR</span><span class="o">=</span><span class="nv">$VERDIR</span>
 </code></pre></div>
 <h2 id="questasim-verification-tools">QuestaSIM Verification Tools<a class="headerlink" href="#questasim-verification-tools" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">MTI_HOME</span><span class="o">=</span>&lt;user_path&gt;/mentor/questasim/<span class="si">${</span><span class="p">{env.D5005_SIM_UVM_QS</span><span class="si">}</span><span class="o">}</span>/linux64
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">MTI_HOME</span><span class="o">=</span>&lt;user_path&gt;/mentor/questasim/2023.4/linux64
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$MTI_HOME</span>/linux_x86_64/:<span class="nv">$MTI_HOME</span>/bin/:<span class="nv">$PATH</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">QUESTA_HOME</span><span class="o">=</span><span class="nv">$MTI_HOME</span>
 </code></pre></div>
@@ -5685,14 +5685,14 @@
 <p>After cloning the repo, the verification and ofs-common directories contain all <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> verification related files. The directory structure is shown in Figure 2 below.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/ofs-uvm_directory_structure.png" data-desc-position="bottom"><img alt="" src="../images/ofs-uvm_directory_structure.png"></a></p>
 <p><strong>Figure 2 <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> Verification Directory File Structure</strong></p>
-<p>${{env.D5005_OFS_FIM_REPO}}/testbench has a testbench, uvm env, virtual sequencer, RAL etc. </p>
-<p>${{env.D5005_OFS_FIM_REPO}}/verification/tests contains all uvm tests and sequences. </p>
-<p>Users can run the simulation under "${{env.D5005_OFS_FIM_REPO}}/verification/scripts" directory and the simulation result is outputted to a "sim" directory for Synopsys VCS or "sim_msim" for Questasim.</p>
+<p>ofs-d5005/testbench has a testbench, uvm env, virtual sequencer, RAL etc. </p>
+<p>ofs-d5005/verification/tests contains all uvm tests and sequences. </p>
+<p>Users can run the simulation under "ofs-d5005/verification/scripts" directory and the simulation result is outputted to a "sim" directory for Synopsys VCS or "sim_msim" for Questasim.</p>
 <p>The simulation result folder is named after the test name with increasing suffix number. If user runs the same test multiple times, the suffix is incremented by 1 each time.</p>
 <h2 id="83-uvm-test-suite"><strong>8.3 <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> Test Suite</strong><a class="headerlink" href="#83-uvm-test-suite" title="Permanent link">¶</a></h2>
 <p>The <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> environment contains a variety of tests that have been developed to test out the <abbr title="FPGA Interface Manager, Provides platform management, functionality, clocks, resets and standard interfaces to host and AFUs. The FIM resides in the static region of the FPGA and contains the FPGA Management Engine (FME) and I/O ring.">FIM</abbr> portion of <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr>.</p>
 <p>The table below lists out the "Test Name" which will be used on the command line to execute the test, the "Test Scenario" and the "Checking Criteria".</p>
-<p>Tests are located at ${{env.D5005_OFS_FIM_REPO}}/verification/tests</p>
+<p>Tests are located at ofs-d5005/verification/tests</p>
 <table>
 <thead>
 <tr>
@@ -6211,21 +6211,21 @@
 </code></pre></div>
 <h2 id="synopsys-vcs_4"><strong>Synopsys VCS</strong><a class="headerlink" href="#synopsys-vcs_4" title="Permanent link">¶</a></h2>
 <p>To dump the waveform, "DUMP=1" must be added into the command line for Synopsys VCS build and simulation. </p>
-<p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="w">    </span><span class="si">${</span><span class="p">{env.D5005_OFS_FIM_REPO</span><span class="si">}</span><span class="o">}</span>/verification/scripts<span class="w">  </span>gmake<span class="w"> </span>-f<span class="w"> </span>Makefile_VCS.mk<span class="w"> </span>build<span class="w"> </span><span class="nv">DUMP</span><span class="o">=</span><span class="m">1</span>
+<p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="w">    </span>ofs-d5005/verification/scripts<span class="w">  </span>gmake<span class="w"> </span>-f<span class="w"> </span>Makefile_VCS.mk<span class="w"> </span>build<span class="w"> </span><span class="nv">DUMP</span><span class="o">=</span><span class="m">1</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="si">${</span><span class="p">{env.D5005_OFS_FIM_REPO</span><span class="si">}</span><span class="o">}</span>/verification/scripts<span class="w">  </span>gmake<span class="w"> </span>-f<span class="w"> </span>Makefile_VCS.mk<span class="w"> </span>run<span class="w"> </span><span class="nv">TESTNAME</span><span class="o">=</span>&lt;test_case_name&gt;<span class="w"> </span><span class="nv">DUMP</span><span class="o">=</span><span class="m">1</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span>ofs-d5005/verification/scripts<span class="w">  </span>gmake<span class="w"> </span>-f<span class="w"> </span>Makefile_VCS.mk<span class="w"> </span>run<span class="w"> </span><span class="nv">TESTNAME</span><span class="o">=</span>&lt;test_case_name&gt;<span class="w"> </span><span class="nv">DUMP</span><span class="o">=</span><span class="m">1</span>
 </code></pre></div>
 Or<p></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="w">    </span><span class="si">${</span><span class="p">{env.D5005_OFS_FIM_REPO</span><span class="si">}</span><span class="o">}</span>/verification/scripts<span class="w">  </span>gmake<span class="w"> </span>-f<span class="w"> </span>Makefile_VCS.mk<span class="w"> </span>build_run<span class="w"> </span><span class="nv">TESTNAME</span><span class="o">=</span>&lt;test_case_name&gt;<span class="w"> </span><span class="nv">DUMP</span><span class="o">=</span><span class="m">1</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="w">    </span>ofs-d5005/verification/scripts<span class="w">  </span>gmake<span class="w"> </span>-f<span class="w"> </span>Makefile_VCS.mk<span class="w"> </span>build_run<span class="w"> </span><span class="nv">TESTNAME</span><span class="o">=</span>&lt;test_case_name&gt;<span class="w"> </span><span class="nv">DUMP</span><span class="o">=</span><span class="m">1</span>
 </code></pre></div>
 <h2 id="questasim_4"><strong>Questasim</strong><a class="headerlink" href="#questasim_4" title="Permanent link">¶</a></h2>
 <p>To dump the waveform, "DUMP=1" must be added into the command line for Questasim build and simulation. </p>
-<p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="w">    </span><span class="si">${</span><span class="p">{env.D5005_OFS_FIM_REPO</span><span class="si">}</span><span class="o">}</span>/verification/scripts<span class="w">  </span>gmake<span class="w"> </span>-f<span class="w"> </span>Makefile_MSIM.mk<span class="w"> </span>build<span class="w"> </span><span class="nv">DUMP</span><span class="o">=</span><span class="m">1</span>
+<p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="w">    </span>ofs-d5005/verification/scripts<span class="w">  </span>gmake<span class="w"> </span>-f<span class="w"> </span>Makefile_MSIM.mk<span class="w"> </span>build<span class="w"> </span><span class="nv">DUMP</span><span class="o">=</span><span class="m">1</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="si">${</span><span class="p">{env.D5005_OFS_FIM_REPO</span><span class="si">}</span><span class="o">}</span>/verification/scripts<span class="w">  </span>gmake<span class="w"> </span>-f<span class="w"> </span>Makefile_MSIM.mk<span class="w"> </span>run<span class="w"> </span><span class="nv">TESTNAME</span><span class="o">=</span>&lt;test_case_name&gt;<span class="w"> </span><span class="nv">DUMP</span><span class="o">=</span><span class="m">1</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span>ofs-d5005/verification/scripts<span class="w">  </span>gmake<span class="w"> </span>-f<span class="w"> </span>Makefile_MSIM.mk<span class="w"> </span>run<span class="w"> </span><span class="nv">TESTNAME</span><span class="o">=</span>&lt;test_case_name&gt;<span class="w"> </span><span class="nv">DUMP</span><span class="o">=</span><span class="m">1</span>
 </code></pre></div>
 Or<p></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="w">    </span><span class="si">${</span><span class="p">{env.D5005_OFS_FIM_REPO</span><span class="si">}</span><span class="o">}</span>/verification/scripts<span class="w">  </span>gmake<span class="w"> </span>-f<span class="w"> </span>Makefile_MSIM.mk<span class="w"> </span>build_run<span class="w"> </span><span class="nv">TESTNAME</span><span class="o">=</span>&lt;test_case_name&gt;<span class="w"> </span><span class="nv">DUMP</span><span class="o">=</span><span class="m">1</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="w">    </span>ofs-d5005/verification/scripts<span class="w">  </span>gmake<span class="w"> </span>-f<span class="w"> </span>Makefile_MSIM.mk<span class="w"> </span>build_run<span class="w"> </span><span class="nv">TESTNAME</span><span class="o">=</span>&lt;test_case_name&gt;<span class="w"> </span><span class="nv">DUMP</span><span class="o">=</span><span class="m">1</span>
 </code></pre></div>
 <p>There are some optimizations in the Table below for convenience if you want to bypass some commands for both Synopsys VCS and Questasim:</p>
 <table>
@@ -6273,12 +6273,12 @@ Or<p></p>
 <p>Results are created in a sim directory ($VERDIR/sim_msim) with individual testcase log dir</p>
 <h2 id="88-uvm-waveform-and-transcript-analysis"><strong>8.8 <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> Waveform and Transcript Analysis</strong><a class="headerlink" href="#88-uvm-waveform-and-transcript-analysis" title="Permanent link">¶</a></h2>
 <h2 id="synopsys-vcs_5"><strong>Synopsys VCS</strong><a class="headerlink" href="#synopsys-vcs_5" title="Permanent link">¶</a></h2>
-<p>Running Synopsys VCS <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> tests will generate a ${{env.D5005_OFS_FIM_REPO}}/verification/sim directory</p>
+<p>Running Synopsys VCS <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> tests will generate a ofs-d5005/verification/sim directory</p>
 <ul>
-<li>All build time logs are at ${{env.D5005_OFS_FIM_REPO}}/verification/sim</li>
+<li>All build time logs are at ofs-d5005/verification/sim</li>
 </ul>
 <ul>
-<li>Each testcase will have separate directory inside sim ${{env.D5005_OFS_FIM_REPO}}/verification/sim/<test_case_name></test_case_name></li>
+<li>Each testcase will have separate directory inside sim ofs-d5005/verification/sim/<test_case_name></test_case_name></li>
 </ul>
 <p>There are two tracker or log files that are available: runsim.log and trans.log. </p>
 <p>runsim.log is the simulation log file generated from Synopsys VCS. The test sequence prints useful information for debugging purpose, such as the base address for each function or block. For HE-LB and HE-MEM, key information such as SRC_ADDR, DST_ADDR, NUM_LINES, mode, req_len etc is printed out as shown in Figure 3</p>
@@ -6291,12 +6291,12 @@ Or<p></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>dve<span class="w"> </span>-full64<span class="w"> </span>-vpd<span class="w"> </span>inter.vpd<span class="w"> </span><span class="p">&amp;</span>
 </code></pre></div>
 <h2 id="questasim_5"><strong>Questasim</strong><a class="headerlink" href="#questasim_5" title="Permanent link">¶</a></h2>
-<p>Running Questasim <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> tests will generate a ${{env.D5005_OFS_FIM_REPO}}/verification/sim_msim directory</p>
+<p>Running Questasim <abbr title="Universal Verification Methodology, A modular, reusable, and scalable testbench structure via an API framework.">UVM</abbr> tests will generate a ofs-d5005/verification/sim_msim directory</p>
 <ul>
-<li>All build time logs are at ${{env.D5005_OFS_FIM_REPO}}/verification/sim_msim</li>
+<li>All build time logs are at ofs-d5005/verification/sim_msim</li>
 </ul>
 <ul>
-<li>Each testcase will have separate directory inside sim ${{env.D5005_OFS_FIM_REPO}}/verification/sim_msim/<test_case_name></test_case_name></li>
+<li>Each testcase will have separate directory inside sim ofs-d5005/verification/sim_msim/<test_case_name></test_case_name></li>
 </ul>
 <p>There are two tracker or log files that are available: runsim.log and trans.log. </p>
 <p>runsim.log is the simulation log file generated from Questasim. The test sequence prints useful information for debugging purpose, such as the base address for each function or block. For HE-LB and HE-MEM, key information such as SRC_ADDR, DST_ADDR, NUM_LINES, mode, req_len etc is printed out as shown in Figure 4</p>
@@ -6320,7 +6320,7 @@ Or<p></p>
 <p>In the following example we will modify an existing test "he_lpbk" and name it "he_lpbk_new", and rebuild the test to check it. Please follow the steps below </p>
 <ol>
 <li>
-<p>Create a new test sequence file under ${{env.D5005_OFS_FIM_REPO}}/verification/tests/sequences</p>
+<p>Create a new test sequence file under ofs-d5005/verification/tests/sequences</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>he_lpbk_seq_new.svh
 </code></pre></div>
 </li>
@@ -6333,12 +6333,12 @@ Or<p></p>
 <p>also replace all occurences of he_lpbk_seq with he_lpbk_seq_new in the he_lpbk_seq_new.svh file</p>
 </li>
 <li>
-<p>Append the new sequence name into ${{env.D5005_OFS_FIM_REPO}}/verification/tests/sequences/seq_lib.svh file</p>
+<p>Append the new sequence name into ofs-d5005/verification/tests/sequences/seq_lib.svh file</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="sb">`</span>include<span class="w"> </span><span class="s2">"he_lpbk_seq_new.svh"</span>
 </code></pre></div>
 </li>
 <li>
-<p>Create a new test under ${{env.D5005_OFS_FIM_REPO}}/verification/tests</p>
+<p>Create a new test under ofs-d5005/verification/tests</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>he_lpbk_test_new.svh
 </code></pre></div>
 </li>
@@ -6351,7 +6351,7 @@ Or<p></p>
 <p>also replace all occurences of he_lpbk_test with he_lpbk_test_new in the he_lpbk_test_new.svh file</p>
 </li>
 <li>
-<p>Append the new test name into ${{env.D5005_OFS_FIM_REPO}}/verification/tests/test_pkg.svh file</p>
+<p>Append the new test name into ofs-d5005/verification/tests/test_pkg.svh file</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="sb">`</span>include<span class="w"> </span><span class="s2">"he_lpbk_test_new.svh"</span>
 </code></pre></div>
 </li>
@@ -6377,7 +6377,7 @@ Or<p></p>
 </li>
 <li>
 <p>Check new test and log files</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="p">{env.D5005_OFS_FIM_REPO</span><span class="si">}</span><span class="o">}</span>/verification/sim/he_lpbk_test_new
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="nb">cd</span><span class="w"> </span>ofs-d5005/verification/sim/he_lpbk_test_new
 <a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>open<span class="w"> </span>runsim.log
 </code></pre></div>
 </li>

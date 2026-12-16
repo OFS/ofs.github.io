@@ -3802,13 +3802,13 @@
 
   <h1>N6001 wt set up jtag</h1>
 
-<p>Perform the following steps to set up a <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> connection to the ${{env.N6001_BOARD}}.</p>
+<p>Perform the following steps to set up a <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> connection to the Silicom N6011 SmartNIC Platform.</p>
 <p>Pre-requisites:</p>
 <ul>
 <li>This walkthrough requires an <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> Agilex® PCIe Attach deployment environment. Refer to the [Getting Started Guide: <abbr title="Open FPGA Stack, A modular collection of hardware platform components, open source software, and broad ecosystem support that provides a standard and scalable model for AFU and software developers to optimize and reuse their designs.">OFS</abbr> for Agilex® 7 PCIe Attach FPGAs (Silicom FPGA SmartNIC N6010/N6011)] for instructions on setting up a deployment environment.</li>
 </ul>
 <ul>
-<li>This walkthrough requires a workstation with ${{env.N6001_QUARTUS_PRO_VER_L}} tools installed, specifically the <code>jtagconfig</code> tool.</li>
+<li>This walkthrough requires a workstation with Quartus Prime Pro Version 26.1 tools installed, specifically the <code>jtagconfig</code> tool.</li>
 </ul>
 <ul>
 <li>This walkthrough requires an [Altera Download Cable II].</li>
@@ -3816,21 +3816,21 @@
 <p>Steps:</p>
 <ol>
 <li>
-<p>Set the board switches to dynamically select either the ${{env.N6001_DEVICE}} or MAX® 10 device on the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> chain.</p>
+<p>Set the board switches to dynamically select either the Agilex® 7 FPGA or MAX® 10 device on the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> chain.</p>
 <ol>
-<li>Set SW1.1=ON as shown in the next image. The switches are located at the back of the ${{env.N6001_BOARD}}.</li>
+<li>Set SW1.1=ON as shown in the next image. The switches are located at the back of the Silicom N6011 SmartNIC Platform.</li>
 </ol>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/n6000_sw2_position_0_for_agilex_jtag.png" data-desc-position="bottom"><img alt="" src="images/n6000_sw2_position_0_for_agilex_jtag.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../dev_guides/fim_dev/images/n6000_sw2_position_0_for_agilex_jtag.png" data-desc-position="bottom"><img alt="" src="../../dev_guides/fim_dev/images/n6000_sw2_position_0_for_agilex_jtag.png"></a></p>
 </li>
 <li>
-<p>The ${{env.N6001_BOARD}} has a 10 pin <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> header on the top side of the board. Connect an Altera FPGA Download II Cable to the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> header of the ${{env.N6001_BOARD}} as shown in picture below. This picture shows the ${{env.N6001_BOARD}} card installed in the middle bay, top slot of a SuperMicro® SYS-220HE-FTNR server where the lower slot does not have card installed allowing the Altera Download II cables to pass through removed the slot access. </p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/n6000_jtag_connection.png" data-desc-position="bottom"><img alt="" src="images/n6000_jtag_connection.png"></a></p>
+<p>The Silicom N6011 SmartNIC Platform has a 10 pin <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> header on the top side of the board. Connect an Altera FPGA Download II Cable to the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> header of the Silicom N6011 SmartNIC Platform as shown in picture below. This picture shows the Silicom N6011 SmartNIC Platform card installed in the middle bay, top slot of a SuperMicro® SYS-220HE-FTNR server where the lower slot does not have card installed allowing the Altera Download II cables to pass through removed the slot access. </p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../dev_guides/fim_dev/images/n6000_jtag_connection.png" data-desc-position="bottom"><img alt="" src="../../dev_guides/fim_dev/images/n6000_jtag_connection.png"></a></p>
 <blockquote>
 <p><strong>Note:</strong> If using the Intel FGPA download Cable on Linux, add the udev rule as described in [Altera Download Cable Driver for Linux].</p>
 </blockquote>
 </li>
 <li>
-<p>Set the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> chain to select the ${{env.DEVICE}} as the target by writing to the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> enable register in the <abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr> (Register <code>0x378</code>). This is done via PMCI registers <code>0x2040C</code> and <code>0x20400</code>.</p>
+<p>Set the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> chain to select the Agilex® 7 FPGA as the target by writing to the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> enable register in the <abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr> (Register <code>0x378</code>). This is done via PMCI registers <code>0x2040C</code> and <code>0x20400</code>.</p>
 <blockquote>
 <p><strong>Note:</strong> The commands below are targeted to a board with PCIe B:D.F of 98:00.0. Use the correct PCIe B:D.F of your card.</p>
 </blockquote>
@@ -3847,7 +3847,7 @@
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>sudo<span class="w"> </span>opae.io<span class="w"> </span>-d<span class="w"> </span><span class="m">0000</span>:b1:00.0<span class="w"> </span>-r<span class="w"> </span><span class="m">0</span><span class="w"> </span>poke<span class="w"> </span>0x20400<span class="w"> </span>0x37800000002
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>sudo<span class="w"> </span>opae.io<span class="w"> </span>release<span class="w"> </span>-d<span class="w"> </span><span class="m">0000</span>:b1:00.0
 </code></pre></div>
-<p>Optionally, rather than dynamically commanding ${{env.N6001_DEVICE}}/MAX10 selection with the PMCI register settings, you can fix the selection with the following switch settings shown in the table below:</p>
+<p>Optionally, rather than dynamically commanding Agilex® 7 FPGA/MAX10 selection with the PMCI register settings, you can fix the selection with the following switch settings shown in the table below:</p>
 <table>
 <thead>
 <tr>
@@ -3860,7 +3860,7 @@
 <tr>
 <td>OFF</td>
 <td>OFF</td>
-<td>${{env.N6001_DEVICE}}</td>
+<td>Agilex® 7 FPGA</td>
 </tr>
 <tr>
 <td>OFF</td>
@@ -3870,7 +3870,7 @@
 <tr>
 <td>ON</td>
 <td>X</td>
-<td>${{env.N6001_DEVICE}} if <abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr> register <code>0x378=0x1</code></td>
+<td>Agilex® 7 FPGA if <abbr title="Board Management Controller, Acts as the Root of Trust (RoT) on the Intel FPGA PAC platform. Supports features such as power sequence management and board monitoring through on-board sensors.">BMC</abbr> register <code>0x378=0x1</code></td>
 </tr>
 <tr>
 <td>ON</td>
@@ -3881,8 +3881,8 @@
 </table>
 </li>
 <li>
-<p>Use the <code>jtagconfig</code> tool to check that the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> chain contains the ${{env.N6001_MPN}} device.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&lt;QUARTUS_INSTALL_DIR&gt;/<span class="si">${</span><span class="p">{env.N6001_QUARTUS_PRO_VER_S</span><span class="si">}</span><span class="o">}</span>/quartus/bin/jtagconfig
+<p>Use the <code>jtagconfig</code> tool to check that the <abbr title="Joint Test Action Group, Refers to the IEEE 1149.1 JTAG standard; Another FPGA configuration methodology.">JTAG</abbr> chain contains the AGFB014R24A2E2V device.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&lt;QUARTUS_INSTALL_DIR&gt;/26.1/quartus/bin/jtagconfig
 </code></pre></div>
 <p>Example expected output:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>TBD
